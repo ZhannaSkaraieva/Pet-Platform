@@ -1,13 +1,12 @@
 import {
   IsDate,
-  IsDateString,
   IsEnum,
   IsNotEmpty,
   IsOptional,
   IsString,
   IsUrl,
 } from 'class-validator';
-import { Gender } from '../../generated/prisma/browser.js';
+import { Gender, Species } from '../../generated/prisma/client.js';
 
 export class CreatePetDto {
   @IsString()
@@ -16,11 +15,15 @@ export class CreatePetDto {
 
   @IsUrl()
   @IsOptional()
-  photo_url: string;
+  photoUrl: string;
 
   @IsEnum(Gender)
   @IsNotEmpty()
   gender: Gender;
+
+  @IsEnum(Species)
+  @IsNotEmpty()
+  species: Species;
 
   @IsString()
   @IsNotEmpty()
@@ -28,7 +31,7 @@ export class CreatePetDto {
 
   @IsNotEmpty()
   @IsDate()
-  date_of_birth: Date;
+  dateOfBirth: Date;
 
   @IsString()
   @IsOptional()

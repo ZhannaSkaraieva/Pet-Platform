@@ -22,7 +22,7 @@ export class AuthDataService {
     });
   }
 
-  async findById(id: string): Promise<User | null> {
+  async findById(id: number): Promise<User | null> {
     return this.prisma.user.findUnique({ where: { id } });
   }
 
@@ -30,14 +30,14 @@ export class AuthDataService {
     return this.prisma.user.findUnique({ where: { email } });
   }
 
-  async updatePasswordHash(id: string, passwordHash: string): Promise<User> {
+  async updatePasswordHash(id: number, passwordHash: string): Promise<User> {
     return await this.prisma.user.update({
       where: { id },
       data: { password: passwordHash },
     });
   }
 
-  async markEmailVerified(id: string, email: string): Promise<boolean> {
+  async markEmailVerified(id: number, email: string): Promise<boolean> {
     const user = await this.prisma.user.findUnique({
       where: { id },
     });
@@ -68,7 +68,7 @@ export class AuthDataService {
   }
 
   async linkIdentity(
-    id: string,
+    id: number,
     provider: string,
     subject: string,
   ): Promise<void> {

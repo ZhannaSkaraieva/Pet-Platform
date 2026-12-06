@@ -1,7 +1,7 @@
 import { UserResponse } from '../interface/user.interface.js';
 
 export class UserResponseDto {
-  id: string;
+  id: number;
   email: string;
   isVerified: boolean;
 

@@ -9,15 +9,15 @@ export class ProfilesController {
   constructor(private readonly profilesService: ProfilesService) {}
 
   @Get('me')
-  getMyProfile(@CurrentUser() user: RegisteredDto) {
-    return this.profilesService.findProfileByUserId(user.id);
+  getMyProfile(@CurrentUser() userId: number) {
+    return this.profilesService.findProfileByUserId(userId);
   }
 
   @Patch('me')
   editMyProfile(
-    @CurrentUser() user: RegisteredDto,
+    @CurrentUser() userId: number,
     @Body() updateProfileDto: UpdateProfileDto,
   ) {
-    return this.profilesService.update(user.id, updateProfileDto);
+    return this.profilesService.update(userId, updateProfileDto);
   }
 }

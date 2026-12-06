@@ -20,19 +20,29 @@ export type BusinessModel = runtime.Types.Result.DefaultSelection<Prisma.$Busine
 
 export type AggregateBusiness = {
   _count: BusinessCountAggregateOutputType | null
+  _avg: BusinessAvgAggregateOutputType | null
+  _sum: BusinessSumAggregateOutputType | null
   _min: BusinessMinAggregateOutputType | null
   _max: BusinessMaxAggregateOutputType | null
 }
 
+export type BusinessAvgAggregateOutputType = {
+  id: number | null
+}
+
+export type BusinessSumAggregateOutputType = {
+  id: number | null
+}
+
 export type BusinessMinAggregateOutputType = {
-  id: string | null
+  id: number | null
   name: string | null
-  photo_url: string | null
+  photoUrl: string | null
   description: string | null
   type: $Enums.BusinessType | null
   city: string | null
-  address_map_coordinates: string | null
-  working_hours: string | null
+  addressMapCoordinates: string | null
+  workingHours: string | null
   phone: string | null
   email: string | null
   website: string | null
@@ -41,14 +51,14 @@ export type BusinessMinAggregateOutputType = {
 }
 
 export type BusinessMaxAggregateOutputType = {
-  id: string | null
+  id: number | null
   name: string | null
-  photo_url: string | null
+  photoUrl: string | null
   description: string | null
   type: $Enums.BusinessType | null
   city: string | null
-  address_map_coordinates: string | null
-  working_hours: string | null
+  addressMapCoordinates: string | null
+  workingHours: string | null
   phone: string | null
   email: string | null
   website: string | null
@@ -59,12 +69,12 @@ export type BusinessMaxAggregateOutputType = {
 export type BusinessCountAggregateOutputType = {
   id: number
   name: number
-  photo_url: number
+  photoUrl: number
   description: number
   type: number
   city: number
-  address_map_coordinates: number
-  working_hours: number
+  addressMapCoordinates: number
+  workingHours: number
   phone: number
   email: number
   website: number
@@ -74,15 +84,23 @@ export type BusinessCountAggregateOutputType = {
 }
 
 
+export type BusinessAvgAggregateInputType = {
+  id?: true
+}
+
+export type BusinessSumAggregateInputType = {
+  id?: true
+}
+
 export type BusinessMinAggregateInputType = {
   id?: true
   name?: true
-  photo_url?: true
+  photoUrl?: true
   description?: true
   type?: true
   city?: true
-  address_map_coordinates?: true
-  working_hours?: true
+  addressMapCoordinates?: true
+  workingHours?: true
   phone?: true
   email?: true
   website?: true
@@ -93,12 +111,12 @@ export type BusinessMinAggregateInputType = {
 export type BusinessMaxAggregateInputType = {
   id?: true
   name?: true
-  photo_url?: true
+  photoUrl?: true
   description?: true
   type?: true
   city?: true
-  address_map_coordinates?: true
-  working_hours?: true
+  addressMapCoordinates?: true
+  workingHours?: true
   phone?: true
   email?: true
   website?: true
@@ -109,12 +127,12 @@ export type BusinessMaxAggregateInputType = {
 export type BusinessCountAggregateInputType = {
   id?: true
   name?: true
-  photo_url?: true
+  photoUrl?: true
   description?: true
   type?: true
   city?: true
-  address_map_coordinates?: true
-  working_hours?: true
+  addressMapCoordinates?: true
+  workingHours?: true
   phone?: true
   email?: true
   website?: true
@@ -161,6 +179,18 @@ export type BusinessAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: BusinessAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: BusinessSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: BusinessMinAggregateInputType
@@ -191,25 +221,29 @@ export type BusinessGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   _count?: BusinessCountAggregateInputType | true
+  _avg?: BusinessAvgAggregateInputType
+  _sum?: BusinessSumAggregateInputType
   _min?: BusinessMinAggregateInputType
   _max?: BusinessMaxAggregateInputType
 }
 
 export type BusinessGroupByOutputType = {
-  id: string
+  id: number
   name: string
-  photo_url: string | null
+  photoUrl: string | null
   description: string | null
   type: $Enums.BusinessType
   city: string | null
-  address_map_coordinates: string | null
-  working_hours: string | null
+  addressMapCoordinates: string | null
+  workingHours: string | null
   phone: string | null
   email: string | null
   website: string | null
   createdAt: Date
   updatedAt: Date
   _count: BusinessCountAggregateOutputType | null
+  _avg: BusinessAvgAggregateOutputType | null
+  _sum: BusinessSumAggregateOutputType | null
   _min: BusinessMinAggregateOutputType | null
   _max: BusinessMaxAggregateOutputType | null
 }
@@ -233,96 +267,95 @@ export type BusinessWhereInput = {
   AND?: Prisma.BusinessWhereInput | Prisma.BusinessWhereInput[]
   OR?: Prisma.BusinessWhereInput[]
   NOT?: Prisma.BusinessWhereInput | Prisma.BusinessWhereInput[]
-  id?: Prisma.StringFilter<"Business"> | string
+  id?: Prisma.IntFilter<"Business"> | number
   name?: Prisma.StringFilter<"Business"> | string
-  photo_url?: Prisma.StringNullableFilter<"Business"> | string | null
+  photoUrl?: Prisma.StringNullableFilter<"Business"> | string | null
   description?: Prisma.StringNullableFilter<"Business"> | string | null
   type?: Prisma.EnumBusinessTypeFilter<"Business"> | $Enums.BusinessType
   city?: Prisma.StringNullableFilter<"Business"> | string | null
-  address_map_coordinates?: Prisma.StringNullableFilter<"Business"> | string | null
-  working_hours?: Prisma.StringNullableFilter<"Business"> | string | null
+  addressMapCoordinates?: Prisma.StringNullableFilter<"Business"> | string | null
+  workingHours?: Prisma.StringNullableFilter<"Business"> | string | null
   phone?: Prisma.StringNullableFilter<"Business"> | string | null
   email?: Prisma.StringNullableFilter<"Business"> | string | null
   website?: Prisma.StringNullableFilter<"Business"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Business"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Business"> | Date | string
-  medical_histories?: Prisma.MedicalHistoryListRelationFilter
-  events?: Prisma.EventsListRelationFilter
-  appointments?: Prisma.AppointmentsListRelationFilter
+  events?: Prisma.EventListRelationFilter
+  appointments?: Prisma.AppointmentListRelationFilter
 }
 
 export type BusinessOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  photo_url?: Prisma.SortOrderInput | Prisma.SortOrder
+  photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
-  address_map_coordinates?: Prisma.SortOrderInput | Prisma.SortOrder
-  working_hours?: Prisma.SortOrderInput | Prisma.SortOrder
+  addressMapCoordinates?: Prisma.SortOrderInput | Prisma.SortOrder
+  workingHours?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   website?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  medical_histories?: Prisma.MedicalHistoryOrderByRelationAggregateInput
-  events?: Prisma.EventsOrderByRelationAggregateInput
-  appointments?: Prisma.AppointmentsOrderByRelationAggregateInput
+  events?: Prisma.EventOrderByRelationAggregateInput
+  appointments?: Prisma.AppointmentOrderByRelationAggregateInput
 }
 
 export type BusinessWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
+  id?: number
   AND?: Prisma.BusinessWhereInput | Prisma.BusinessWhereInput[]
   OR?: Prisma.BusinessWhereInput[]
   NOT?: Prisma.BusinessWhereInput | Prisma.BusinessWhereInput[]
   name?: Prisma.StringFilter<"Business"> | string
-  photo_url?: Prisma.StringNullableFilter<"Business"> | string | null
+  photoUrl?: Prisma.StringNullableFilter<"Business"> | string | null
   description?: Prisma.StringNullableFilter<"Business"> | string | null
   type?: Prisma.EnumBusinessTypeFilter<"Business"> | $Enums.BusinessType
   city?: Prisma.StringNullableFilter<"Business"> | string | null
-  address_map_coordinates?: Prisma.StringNullableFilter<"Business"> | string | null
-  working_hours?: Prisma.StringNullableFilter<"Business"> | string | null
+  addressMapCoordinates?: Prisma.StringNullableFilter<"Business"> | string | null
+  workingHours?: Prisma.StringNullableFilter<"Business"> | string | null
   phone?: Prisma.StringNullableFilter<"Business"> | string | null
   email?: Prisma.StringNullableFilter<"Business"> | string | null
   website?: Prisma.StringNullableFilter<"Business"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Business"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Business"> | Date | string
-  medical_histories?: Prisma.MedicalHistoryListRelationFilter
-  events?: Prisma.EventsListRelationFilter
-  appointments?: Prisma.AppointmentsListRelationFilter
+  events?: Prisma.EventListRelationFilter
+  appointments?: Prisma.AppointmentListRelationFilter
 }, "id">
 
 export type BusinessOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  photo_url?: Prisma.SortOrderInput | Prisma.SortOrder
+  photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
-  address_map_coordinates?: Prisma.SortOrderInput | Prisma.SortOrder
-  working_hours?: Prisma.SortOrderInput | Prisma.SortOrder
+  addressMapCoordinates?: Prisma.SortOrderInput | Prisma.SortOrder
+  workingHours?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   website?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BusinessCountOrderByAggregateInput
+  _avg?: Prisma.BusinessAvgOrderByAggregateInput
   _max?: Prisma.BusinessMaxOrderByAggregateInput
   _min?: Prisma.BusinessMinOrderByAggregateInput
+  _sum?: Prisma.BusinessSumOrderByAggregateInput
 }
 
 export type BusinessScalarWhereWithAggregatesInput = {
   AND?: Prisma.BusinessScalarWhereWithAggregatesInput | Prisma.BusinessScalarWhereWithAggregatesInput[]
   OR?: Prisma.BusinessScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BusinessScalarWhereWithAggregatesInput | Prisma.BusinessScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"Business"> | string
+  id?: Prisma.IntWithAggregatesFilter<"Business"> | number
   name?: Prisma.StringWithAggregatesFilter<"Business"> | string
-  photo_url?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
+  photoUrl?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
   type?: Prisma.EnumBusinessTypeWithAggregatesFilter<"Business"> | $Enums.BusinessType
   city?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
-  address_map_coordinates?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
-  working_hours?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
+  addressMapCoordinates?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
+  workingHours?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
   website?: Prisma.StringNullableWithAggregatesFilter<"Business"> | string | null
@@ -331,90 +364,84 @@ export type BusinessScalarWhereWithAggregatesInput = {
 }
 
 export type BusinessCreateInput = {
-  id?: string
   name: string
-  photo_url?: string | null
+  photoUrl?: string | null
   description?: string | null
   type?: $Enums.BusinessType
   city?: string | null
-  address_map_coordinates?: string | null
-  working_hours?: string | null
+  addressMapCoordinates?: string | null
+  workingHours?: string | null
   phone?: string | null
   email?: string | null
   website?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  medical_histories?: Prisma.MedicalHistoryCreateNestedManyWithoutBusinessInput
-  events?: Prisma.EventsCreateNestedManyWithoutBusinessInput
-  appointments?: Prisma.AppointmentsCreateNestedManyWithoutBusinessInput
+  events?: Prisma.EventCreateNestedManyWithoutBusinessInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutBusinessInput
 }
 
 export type BusinessUncheckedCreateInput = {
-  id?: string
+  id?: number
   name: string
-  photo_url?: string | null
+  photoUrl?: string | null
   description?: string | null
   type?: $Enums.BusinessType
   city?: string | null
-  address_map_coordinates?: string | null
-  working_hours?: string | null
+  addressMapCoordinates?: string | null
+  workingHours?: string | null
   phone?: string | null
   email?: string | null
   website?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  medical_histories?: Prisma.MedicalHistoryUncheckedCreateNestedManyWithoutBusinessInput
-  events?: Prisma.EventsUncheckedCreateNestedManyWithoutBusinessInput
-  appointments?: Prisma.AppointmentsUncheckedCreateNestedManyWithoutBusinessInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutBusinessInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutBusinessInput
 }
 
 export type BusinessUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressMapCoordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  medical_histories?: Prisma.MedicalHistoryUpdateManyWithoutBusinessNestedInput
-  events?: Prisma.EventsUpdateManyWithoutBusinessNestedInput
-  appointments?: Prisma.AppointmentsUpdateManyWithoutBusinessNestedInput
+  events?: Prisma.EventUpdateManyWithoutBusinessNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutBusinessNestedInput
 }
 
 export type BusinessUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressMapCoordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  medical_histories?: Prisma.MedicalHistoryUncheckedUpdateManyWithoutBusinessNestedInput
-  events?: Prisma.EventsUncheckedUpdateManyWithoutBusinessNestedInput
-  appointments?: Prisma.AppointmentsUncheckedUpdateManyWithoutBusinessNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutBusinessNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutBusinessNestedInput
 }
 
 export type BusinessCreateManyInput = {
-  id?: string
+  id?: number
   name: string
-  photo_url?: string | null
+  photoUrl?: string | null
   description?: string | null
   type?: $Enums.BusinessType
   city?: string | null
-  address_map_coordinates?: string | null
-  working_hours?: string | null
+  addressMapCoordinates?: string | null
+  workingHours?: string | null
   phone?: string | null
   email?: string | null
   website?: string | null
@@ -423,14 +450,13 @@ export type BusinessCreateManyInput = {
 }
 
 export type BusinessUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressMapCoordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -439,14 +465,14 @@ export type BusinessUpdateManyMutationInput = {
 }
 
 export type BusinessUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressMapCoordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -454,20 +480,20 @@ export type BusinessUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type BusinessNullableScalarRelationFilter = {
-  is?: Prisma.BusinessWhereInput | null
-  isNot?: Prisma.BusinessWhereInput | null
+export type BusinessScalarRelationFilter = {
+  is?: Prisma.BusinessWhereInput
+  isNot?: Prisma.BusinessWhereInput
 }
 
 export type BusinessCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  photo_url?: Prisma.SortOrder
+  photoUrl?: Prisma.SortOrder
   description?: Prisma.SortOrder
   type?: Prisma.SortOrder
   city?: Prisma.SortOrder
-  address_map_coordinates?: Prisma.SortOrder
-  working_hours?: Prisma.SortOrder
+  addressMapCoordinates?: Prisma.SortOrder
+  workingHours?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   website?: Prisma.SortOrder
@@ -475,15 +501,19 @@ export type BusinessCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type BusinessAvgOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+}
+
 export type BusinessMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  photo_url?: Prisma.SortOrder
+  photoUrl?: Prisma.SortOrder
   description?: Prisma.SortOrder
   type?: Prisma.SortOrder
   city?: Prisma.SortOrder
-  address_map_coordinates?: Prisma.SortOrder
-  working_hours?: Prisma.SortOrder
+  addressMapCoordinates?: Prisma.SortOrder
+  workingHours?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   website?: Prisma.SortOrder
@@ -494,17 +524,26 @@ export type BusinessMaxOrderByAggregateInput = {
 export type BusinessMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  photo_url?: Prisma.SortOrder
+  photoUrl?: Prisma.SortOrder
   description?: Prisma.SortOrder
   type?: Prisma.SortOrder
   city?: Prisma.SortOrder
-  address_map_coordinates?: Prisma.SortOrder
-  working_hours?: Prisma.SortOrder
+  addressMapCoordinates?: Prisma.SortOrder
+  workingHours?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   website?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type BusinessSumOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+}
+
+export type BusinessNullableScalarRelationFilter = {
+  is?: Prisma.BusinessWhereInput | null
+  isNot?: Prisma.BusinessWhereInput | null
 }
 
 export type BusinessCreateNestedOneWithoutAppointmentsInput = {
@@ -513,30 +552,12 @@ export type BusinessCreateNestedOneWithoutAppointmentsInput = {
   connect?: Prisma.BusinessWhereUniqueInput
 }
 
-export type BusinessUpdateOneWithoutAppointmentsNestedInput = {
+export type BusinessUpdateOneRequiredWithoutAppointmentsNestedInput = {
   create?: Prisma.XOR<Prisma.BusinessCreateWithoutAppointmentsInput, Prisma.BusinessUncheckedCreateWithoutAppointmentsInput>
   connectOrCreate?: Prisma.BusinessCreateOrConnectWithoutAppointmentsInput
   upsert?: Prisma.BusinessUpsertWithoutAppointmentsInput
-  disconnect?: Prisma.BusinessWhereInput | boolean
-  delete?: Prisma.BusinessWhereInput | boolean
   connect?: Prisma.BusinessWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BusinessUpdateToOneWithWhereWithoutAppointmentsInput, Prisma.BusinessUpdateWithoutAppointmentsInput>, Prisma.BusinessUncheckedUpdateWithoutAppointmentsInput>
-}
-
-export type BusinessCreateNestedOneWithoutMedical_historiesInput = {
-  create?: Prisma.XOR<Prisma.BusinessCreateWithoutMedical_historiesInput, Prisma.BusinessUncheckedCreateWithoutMedical_historiesInput>
-  connectOrCreate?: Prisma.BusinessCreateOrConnectWithoutMedical_historiesInput
-  connect?: Prisma.BusinessWhereUniqueInput
-}
-
-export type BusinessUpdateOneWithoutMedical_historiesNestedInput = {
-  create?: Prisma.XOR<Prisma.BusinessCreateWithoutMedical_historiesInput, Prisma.BusinessUncheckedCreateWithoutMedical_historiesInput>
-  connectOrCreate?: Prisma.BusinessCreateOrConnectWithoutMedical_historiesInput
-  upsert?: Prisma.BusinessUpsertWithoutMedical_historiesInput
-  disconnect?: Prisma.BusinessWhereInput | boolean
-  delete?: Prisma.BusinessWhereInput | boolean
-  connect?: Prisma.BusinessWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BusinessUpdateToOneWithWhereWithoutMedical_historiesInput, Prisma.BusinessUpdateWithoutMedical_historiesInput>, Prisma.BusinessUncheckedUpdateWithoutMedical_historiesInput>
 }
 
 export type EnumBusinessTypeFieldUpdateOperationsInput = {
@@ -560,39 +581,36 @@ export type BusinessUpdateOneWithoutEventsNestedInput = {
 }
 
 export type BusinessCreateWithoutAppointmentsInput = {
-  id?: string
   name: string
-  photo_url?: string | null
+  photoUrl?: string | null
   description?: string | null
   type?: $Enums.BusinessType
   city?: string | null
-  address_map_coordinates?: string | null
-  working_hours?: string | null
+  addressMapCoordinates?: string | null
+  workingHours?: string | null
   phone?: string | null
   email?: string | null
   website?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  medical_histories?: Prisma.MedicalHistoryCreateNestedManyWithoutBusinessInput
-  events?: Prisma.EventsCreateNestedManyWithoutBusinessInput
+  events?: Prisma.EventCreateNestedManyWithoutBusinessInput
 }
 
 export type BusinessUncheckedCreateWithoutAppointmentsInput = {
-  id?: string
+  id?: number
   name: string
-  photo_url?: string | null
+  photoUrl?: string | null
   description?: string | null
   type?: $Enums.BusinessType
   city?: string | null
-  address_map_coordinates?: string | null
-  working_hours?: string | null
+  addressMapCoordinates?: string | null
+  workingHours?: string | null
   phone?: string | null
   email?: string | null
   website?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  medical_histories?: Prisma.MedicalHistoryUncheckedCreateNestedManyWithoutBusinessInput
-  events?: Prisma.EventsUncheckedCreateNestedManyWithoutBusinessInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutBusinessInput
 }
 
 export type BusinessCreateOrConnectWithoutAppointmentsInput = {
@@ -612,163 +630,69 @@ export type BusinessUpdateToOneWithWhereWithoutAppointmentsInput = {
 }
 
 export type BusinessUpdateWithoutAppointmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressMapCoordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  medical_histories?: Prisma.MedicalHistoryUpdateManyWithoutBusinessNestedInput
-  events?: Prisma.EventsUpdateManyWithoutBusinessNestedInput
+  events?: Prisma.EventUpdateManyWithoutBusinessNestedInput
 }
 
 export type BusinessUncheckedUpdateWithoutAppointmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressMapCoordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  medical_histories?: Prisma.MedicalHistoryUncheckedUpdateManyWithoutBusinessNestedInput
-  events?: Prisma.EventsUncheckedUpdateManyWithoutBusinessNestedInput
-}
-
-export type BusinessCreateWithoutMedical_historiesInput = {
-  id?: string
-  name: string
-  photo_url?: string | null
-  description?: string | null
-  type?: $Enums.BusinessType
-  city?: string | null
-  address_map_coordinates?: string | null
-  working_hours?: string | null
-  phone?: string | null
-  email?: string | null
-  website?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  events?: Prisma.EventsCreateNestedManyWithoutBusinessInput
-  appointments?: Prisma.AppointmentsCreateNestedManyWithoutBusinessInput
-}
-
-export type BusinessUncheckedCreateWithoutMedical_historiesInput = {
-  id?: string
-  name: string
-  photo_url?: string | null
-  description?: string | null
-  type?: $Enums.BusinessType
-  city?: string | null
-  address_map_coordinates?: string | null
-  working_hours?: string | null
-  phone?: string | null
-  email?: string | null
-  website?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  events?: Prisma.EventsUncheckedCreateNestedManyWithoutBusinessInput
-  appointments?: Prisma.AppointmentsUncheckedCreateNestedManyWithoutBusinessInput
-}
-
-export type BusinessCreateOrConnectWithoutMedical_historiesInput = {
-  where: Prisma.BusinessWhereUniqueInput
-  create: Prisma.XOR<Prisma.BusinessCreateWithoutMedical_historiesInput, Prisma.BusinessUncheckedCreateWithoutMedical_historiesInput>
-}
-
-export type BusinessUpsertWithoutMedical_historiesInput = {
-  update: Prisma.XOR<Prisma.BusinessUpdateWithoutMedical_historiesInput, Prisma.BusinessUncheckedUpdateWithoutMedical_historiesInput>
-  create: Prisma.XOR<Prisma.BusinessCreateWithoutMedical_historiesInput, Prisma.BusinessUncheckedCreateWithoutMedical_historiesInput>
-  where?: Prisma.BusinessWhereInput
-}
-
-export type BusinessUpdateToOneWithWhereWithoutMedical_historiesInput = {
-  where?: Prisma.BusinessWhereInput
-  data: Prisma.XOR<Prisma.BusinessUpdateWithoutMedical_historiesInput, Prisma.BusinessUncheckedUpdateWithoutMedical_historiesInput>
-}
-
-export type BusinessUpdateWithoutMedical_historiesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  events?: Prisma.EventsUpdateManyWithoutBusinessNestedInput
-  appointments?: Prisma.AppointmentsUpdateManyWithoutBusinessNestedInput
-}
-
-export type BusinessUncheckedUpdateWithoutMedical_historiesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  events?: Prisma.EventsUncheckedUpdateManyWithoutBusinessNestedInput
-  appointments?: Prisma.AppointmentsUncheckedUpdateManyWithoutBusinessNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutBusinessNestedInput
 }
 
 export type BusinessCreateWithoutEventsInput = {
-  id?: string
   name: string
-  photo_url?: string | null
+  photoUrl?: string | null
   description?: string | null
   type?: $Enums.BusinessType
   city?: string | null
-  address_map_coordinates?: string | null
-  working_hours?: string | null
+  addressMapCoordinates?: string | null
+  workingHours?: string | null
   phone?: string | null
   email?: string | null
   website?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  medical_histories?: Prisma.MedicalHistoryCreateNestedManyWithoutBusinessInput
-  appointments?: Prisma.AppointmentsCreateNestedManyWithoutBusinessInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutBusinessInput
 }
 
 export type BusinessUncheckedCreateWithoutEventsInput = {
-  id?: string
+  id?: number
   name: string
-  photo_url?: string | null
+  photoUrl?: string | null
   description?: string | null
   type?: $Enums.BusinessType
   city?: string | null
-  address_map_coordinates?: string | null
-  working_hours?: string | null
+  addressMapCoordinates?: string | null
+  workingHours?: string | null
   phone?: string | null
   email?: string | null
   website?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  medical_histories?: Prisma.MedicalHistoryUncheckedCreateNestedManyWithoutBusinessInput
-  appointments?: Prisma.AppointmentsUncheckedCreateNestedManyWithoutBusinessInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutBusinessInput
 }
 
 export type BusinessCreateOrConnectWithoutEventsInput = {
@@ -788,39 +712,36 @@ export type BusinessUpdateToOneWithWhereWithoutEventsInput = {
 }
 
 export type BusinessUpdateWithoutEventsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressMapCoordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  medical_histories?: Prisma.MedicalHistoryUpdateManyWithoutBusinessNestedInput
-  appointments?: Prisma.AppointmentsUpdateManyWithoutBusinessNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutBusinessNestedInput
 }
 
 export type BusinessUncheckedUpdateWithoutEventsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  photo_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumBusinessTypeFieldUpdateOperationsInput | $Enums.BusinessType
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address_map_coordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  working_hours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressMapCoordinates?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workingHours?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  medical_histories?: Prisma.MedicalHistoryUncheckedUpdateManyWithoutBusinessNestedInput
-  appointments?: Prisma.AppointmentsUncheckedUpdateManyWithoutBusinessNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutBusinessNestedInput
 }
 
 
@@ -829,13 +750,11 @@ export type BusinessUncheckedUpdateWithoutEventsInput = {
  */
 
 export type BusinessCountOutputType = {
-  medical_histories: number
   events: number
   appointments: number
 }
 
 export type BusinessCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  medical_histories?: boolean | BusinessCountOutputTypeCountMedical_historiesArgs
   events?: boolean | BusinessCountOutputTypeCountEventsArgs
   appointments?: boolean | BusinessCountOutputTypeCountAppointmentsArgs
 }
@@ -853,40 +772,32 @@ export type BusinessCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
 /**
  * BusinessCountOutputType without action
  */
-export type BusinessCountOutputTypeCountMedical_historiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.MedicalHistoryWhereInput
-}
-
-/**
- * BusinessCountOutputType without action
- */
 export type BusinessCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.EventsWhereInput
+  where?: Prisma.EventWhereInput
 }
 
 /**
  * BusinessCountOutputType without action
  */
 export type BusinessCountOutputTypeCountAppointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AppointmentsWhereInput
+  where?: Prisma.AppointmentWhereInput
 }
 
 
 export type BusinessSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  photo_url?: boolean
+  photoUrl?: boolean
   description?: boolean
   type?: boolean
   city?: boolean
-  address_map_coordinates?: boolean
-  working_hours?: boolean
+  addressMapCoordinates?: boolean
+  workingHours?: boolean
   phone?: boolean
   email?: boolean
   website?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  medical_histories?: boolean | Prisma.Business$medical_historiesArgs<ExtArgs>
   events?: boolean | Prisma.Business$eventsArgs<ExtArgs>
   appointments?: boolean | Prisma.Business$appointmentsArgs<ExtArgs>
   _count?: boolean | Prisma.BusinessCountOutputTypeDefaultArgs<ExtArgs>
@@ -895,12 +806,12 @@ export type BusinessSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type BusinessSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  photo_url?: boolean
+  photoUrl?: boolean
   description?: boolean
   type?: boolean
   city?: boolean
-  address_map_coordinates?: boolean
-  working_hours?: boolean
+  addressMapCoordinates?: boolean
+  workingHours?: boolean
   phone?: boolean
   email?: boolean
   website?: boolean
@@ -911,12 +822,12 @@ export type BusinessSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type BusinessSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  photo_url?: boolean
+  photoUrl?: boolean
   description?: boolean
   type?: boolean
   city?: boolean
-  address_map_coordinates?: boolean
-  working_hours?: boolean
+  addressMapCoordinates?: boolean
+  workingHours?: boolean
   phone?: boolean
   email?: boolean
   website?: boolean
@@ -927,12 +838,12 @@ export type BusinessSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type BusinessSelectScalar = {
   id?: boolean
   name?: boolean
-  photo_url?: boolean
+  photoUrl?: boolean
   description?: boolean
   type?: boolean
   city?: boolean
-  address_map_coordinates?: boolean
-  working_hours?: boolean
+  addressMapCoordinates?: boolean
+  workingHours?: boolean
   phone?: boolean
   email?: boolean
   website?: boolean
@@ -940,9 +851,8 @@ export type BusinessSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BusinessOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "photo_url" | "description" | "type" | "city" | "address_map_coordinates" | "working_hours" | "phone" | "email" | "website" | "createdAt" | "updatedAt", ExtArgs["result"]["business"]>
+export type BusinessOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "photoUrl" | "description" | "type" | "city" | "addressMapCoordinates" | "workingHours" | "phone" | "email" | "website" | "createdAt" | "updatedAt", ExtArgs["result"]["business"]>
 export type BusinessInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  medical_histories?: boolean | Prisma.Business$medical_historiesArgs<ExtArgs>
   events?: boolean | Prisma.Business$eventsArgs<ExtArgs>
   appointments?: boolean | Prisma.Business$appointmentsArgs<ExtArgs>
   _count?: boolean | Prisma.BusinessCountOutputTypeDefaultArgs<ExtArgs>
@@ -953,19 +863,18 @@ export type BusinessIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $BusinessPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Business"
   objects: {
-    medical_histories: Prisma.$MedicalHistoryPayload<ExtArgs>[]
-    events: Prisma.$EventsPayload<ExtArgs>[]
-    appointments: Prisma.$AppointmentsPayload<ExtArgs>[]
+    events: Prisma.$EventPayload<ExtArgs>[]
+    appointments: Prisma.$AppointmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
+    id: number
     name: string
-    photo_url: string | null
+    photoUrl: string | null
     description: string | null
     type: $Enums.BusinessType
     city: string | null
-    address_map_coordinates: string | null
-    working_hours: string | null
+    addressMapCoordinates: string | null
+    workingHours: string | null
     phone: string | null
     email: string | null
     website: string | null
@@ -1365,9 +1274,8 @@ readonly fields: BusinessFieldRefs;
  */
 export interface Prisma__BusinessClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  medical_histories<T extends Prisma.Business$medical_historiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Business$medical_historiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MedicalHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  events<T extends Prisma.Business$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Business$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  appointments<T extends Prisma.Business$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Business$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  events<T extends Prisma.Business$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Business$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  appointments<T extends Prisma.Business$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Business$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1397,14 +1305,14 @@ export interface Prisma__BusinessClient<T, Null = never, ExtArgs extends runtime
  * Fields of the Business model
  */
 export interface BusinessFieldRefs {
-  readonly id: Prisma.FieldRef<"Business", 'String'>
+  readonly id: Prisma.FieldRef<"Business", 'Int'>
   readonly name: Prisma.FieldRef<"Business", 'String'>
-  readonly photo_url: Prisma.FieldRef<"Business", 'String'>
+  readonly photoUrl: Prisma.FieldRef<"Business", 'String'>
   readonly description: Prisma.FieldRef<"Business", 'String'>
   readonly type: Prisma.FieldRef<"Business", 'BusinessType'>
   readonly city: Prisma.FieldRef<"Business", 'String'>
-  readonly address_map_coordinates: Prisma.FieldRef<"Business", 'String'>
-  readonly working_hours: Prisma.FieldRef<"Business", 'String'>
+  readonly addressMapCoordinates: Prisma.FieldRef<"Business", 'String'>
+  readonly workingHours: Prisma.FieldRef<"Business", 'String'>
   readonly phone: Prisma.FieldRef<"Business", 'String'>
   readonly email: Prisma.FieldRef<"Business", 'String'>
   readonly website: Prisma.FieldRef<"Business", 'String'>
@@ -1803,51 +1711,27 @@ export type BusinessDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Business.medical_histories
- */
-export type Business$medical_historiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the MedicalHistory
-   */
-  select?: Prisma.MedicalHistorySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the MedicalHistory
-   */
-  omit?: Prisma.MedicalHistoryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MedicalHistoryInclude<ExtArgs> | null
-  where?: Prisma.MedicalHistoryWhereInput
-  orderBy?: Prisma.MedicalHistoryOrderByWithRelationInput | Prisma.MedicalHistoryOrderByWithRelationInput[]
-  cursor?: Prisma.MedicalHistoryWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.MedicalHistoryScalarFieldEnum | Prisma.MedicalHistoryScalarFieldEnum[]
-}
-
-/**
  * Business.events
  */
 export type Business$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Events
+   * Select specific fields to fetch from the Event
    */
-  select?: Prisma.EventsSelect<ExtArgs> | null
+  select?: Prisma.EventSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Events
+   * Omit specific fields from the Event
    */
-  omit?: Prisma.EventsOmit<ExtArgs> | null
+  omit?: Prisma.EventOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.EventsInclude<ExtArgs> | null
-  where?: Prisma.EventsWhereInput
-  orderBy?: Prisma.EventsOrderByWithRelationInput | Prisma.EventsOrderByWithRelationInput[]
-  cursor?: Prisma.EventsWhereUniqueInput
+  include?: Prisma.EventInclude<ExtArgs> | null
+  where?: Prisma.EventWhereInput
+  orderBy?: Prisma.EventOrderByWithRelationInput | Prisma.EventOrderByWithRelationInput[]
+  cursor?: Prisma.EventWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.EventsScalarFieldEnum | Prisma.EventsScalarFieldEnum[]
+  distinct?: Prisma.EventScalarFieldEnum | Prisma.EventScalarFieldEnum[]
 }
 
 /**
@@ -1855,23 +1739,23 @@ export type Business$eventsArgs<ExtArgs extends runtime.Types.Extensions.Interna
  */
 export type Business$appointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Appointments
+   * Select specific fields to fetch from the Appointment
    */
-  select?: Prisma.AppointmentsSelect<ExtArgs> | null
+  select?: Prisma.AppointmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Appointments
+   * Omit specific fields from the Appointment
    */
-  omit?: Prisma.AppointmentsOmit<ExtArgs> | null
+  omit?: Prisma.AppointmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AppointmentsInclude<ExtArgs> | null
-  where?: Prisma.AppointmentsWhereInput
-  orderBy?: Prisma.AppointmentsOrderByWithRelationInput | Prisma.AppointmentsOrderByWithRelationInput[]
-  cursor?: Prisma.AppointmentsWhereUniqueInput
+  include?: Prisma.AppointmentInclude<ExtArgs> | null
+  where?: Prisma.AppointmentWhereInput
+  orderBy?: Prisma.AppointmentOrderByWithRelationInput | Prisma.AppointmentOrderByWithRelationInput[]
+  cursor?: Prisma.AppointmentWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.AppointmentsScalarFieldEnum | Prisma.AppointmentsScalarFieldEnum[]
+  distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
 }
 
 /**

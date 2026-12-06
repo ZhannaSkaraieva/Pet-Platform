@@ -1,25 +1,22 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PetsDataService } from './pets.data-service.js';
-import { CreatePet, ResponsePet } from './entities/pet.entity.js';
+import { CreatePet, ResponsePet, UpdatePet } from './entities/pet.entity.js';
 import { UpdatePetDto } from './dto/update-pet.dto.js';
 
 @Injectable()
 export class PetsService {
   constructor(private readonly petsDataService: PetsDataService) {}
 
-  async createNewPet(
-    petType: CreatePet,
-    ownerId: string,
-  ): Promise<ResponsePet> {
-    return await this.petsDataService.createNewPet({ ...petType, ownerId });
+  async createNewPet(data: CreatePet, userId: number): Promise<ResponsePet> {
+    return await this.petsDataService.createNewPet(data, userId);
   }
 
-  async findAllPets(ownerId: string): Promise<ResponsePet[]> {
-    return await this.petsDataService.findAllPets(ownerId);
+  async findAllPets(userId: number): Promise<ResponsePet[]> {
+    return await this.petsDataService.findAllPets(userId);
   }
 
-  async findOnePetById(id: string, ownerId: string): Promise<ResponsePet> {
-    const pet = await this.petsDataService.findOnePetById(id, ownerId);
+  async findOnePetById(id: number, userId: number): Promise<ResponsePet> {
+    const pet = await this.petsDataService.findOnePetById(id, userId);
     if (!pet) {
       throw new NotFoundException('Pet not found');
     }
@@ -27,27 +24,23 @@ export class PetsService {
   }
 
   async updatePet(
-    id: string,
-    updatePetDto: UpdatePetDto,
-    ownerId: string,
+    id: number,
+    data: UpdatePet,
+    userId: number,
   ): Promise<ResponsePet> {
-    const pet = await this.petsDataService.findOnePetById(id, ownerId);
+    const pet = await this.petsDataService.findOnePetById(id, userId);
     if (!pet) {
       throw new NotFoundException('Pet not found');
     }
-    const updatePet = await this.petsDataService.updatePet(
-      id,
-      updatePetDto,
-      ownerId,
-    );
+    const updatePet = await this.petsDataService.updatePet(id, data, userId);
     return updatePet;
   }
 
-  async removePet(id: string, ownerId: string): Promise<ResponsePet> {
-    const pet = await this.petsDataService.removePet(id, ownerId);
+  async removePet(id: number, userId: number): Promise<ResponsePet> {
+    const pet = await this.petsDataService.findOnePetById(id, userId);
     if (!pet) {
       throw new NotFoundException('Pet not found');
     }
-    return pet;
+    return await this.petsDataService.removePet(id, userId);
   }
 }

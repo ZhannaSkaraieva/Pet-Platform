@@ -33,37 +33,57 @@ export type UserProfile = Prisma.UserProfileModel
  */
 export type UserIdentity = Prisma.UserIdentityModel
 /**
- * Model Pets
+ * Model Pet
  * 
  */
-export type Pets = Prisma.PetsModel
+export type Pet = Prisma.PetModel
 /**
- * Model Posts
+ * Model MedicalProfile
  * 
  */
-export type Posts = Prisma.PostsModel
+export type MedicalProfile = Prisma.MedicalProfileModel
 /**
- * Model Titles
+ * Model Immunization
  * 
  */
-export type Titles = Prisma.TitlesModel
+export type Immunization = Prisma.ImmunizationModel
 /**
- * Model Appointments
+ * Model Allergie
  * 
  */
-export type Appointments = Prisma.AppointmentsModel
+export type Allergie = Prisma.AllergieModel
 /**
- * Model MedicalHistory
+ * Model Medication
  * 
  */
-export type MedicalHistory = Prisma.MedicalHistoryModel
+export type Medication = Prisma.MedicationModel
+/**
+ * Model PetDocuments
+ * 
+ */
+export type PetDocuments = Prisma.PetDocumentsModel
+/**
+ * Model Post
+ * 
+ */
+export type Post = Prisma.PostModel
+/**
+ * Model Achievement
+ * 
+ */
+export type Achievement = Prisma.AchievementModel
+/**
+ * Model Appointment
+ * 
+ */
+export type Appointment = Prisma.AppointmentModel
 /**
  * Model Business
  * 
  */
 export type Business = Prisma.BusinessModel
 /**
- * Model Events
+ * Model Event
  * 
  */
-export type Events = Prisma.EventsModel
+export type Event = Prisma.EventModel

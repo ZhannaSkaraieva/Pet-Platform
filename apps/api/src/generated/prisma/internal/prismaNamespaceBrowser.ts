@@ -54,13 +54,17 @@ export const ModelName = {
   User: 'User',
   UserProfile: 'UserProfile',
   UserIdentity: 'UserIdentity',
-  Pets: 'Pets',
-  Posts: 'Posts',
-  Titles: 'Titles',
-  Appointments: 'Appointments',
-  MedicalHistory: 'MedicalHistory',
+  Pet: 'Pet',
+  MedicalProfile: 'MedicalProfile',
+  Immunization: 'Immunization',
+  Allergie: 'Allergie',
+  Medication: 'Medication',
+  PetDocuments: 'PetDocuments',
+  Post: 'Post',
+  Achievement: 'Achievement',
+  Appointment: 'Appointment',
   Business: 'Business',
-  Events: 'Events'
+  Event: 'Event'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -120,35 +124,96 @@ export const UserIdentityScalarFieldEnum = {
 export type UserIdentityScalarFieldEnum = (typeof UserIdentityScalarFieldEnum)[keyof typeof UserIdentityScalarFieldEnum]
 
 
-export const PetsScalarFieldEnum = {
+export const PetScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  photo_url: 'photo_url',
+  photoUrl: 'photoUrl',
   gender: 'gender',
+  species: 'species',
   breed: 'breed',
-  date_of_birth: 'date_of_birth',
+  dateOfBirth: 'dateOfBirth',
   description: 'description',
-  ownerId: 'ownerId',
+  userId: 'userId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type PetsScalarFieldEnum = (typeof PetsScalarFieldEnum)[keyof typeof PetsScalarFieldEnum]
+export type PetScalarFieldEnum = (typeof PetScalarFieldEnum)[keyof typeof PetScalarFieldEnum]
 
 
-export const PostsScalarFieldEnum = {
+export const MedicalProfileScalarFieldEnum = {
+  id: 'id',
+  currentWeight: 'currentWeight',
+  petId: 'petId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MedicalProfileScalarFieldEnum = (typeof MedicalProfileScalarFieldEnum)[keyof typeof MedicalProfileScalarFieldEnum]
+
+
+export const ImmunizationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  date: 'date',
+  medicalProfileId: 'medicalProfileId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ImmunizationScalarFieldEnum = (typeof ImmunizationScalarFieldEnum)[keyof typeof ImmunizationScalarFieldEnum]
+
+
+export const AllergieScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  medicalProfileId: 'medicalProfileId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AllergieScalarFieldEnum = (typeof AllergieScalarFieldEnum)[keyof typeof AllergieScalarFieldEnum]
+
+
+export const MedicationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  dosage: 'dosage',
+  frequency: 'frequency',
+  medicalProfileId: 'medicalProfileId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MedicationScalarFieldEnum = (typeof MedicationScalarFieldEnum)[keyof typeof MedicationScalarFieldEnum]
+
+
+export const PetDocumentsScalarFieldEnum = {
+  id: 'id',
+  url: 'url',
+  title: 'title',
+  fileKey: 'fileKey',
+  medicalProfileId: 'medicalProfileId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PetDocumentsScalarFieldEnum = (typeof PetDocumentsScalarFieldEnum)[keyof typeof PetDocumentsScalarFieldEnum]
+
+
+export const PostScalarFieldEnum = {
   id: 'id',
   title: 'title',
   content: 'content',
-  authorProfId: 'authorProfId',
+  userId: 'userId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type PostsScalarFieldEnum = (typeof PostsScalarFieldEnum)[keyof typeof PostsScalarFieldEnum]
+export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof PostScalarFieldEnum]
 
 
-export const TitlesScalarFieldEnum = {
+export const AchievementScalarFieldEnum = {
   id: 'id',
   title: 'title',
   description: 'description',
@@ -157,48 +222,34 @@ export const TitlesScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type TitlesScalarFieldEnum = (typeof TitlesScalarFieldEnum)[keyof typeof TitlesScalarFieldEnum]
+export type AchievementScalarFieldEnum = (typeof AchievementScalarFieldEnum)[keyof typeof AchievementScalarFieldEnum]
 
 
-export const AppointmentsScalarFieldEnum = {
+export const AppointmentScalarFieldEnum = {
   id: 'id',
   title: 'title',
   description: 'description',
   date: 'date',
   time: 'time',
-  petId: 'petId',
   businessId: 'businessId',
+  medicalProfileId: 'medicalProfileId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   status: 'status'
 } as const
 
-export type AppointmentsScalarFieldEnum = (typeof AppointmentsScalarFieldEnum)[keyof typeof AppointmentsScalarFieldEnum]
-
-
-export const MedicalHistoryScalarFieldEnum = {
-  id: 'id',
-  title: 'title',
-  description: 'description',
-  date: 'date',
-  petId: 'petId',
-  businessId: 'businessId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type MedicalHistoryScalarFieldEnum = (typeof MedicalHistoryScalarFieldEnum)[keyof typeof MedicalHistoryScalarFieldEnum]
+export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
 
 
 export const BusinessScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  photo_url: 'photo_url',
+  photoUrl: 'photoUrl',
   description: 'description',
   type: 'type',
   city: 'city',
-  address_map_coordinates: 'address_map_coordinates',
-  working_hours: 'working_hours',
+  addressMapCoordinates: 'addressMapCoordinates',
+  workingHours: 'workingHours',
   phone: 'phone',
   email: 'email',
   website: 'website',
@@ -209,10 +260,10 @@ export const BusinessScalarFieldEnum = {
 export type BusinessScalarFieldEnum = (typeof BusinessScalarFieldEnum)[keyof typeof BusinessScalarFieldEnum]
 
 
-export const EventsScalarFieldEnum = {
+export const EventScalarFieldEnum = {
   id: 'id',
   title: 'title',
-  photo_url: 'photo_url',
+  photoUrl: 'photoUrl',
   description: 'description',
   date: 'date',
   petId: 'petId',
@@ -221,7 +272,7 @@ export const EventsScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type EventsScalarFieldEnum = (typeof EventsScalarFieldEnum)[keyof typeof EventsScalarFieldEnum]
+export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -1,60 +1,59 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { Pets } from '../generated/prisma/client.js';
-import { PetsCreateInput } from './entities/pet.entity.js';
-import { UpdatePetDto } from './dto/update-pet.dto.js';
-
+import { Pet, Prisma } from '../generated/prisma/client.js';
 @Injectable()
 export class PetsDataService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createNewPet(data: PetsCreateInput): Promise<Pets> {
-    return await this.prisma.pets.create({
+  async createNewPet(
+    data: Omit<Prisma.PetCreateInput, 'user'>,
+    userId: number,
+  ): Promise<Pet> {
+    return await this.prisma.pet.create({
       data: {
         name: data.name,
-        photo_url: data.photo_url,
+        photoUrl: data.photoUrl || null,
         gender: data.gender,
+        species: data.species,
         breed: data.breed,
-        date_of_birth: data.date_of_birth,
-        description: data.description,
-        owner: {
-          connect: {
-            id: data.ownerId,
-          },
-        },
+        dateOfBirth: data.dateOfBirth,
+        description: data.description || null,
+        user: { connect: { id: userId } },
       },
     });
   }
 
-  async findAllPets(ownerId: string): Promise<Pets[]> {
-    return await this.prisma.pets.findMany({
+  async findAllPets(userId: number): Promise<Pet[]> {
+    return await this.prisma.pet.findMany({
       where: {
-        ownerId: ownerId,
+        user: { id: userId },
       },
     });
   }
 
-  async findOnePetById(id: string, ownerId: string): Promise<Pets | null> {
-    return await this.prisma.pets.findUnique({
+  async findOnePetById(id: number, userId: number): Promise<Pet | null> {
+    return await this.prisma.pet.findUnique({
       where: {
-        ownerId: ownerId,
+        user: { id: userId },
         id: id,
       },
     });
   }
 
   async updatePet(
-    id: string,
-    updatePetDto: UpdatePetDto,
-    ownerId: string,
-  ): Promise<Pets> {
-    return await this.prisma.pets.update({
-      where: { id, ownerId },
-      data: updatePetDto,
+    id: number,
+    data: Prisma.PetUpdateInput,
+    userId: number,
+  ): Promise<Pet> {
+    return await this.prisma.pet.update({
+      where: { id, user: { id: userId } },
+      data: data,
     });
   }
 
-  async removePet(id: string, ownerId: string): Promise<Pets> {
-    return await this.prisma.pets.delete({ where: { id, ownerId } });
+  async removePet(id: number, userId: number): Promise<Pet> {
+    return await this.prisma.pet.delete({
+      where: { id, user: { id: userId } },
+    });
   }
 }

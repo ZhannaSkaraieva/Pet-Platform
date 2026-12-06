@@ -58,7 +58,7 @@ export class UsersService {
     }));
   }
 
-  async findOne(id?: string, email?: string): Promise<UserResponse | null> {
+  async findOne(id?: number, email?: string): Promise<UserResponse | null> {
     if (!id && !email) {
       throw new BadRequestException('Id or email is required');
     }
@@ -69,7 +69,7 @@ export class UsersService {
     return { id: user.id, email: user.email, isVerified: user.isVerified };
   }
 
-  async findById(id: string): Promise<UserResponse> {
+  async findById(id: number): Promise<UserResponse> {
     const user = await this.usersDataService.findOne(id);
     if (!user) {
       throw new NotFoundException('User not found');
@@ -85,7 +85,7 @@ export class UsersService {
     return { id: user.id, email: user.email, isVerified: user.isVerified };
   }
 
-  async updateUser(id: string, userUpdate: UserUpdate): Promise<UserResponse> {
+  async updateUser(id: number, userUpdate: UserUpdate): Promise<UserResponse> {
     const user = await this.usersDataService.findOne(id);
     if (!user) {
       throw new BadRequestException('User not found');
@@ -98,7 +98,7 @@ export class UsersService {
     };
   }
 
-  async deleteUser(id: string): Promise<UserResponse> {
+  async deleteUser(id: number): Promise<UserResponse> {
     const user = await this.usersDataService.findOne(id);
     if (!user) {
       throw new BadRequestException('User not found');
@@ -111,7 +111,7 @@ export class UsersService {
     };
   }
 
-  async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
+  async updatePasswordHash(id: number, passwordHash: string): Promise<void> {
     await this.usersDataService.updatePasswordHash(id, passwordHash);
   }
 }

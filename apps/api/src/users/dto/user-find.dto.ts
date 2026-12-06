@@ -1,10 +1,10 @@
 import { Transform } from 'class-transformer';
-import { IsBoolean, IsEmail, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsEmail, IsNumber, IsOptional } from 'class-validator';
 
 export class FindUsersDto {
   @IsOptional()
-  @IsString()
-  id: string;
+  @IsNumber()
+  id: number;
 
   @IsOptional()
   @IsEmail()

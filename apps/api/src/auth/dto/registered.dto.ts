@@ -1,7 +1,7 @@
 import { RegisteredUser } from '../interface/auth.interface.js';
 
 export class RegisteredDto {
-  id: string;
+  id: number;
   email: string;
   isVerified: boolean;
 

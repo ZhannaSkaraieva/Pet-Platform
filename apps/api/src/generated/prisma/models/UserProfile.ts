@@ -20,13 +20,25 @@ export type UserProfileModel = runtime.Types.Result.DefaultSelection<Prisma.$Use
 
 export type AggregateUserProfile = {
   _count: UserProfileCountAggregateOutputType | null
+  _avg: UserProfileAvgAggregateOutputType | null
+  _sum: UserProfileSumAggregateOutputType | null
   _min: UserProfileMinAggregateOutputType | null
   _max: UserProfileMaxAggregateOutputType | null
 }
 
+export type UserProfileAvgAggregateOutputType = {
+  id: number | null
+  userId: number | null
+}
+
+export type UserProfileSumAggregateOutputType = {
+  id: number | null
+  userId: number | null
+}
+
 export type UserProfileMinAggregateOutputType = {
-  id: string | null
-  userId: string | null
+  id: number | null
+  userId: number | null
   firstName: string | null
   lastName: string | null
   phone: string | null
@@ -38,8 +50,8 @@ export type UserProfileMinAggregateOutputType = {
 }
 
 export type UserProfileMaxAggregateOutputType = {
-  id: string | null
-  userId: string | null
+  id: number | null
+  userId: number | null
   firstName: string | null
   lastName: string | null
   phone: string | null
@@ -64,6 +76,16 @@ export type UserProfileCountAggregateOutputType = {
   _all: number
 }
 
+
+export type UserProfileAvgAggregateInputType = {
+  id?: true
+  userId?: true
+}
+
+export type UserProfileSumAggregateInputType = {
+  id?: true
+  userId?: true
+}
 
 export type UserProfileMinAggregateInputType = {
   id?: true
@@ -143,6 +165,18 @@ export type UserProfileAggregateArgs<ExtArgs extends runtime.Types.Extensions.In
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserProfileAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserProfileSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserProfileMinAggregateInputType
@@ -173,13 +207,15 @@ export type UserProfileGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   _count?: UserProfileCountAggregateInputType | true
+  _avg?: UserProfileAvgAggregateInputType
+  _sum?: UserProfileSumAggregateInputType
   _min?: UserProfileMinAggregateInputType
   _max?: UserProfileMaxAggregateInputType
 }
 
 export type UserProfileGroupByOutputType = {
-  id: string
-  userId: string
+  id: number
+  userId: number
   firstName: string | null
   lastName: string | null
   phone: string | null
@@ -189,6 +225,8 @@ export type UserProfileGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   _count: UserProfileCountAggregateOutputType | null
+  _avg: UserProfileAvgAggregateOutputType | null
+  _sum: UserProfileSumAggregateOutputType | null
   _min: UserProfileMinAggregateOutputType | null
   _max: UserProfileMaxAggregateOutputType | null
 }
@@ -212,8 +250,8 @@ export type UserProfileWhereInput = {
   AND?: Prisma.UserProfileWhereInput | Prisma.UserProfileWhereInput[]
   OR?: Prisma.UserProfileWhereInput[]
   NOT?: Prisma.UserProfileWhereInput | Prisma.UserProfileWhereInput[]
-  id?: Prisma.StringFilter<"UserProfile"> | string
-  userId?: Prisma.StringFilter<"UserProfile"> | string
+  id?: Prisma.IntFilter<"UserProfile"> | number
+  userId?: Prisma.IntFilter<"UserProfile"> | number
   firstName?: Prisma.StringNullableFilter<"UserProfile"> | string | null
   lastName?: Prisma.StringNullableFilter<"UserProfile"> | string | null
   phone?: Prisma.StringNullableFilter<"UserProfile"> | string | null
@@ -222,8 +260,8 @@ export type UserProfileWhereInput = {
   address?: Prisma.StringNullableFilter<"UserProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"UserProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserProfile"> | Date | string
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  posts?: Prisma.PostsListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  post?: Prisma.PostListRelationFilter
 }
 
 export type UserProfileOrderByWithRelationInput = {
@@ -238,12 +276,12 @@ export type UserProfileOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
-  posts?: Prisma.PostsOrderByRelationAggregateInput
+  post?: Prisma.PostOrderByRelationAggregateInput
 }
 
 export type UserProfileWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
-  userId?: string
+  id?: number
+  userId?: number
   AND?: Prisma.UserProfileWhereInput | Prisma.UserProfileWhereInput[]
   OR?: Prisma.UserProfileWhereInput[]
   NOT?: Prisma.UserProfileWhereInput | Prisma.UserProfileWhereInput[]
@@ -255,8 +293,8 @@ export type UserProfileWhereUniqueInput = Prisma.AtLeast<{
   address?: Prisma.StringNullableFilter<"UserProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"UserProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserProfile"> | Date | string
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  posts?: Prisma.PostsListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  post?: Prisma.PostListRelationFilter
 }, "id" | "userId">
 
 export type UserProfileOrderByWithAggregationInput = {
@@ -271,16 +309,18 @@ export type UserProfileOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserProfileCountOrderByAggregateInput
+  _avg?: Prisma.UserProfileAvgOrderByAggregateInput
   _max?: Prisma.UserProfileMaxOrderByAggregateInput
   _min?: Prisma.UserProfileMinOrderByAggregateInput
+  _sum?: Prisma.UserProfileSumOrderByAggregateInput
 }
 
 export type UserProfileScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserProfileScalarWhereWithAggregatesInput | Prisma.UserProfileScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserProfileScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserProfileScalarWhereWithAggregatesInput | Prisma.UserProfileScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"UserProfile"> | string
-  userId?: Prisma.StringWithAggregatesFilter<"UserProfile"> | string
+  id?: Prisma.IntWithAggregatesFilter<"UserProfile"> | number
+  userId?: Prisma.IntWithAggregatesFilter<"UserProfile"> | number
   firstName?: Prisma.StringNullableWithAggregatesFilter<"UserProfile"> | string | null
   lastName?: Prisma.StringNullableWithAggregatesFilter<"UserProfile"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"UserProfile"> | string | null
@@ -292,7 +332,6 @@ export type UserProfileScalarWhereWithAggregatesInput = {
 }
 
 export type UserProfileCreateInput = {
-  id?: string
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
@@ -301,13 +340,13 @@ export type UserProfileCreateInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutProfileInput
-  posts?: Prisma.PostsCreateNestedManyWithoutAuthorProfInput
+  user: Prisma.UserCreateNestedOneWithoutProfileInput
+  post?: Prisma.PostCreateNestedManyWithoutUserInput
 }
 
 export type UserProfileUncheckedCreateInput = {
-  id?: string
-  userId: string
+  id?: number
+  userId: number
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
@@ -316,11 +355,10 @@ export type UserProfileUncheckedCreateInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  posts?: Prisma.PostsUncheckedCreateNestedManyWithoutAuthorProfInput
+  post?: Prisma.PostUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserProfileUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -329,13 +367,13 @@ export type UserProfileUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutProfileNestedInput
-  posts?: Prisma.PostsUpdateManyWithoutAuthorProfNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutProfileNestedInput
+  post?: Prisma.PostUpdateManyWithoutUserNestedInput
 }
 
 export type UserProfileUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -344,12 +382,12 @@ export type UserProfileUncheckedUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  posts?: Prisma.PostsUncheckedUpdateManyWithoutAuthorProfNestedInput
+  post?: Prisma.PostUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserProfileCreateManyInput = {
-  id?: string
-  userId: string
+  id?: number
+  userId: number
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
@@ -361,7 +399,6 @@ export type UserProfileCreateManyInput = {
 }
 
 export type UserProfileUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -373,8 +410,8 @@ export type UserProfileUpdateManyMutationInput = {
 }
 
 export type UserProfileUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -403,6 +440,11 @@ export type UserProfileCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type UserProfileAvgOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
 export type UserProfileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -427,6 +469,11 @@ export type UserProfileMinOrderByAggregateInput = {
   address?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type UserProfileSumOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type UserProfileScalarRelationFilter = {
@@ -466,22 +513,21 @@ export type UserProfileUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserProfileUpdateToOneWithWhereWithoutUserInput, Prisma.UserProfileUpdateWithoutUserInput>, Prisma.UserProfileUncheckedUpdateWithoutUserInput>
 }
 
-export type UserProfileCreateNestedOneWithoutPostsInput = {
-  create?: Prisma.XOR<Prisma.UserProfileCreateWithoutPostsInput, Prisma.UserProfileUncheckedCreateWithoutPostsInput>
-  connectOrCreate?: Prisma.UserProfileCreateOrConnectWithoutPostsInput
+export type UserProfileCreateNestedOneWithoutPostInput = {
+  create?: Prisma.XOR<Prisma.UserProfileCreateWithoutPostInput, Prisma.UserProfileUncheckedCreateWithoutPostInput>
+  connectOrCreate?: Prisma.UserProfileCreateOrConnectWithoutPostInput
   connect?: Prisma.UserProfileWhereUniqueInput
 }
 
-export type UserProfileUpdateOneRequiredWithoutPostsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserProfileCreateWithoutPostsInput, Prisma.UserProfileUncheckedCreateWithoutPostsInput>
-  connectOrCreate?: Prisma.UserProfileCreateOrConnectWithoutPostsInput
-  upsert?: Prisma.UserProfileUpsertWithoutPostsInput
+export type UserProfileUpdateOneRequiredWithoutPostNestedInput = {
+  create?: Prisma.XOR<Prisma.UserProfileCreateWithoutPostInput, Prisma.UserProfileUncheckedCreateWithoutPostInput>
+  connectOrCreate?: Prisma.UserProfileCreateOrConnectWithoutPostInput
+  upsert?: Prisma.UserProfileUpsertWithoutPostInput
   connect?: Prisma.UserProfileWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserProfileUpdateToOneWithWhereWithoutPostsInput, Prisma.UserProfileUpdateWithoutPostsInput>, Prisma.UserProfileUncheckedUpdateWithoutPostsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserProfileUpdateToOneWithWhereWithoutPostInput, Prisma.UserProfileUpdateWithoutPostInput>, Prisma.UserProfileUncheckedUpdateWithoutPostInput>
 }
 
 export type UserProfileCreateWithoutUserInput = {
-  id?: string
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
@@ -490,11 +536,11 @@ export type UserProfileCreateWithoutUserInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  posts?: Prisma.PostsCreateNestedManyWithoutAuthorProfInput
+  post?: Prisma.PostCreateNestedManyWithoutUserInput
 }
 
 export type UserProfileUncheckedCreateWithoutUserInput = {
-  id?: string
+  id?: number
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
@@ -503,7 +549,7 @@ export type UserProfileUncheckedCreateWithoutUserInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  posts?: Prisma.PostsUncheckedCreateNestedManyWithoutAuthorProfInput
+  post?: Prisma.PostUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserProfileCreateOrConnectWithoutUserInput = {
@@ -523,7 +569,6 @@ export type UserProfileUpdateToOneWithWhereWithoutUserInput = {
 }
 
 export type UserProfileUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -532,11 +577,11 @@ export type UserProfileUpdateWithoutUserInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  posts?: Prisma.PostsUpdateManyWithoutAuthorProfNestedInput
+  post?: Prisma.PostUpdateManyWithoutUserNestedInput
 }
 
 export type UserProfileUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -545,11 +590,10 @@ export type UserProfileUncheckedUpdateWithoutUserInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  posts?: Prisma.PostsUncheckedUpdateManyWithoutAuthorProfNestedInput
+  post?: Prisma.PostUncheckedUpdateManyWithoutUserNestedInput
 }
 
-export type UserProfileCreateWithoutPostsInput = {
-  id?: string
+export type UserProfileCreateWithoutPostInput = {
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
@@ -558,12 +602,12 @@ export type UserProfileCreateWithoutPostsInput = {
   address?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutProfileInput
+  user: Prisma.UserCreateNestedOneWithoutProfileInput
 }
 
-export type UserProfileUncheckedCreateWithoutPostsInput = {
-  id?: string
-  userId: string
+export type UserProfileUncheckedCreateWithoutPostInput = {
+  id?: number
+  userId: number
   firstName?: string | null
   lastName?: string | null
   phone?: string | null
@@ -574,24 +618,23 @@ export type UserProfileUncheckedCreateWithoutPostsInput = {
   updatedAt?: Date | string
 }
 
-export type UserProfileCreateOrConnectWithoutPostsInput = {
+export type UserProfileCreateOrConnectWithoutPostInput = {
   where: Prisma.UserProfileWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserProfileCreateWithoutPostsInput, Prisma.UserProfileUncheckedCreateWithoutPostsInput>
+  create: Prisma.XOR<Prisma.UserProfileCreateWithoutPostInput, Prisma.UserProfileUncheckedCreateWithoutPostInput>
 }
 
-export type UserProfileUpsertWithoutPostsInput = {
-  update: Prisma.XOR<Prisma.UserProfileUpdateWithoutPostsInput, Prisma.UserProfileUncheckedUpdateWithoutPostsInput>
-  create: Prisma.XOR<Prisma.UserProfileCreateWithoutPostsInput, Prisma.UserProfileUncheckedCreateWithoutPostsInput>
+export type UserProfileUpsertWithoutPostInput = {
+  update: Prisma.XOR<Prisma.UserProfileUpdateWithoutPostInput, Prisma.UserProfileUncheckedUpdateWithoutPostInput>
+  create: Prisma.XOR<Prisma.UserProfileCreateWithoutPostInput, Prisma.UserProfileUncheckedCreateWithoutPostInput>
   where?: Prisma.UserProfileWhereInput
 }
 
-export type UserProfileUpdateToOneWithWhereWithoutPostsInput = {
+export type UserProfileUpdateToOneWithWhereWithoutPostInput = {
   where?: Prisma.UserProfileWhereInput
-  data: Prisma.XOR<Prisma.UserProfileUpdateWithoutPostsInput, Prisma.UserProfileUncheckedUpdateWithoutPostsInput>
+  data: Prisma.XOR<Prisma.UserProfileUpdateWithoutPostInput, Prisma.UserProfileUncheckedUpdateWithoutPostInput>
 }
 
-export type UserProfileUpdateWithoutPostsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+export type UserProfileUpdateWithoutPostInput = {
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -600,12 +643,12 @@ export type UserProfileUpdateWithoutPostsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutProfileNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutProfileNestedInput
 }
 
-export type UserProfileUncheckedUpdateWithoutPostsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+export type UserProfileUncheckedUpdateWithoutPostInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -622,11 +665,11 @@ export type UserProfileUncheckedUpdateWithoutPostsInput = {
  */
 
 export type UserProfileCountOutputType = {
-  posts: number
+  post: number
 }
 
 export type UserProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  posts?: boolean | UserProfileCountOutputTypeCountPostsArgs
+  post?: boolean | UserProfileCountOutputTypeCountPostArgs
 }
 
 /**
@@ -642,8 +685,8 @@ export type UserProfileCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.
 /**
  * UserProfileCountOutputType without action
  */
-export type UserProfileCountOutputTypeCountPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PostsWhereInput
+export type UserProfileCountOutputTypeCountPostArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PostWhereInput
 }
 
 
@@ -658,8 +701,8 @@ export type UserProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   address?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserProfile$userArgs<ExtArgs>
-  posts?: boolean | Prisma.UserProfile$postsArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.UserProfile$postArgs<ExtArgs>
   _count?: boolean | Prisma.UserProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userProfile"]>
 
@@ -674,7 +717,7 @@ export type UserProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   address?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserProfile$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userProfile"]>
 
 export type UserProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -688,7 +731,7 @@ export type UserProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   address?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.UserProfile$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userProfile"]>
 
 export type UserProfileSelectScalar = {
@@ -706,26 +749,26 @@ export type UserProfileSelectScalar = {
 
 export type UserProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "phone" | "country" | "city" | "address" | "createdAt" | "updatedAt", ExtArgs["result"]["userProfile"]>
 export type UserProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserProfile$userArgs<ExtArgs>
-  posts?: boolean | Prisma.UserProfile$postsArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.UserProfile$postArgs<ExtArgs>
   _count?: boolean | Prisma.UserProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserProfile$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type UserProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserProfile$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $UserProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserProfile"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs> | null
-    posts: Prisma.$PostsPayload<ExtArgs>[]
+    user: Prisma.$UserPayload<ExtArgs>
+    post: Prisma.$PostPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
-    userId: string
+    id: number
+    userId: number
     firstName: string | null
     lastName: string | null
     phone: string | null
@@ -1128,8 +1171,8 @@ readonly fields: UserProfileFieldRefs;
  */
 export interface Prisma__UserProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserProfile$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserProfile$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  posts<T extends Prisma.UserProfile$postsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserProfile$postsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  post<T extends Prisma.UserProfile$postArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserProfile$postArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1159,8 +1202,8 @@ export interface Prisma__UserProfileClient<T, Null = never, ExtArgs extends runt
  * Fields of the UserProfile model
  */
 export interface UserProfileFieldRefs {
-  readonly id: Prisma.FieldRef<"UserProfile", 'String'>
-  readonly userId: Prisma.FieldRef<"UserProfile", 'String'>
+  readonly id: Prisma.FieldRef<"UserProfile", 'Int'>
+  readonly userId: Prisma.FieldRef<"UserProfile", 'Int'>
   readonly firstName: Prisma.FieldRef<"UserProfile", 'String'>
   readonly lastName: Prisma.FieldRef<"UserProfile", 'String'>
   readonly phone: Prisma.FieldRef<"UserProfile", 'String'>
@@ -1570,46 +1613,27 @@ export type UserProfileDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * UserProfile.user
+ * UserProfile.post
  */
-export type UserProfile$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type UserProfile$postArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the User
+   * Select specific fields to fetch from the Post
    */
-  select?: Prisma.UserSelect<ExtArgs> | null
+  select?: Prisma.PostSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the User
+   * Omit specific fields from the Post
    */
-  omit?: Prisma.UserOmit<ExtArgs> | null
+  omit?: Prisma.PostOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.UserInclude<ExtArgs> | null
-  where?: Prisma.UserWhereInput
-}
-
-/**
- * UserProfile.posts
- */
-export type UserProfile$postsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Posts
-   */
-  select?: Prisma.PostsSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Posts
-   */
-  omit?: Prisma.PostsOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PostsInclude<ExtArgs> | null
-  where?: Prisma.PostsWhereInput
-  orderBy?: Prisma.PostsOrderByWithRelationInput | Prisma.PostsOrderByWithRelationInput[]
-  cursor?: Prisma.PostsWhereUniqueInput
+  include?: Prisma.PostInclude<ExtArgs> | null
+  where?: Prisma.PostWhereInput
+  orderBy?: Prisma.PostOrderByWithRelationInput | Prisma.PostOrderByWithRelationInput[]
+  cursor?: Prisma.PostWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.PostsScalarFieldEnum | Prisma.PostsScalarFieldEnum[]
+  distinct?: Prisma.PostScalarFieldEnum | Prisma.PostScalarFieldEnum[]
 }
 
 /**

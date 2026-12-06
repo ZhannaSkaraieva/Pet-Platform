@@ -21,41 +21,39 @@ export class PetsController {
   @Post()
   async createNewPet(
     @Body() dto: CreatePetDto,
-    @CurrentUser() owner: UserResponseDto,
+    @CurrentUser() userId: number,
   ): Promise<ResponsePetDto> {
-    return await this.petsService.createNewPet(dto, owner.id);
+    return await this.petsService.createNewPet(dto, userId);
   }
 
   @Get()
-  async findAllPets(
-    @CurrentUser() owner: UserResponseDto,
-  ): Promise<ResponsePetDto[]> {
-    const pets = await this.petsService.findAllPets(owner.id);
+  async findAllPets(@CurrentUser() userId: number): Promise<ResponsePetDto[]> {
+    const pets = await this.petsService.findAllPets(userId);
     return pets.map((pet) => new ResponsePetDto(pet));
   }
 
   @Get(':id')
   async findOnePetById(
-    @Param('id') id: string,
-    @CurrentUser() owner: UserResponseDto,
+    @Param('id') id: number,
+    @CurrentUser() userId: number,
   ): Promise<ResponsePetDto> {
-    return await this.petsService.findOnePetById(id, owner.id);
+    return await this.petsService.findOnePetById(id, userId);
   }
 
   @Patch(':id')
   async updatePet(
-    @Param('id') id: string,
+    @Param('id') id: number,
     @Body() updatePetDto: UpdatePetDto,
-    @CurrentUser() owner: UserResponseDto,
+    @CurrentUser() userId: number,
   ): Promise<ResponsePetDto> {
-    return await this.petsService.updatePet(id, updatePetDto, owner.id);
+    return await this.petsService.updatePet(id, updatePetDto, userId);
   }
 
   @Delete(':id')
   async removePet(
-    @Param('id') id: string,
-    @CurrentUser() owner: UserResponseDto,
+    @Param('id') id: number,
+    @CurrentUser() userId: number,
   ): Promise<ResponsePetDto> {
-    return await this.petsService.removePet(id, owner.id);
+    return await this.petsService.removePet(id, userId);
   }
 }

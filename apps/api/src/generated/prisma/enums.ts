@@ -10,30 +10,42 @@
 */
 
 export const Gender = {
-  male: 'male',
-  female: 'female'
+  MALE: 'MALE',
+  FEMALE: 'FEMALE'
 } as const
 
 export type Gender = (typeof Gender)[keyof typeof Gender]
 
 
+export const Species = {
+  DOG: 'DOG',
+  CAT: 'CAT',
+  BIRD: 'BIRD',
+  RODENT: 'RODENT',
+  REPTILE: 'REPTILE',
+  OTHER: 'OTHER'
+} as const
+
+export type Species = (typeof Species)[keyof typeof Species]
+
+
 export const AppointmentStatus = {
-  pending: 'pending',
-  confirmed: 'confirmed',
-  cancelled: 'cancelled',
-  completed: 'completed'
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  COMPLETED: 'COMPLETED'
 } as const
 
 export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus]
 
 
 export const BusinessType = {
-  exhibition: 'exhibition',
-  meeting: 'meeting',
-  clinic: 'clinic',
-  grooming: 'grooming',
-  shop: 'shop',
-  treiner: 'treiner'
+  EXHIBITION: 'EXHIBITION',
+  MEETING: 'MEETING',
+  CLINIC: 'CLINIC',
+  GROOMING: 'GROOMING',
+  SHOP: 'SHOP',
+  TRAINER: 'TRAINER'
 } as const
 
 export type BusinessType = (typeof BusinessType)[keyof typeof BusinessType]

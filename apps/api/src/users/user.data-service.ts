@@ -25,7 +25,7 @@ export class UsersDataService {
     return await this.prisma.user.findMany(data);
   }
 
-  async findOne(id?: string, email?: string): Promise<User | null> {
+  async findOne(id?: number, email?: string): Promise<User | null> {
     return await this.prisma.user.findFirst({
       where: {
         ...(id && { id }),
@@ -34,20 +34,20 @@ export class UsersDataService {
     });
   }
 
-  async update(id: string, data: Prisma.UserUpdateInput): Promise<User> {
+  async update(id: number, data: Prisma.UserUpdateInput): Promise<User> {
     return await this.prisma.user.update({
       where: { id },
       data: data,
     });
   }
 
-  async delete(id: string): Promise<User> {
+  async delete(id: number): Promise<User> {
     return await this.prisma.user.delete({
       where: { id },
     });
   }
 
-  async updatePasswordHash(id: string, passwordHash: string): Promise<User> {
+  async updatePasswordHash(id: number, passwordHash: string): Promise<User> {
     return await this.prisma.user.update({
       where: { id },
       data: { passwordHash },

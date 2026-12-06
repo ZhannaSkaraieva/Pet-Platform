@@ -1,5 +1,5 @@
 export interface UserResponse {
-  id: string;
+  id: number;
   email: string;
   isVerified: boolean;
 }
@@ -14,7 +14,7 @@ export interface UserUpdate {
 }
 
 export interface FindUsers {
-  id?: string;
+  id?: number;
   email?: string;
   isVerified?: boolean;
 }

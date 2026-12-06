@@ -18,9 +18,9 @@ import { PetsModule } from './pets/pets.module.js';
 import { PostsModule } from './posts/posts.module.js';
 import { TitlesModule } from './titles/titles.module.js';
 import { AppointmentsModule } from './appointments/appointments.module.js';
-import { MedicalhistoryModule } from './medicalhistory/medicalhistory.module.js';
 import { BusinessModule } from './business/business.module.js';
 import { EventsModule } from './events/events.module.js';
+import { MedicalProfileModule } from './medicalprofile/medicalprofile.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -80,7 +80,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PostsModule,
     TitlesModule,
     AppointmentsModule,
-    MedicalhistoryModule,
+    MedicalProfileModule,
     BusinessModule,
     EventsModule,
   ],

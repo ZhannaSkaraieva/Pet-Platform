@@ -20,12 +20,22 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
 
+export type UserAvgAggregateOutputType = {
+  id: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  id: number | null
+}
+
 export type UserMinAggregateOutputType = {
-  id: string | null
+  id: number | null
   email: string | null
   password: string | null
   isVerified: boolean | null
@@ -36,7 +46,7 @@ export type UserMinAggregateOutputType = {
 }
 
 export type UserMaxAggregateOutputType = {
-  id: string | null
+  id: number | null
   email: string | null
   password: string | null
   isVerified: boolean | null
@@ -58,6 +68,14 @@ export type UserCountAggregateOutputType = {
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  id?: true
+}
+
+export type UserSumAggregateInputType = {
+  id?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -131,6 +149,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -161,12 +191,14 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
 
 export type UserGroupByOutputType = {
-  id: string
+  id: number
   email: string
   password: string | null
   isVerified: boolean
@@ -175,6 +207,8 @@ export type UserGroupByOutputType = {
   isAnonymized: boolean
   anonymizedAt: Date | null
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -198,7 +232,7 @@ export type UserWhereInput = {
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  id?: Prisma.StringFilter<"User"> | string
+  id?: Prisma.IntFilter<"User"> | number
   email?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringNullableFilter<"User"> | string | null
   isVerified?: Prisma.BoolFilter<"User"> | boolean
@@ -208,7 +242,7 @@ export type UserWhereInput = {
   anonymizedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   identities?: Prisma.UserIdentityListRelationFilter
   profile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
-  pets?: Prisma.PetsListRelationFilter
+  pets?: Prisma.PetListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -222,11 +256,11 @@ export type UserOrderByWithRelationInput = {
   anonymizedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   identities?: Prisma.UserIdentityOrderByRelationAggregateInput
   profile?: Prisma.UserProfileOrderByWithRelationInput
-  pets?: Prisma.PetsOrderByRelationAggregateInput
+  pets?: Prisma.PetOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
+  id?: number
   email?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
@@ -239,7 +273,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   anonymizedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   identities?: Prisma.UserIdentityListRelationFilter
   profile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
-  pets?: Prisma.PetsListRelationFilter
+  pets?: Prisma.PetListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -252,15 +286,17 @@ export type UserOrderByWithAggregationInput = {
   isAnonymized?: Prisma.SortOrder
   anonymizedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  id?: Prisma.IntWithAggregatesFilter<"User"> | number
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   password?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -271,7 +307,6 @@ export type UserScalarWhereWithAggregatesInput = {
 }
 
 export type UserCreateInput = {
-  id?: string
   email: string
   password?: string | null
   isVerified?: boolean
@@ -281,11 +316,11 @@ export type UserCreateInput = {
   anonymizedAt?: Date | string | null
   identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
   profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
-  pets?: Prisma.PetsCreateNestedManyWithoutOwnerInput
+  pets?: Prisma.PetCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
-  id?: string
+  id?: number
   email: string
   password?: string | null
   isVerified?: boolean
@@ -295,11 +330,10 @@ export type UserUncheckedCreateInput = {
   anonymizedAt?: Date | string | null
   identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
   profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
-  pets?: Prisma.PetsUncheckedCreateNestedManyWithoutOwnerInput
+  pets?: Prisma.PetUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -309,11 +343,11 @@ export type UserUpdateInput = {
   anonymizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
   profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
-  pets?: Prisma.PetsUpdateManyWithoutOwnerNestedInput
+  pets?: Prisma.PetUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -323,11 +357,11 @@ export type UserUncheckedUpdateInput = {
   anonymizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
   profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
-  pets?: Prisma.PetsUncheckedUpdateManyWithoutOwnerNestedInput
+  pets?: Prisma.PetUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
-  id?: string
+  id?: number
   email: string
   password?: string | null
   isVerified?: boolean
@@ -338,7 +372,6 @@ export type UserCreateManyInput = {
 }
 
 export type UserUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -349,7 +382,7 @@ export type UserUpdateManyMutationInput = {
 }
 
 export type UserUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -368,6 +401,10 @@ export type UserCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   isAnonymized?: Prisma.SortOrder
   anonymizedAt?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  id?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -392,9 +429,8 @@ export type UserMinOrderByAggregateInput = {
   anonymizedAt?: Prisma.SortOrder
 }
 
-export type UserNullableScalarRelationFilter = {
-  is?: Prisma.UserWhereInput | null
-  isNot?: Prisma.UserWhereInput | null
+export type UserSumOrderByAggregateInput = {
+  id?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -422,18 +458,24 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type UserCreateNestedOneWithoutProfileInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutProfileInput, Prisma.UserUncheckedCreateWithoutProfileInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutProfileInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneWithoutProfileNestedInput = {
+export type UserUpdateOneRequiredWithoutProfileNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutProfileInput, Prisma.UserUncheckedCreateWithoutProfileInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutProfileInput
   upsert?: Prisma.UserUpsertWithoutProfileInput
-  disconnect?: Prisma.UserWhereInput | boolean
-  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProfileInput, Prisma.UserUpdateWithoutProfileInput>, Prisma.UserUncheckedUpdateWithoutProfileInput>
 }
@@ -467,7 +509,6 @@ export type UserUpdateOneRequiredWithoutPetsNestedInput = {
 }
 
 export type UserCreateWithoutProfileInput = {
-  id?: string
   email: string
   password?: string | null
   isVerified?: boolean
@@ -476,11 +517,11 @@ export type UserCreateWithoutProfileInput = {
   isAnonymized?: boolean
   anonymizedAt?: Date | string | null
   identities?: Prisma.UserIdentityCreateNestedManyWithoutUserInput
-  pets?: Prisma.PetsCreateNestedManyWithoutOwnerInput
+  pets?: Prisma.PetCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
-  id?: string
+  id?: number
   email: string
   password?: string | null
   isVerified?: boolean
@@ -489,7 +530,7 @@ export type UserUncheckedCreateWithoutProfileInput = {
   isAnonymized?: boolean
   anonymizedAt?: Date | string | null
   identities?: Prisma.UserIdentityUncheckedCreateNestedManyWithoutUserInput
-  pets?: Prisma.PetsUncheckedCreateNestedManyWithoutOwnerInput
+  pets?: Prisma.PetUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProfileInput = {
@@ -509,7 +550,6 @@ export type UserUpdateToOneWithWhereWithoutProfileInput = {
 }
 
 export type UserUpdateWithoutProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -518,11 +558,11 @@ export type UserUpdateWithoutProfileInput = {
   isAnonymized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   anonymizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   identities?: Prisma.UserIdentityUpdateManyWithoutUserNestedInput
-  pets?: Prisma.PetsUpdateManyWithoutOwnerNestedInput
+  pets?: Prisma.PetUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -531,11 +571,10 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   isAnonymized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   anonymizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   identities?: Prisma.UserIdentityUncheckedUpdateManyWithoutUserNestedInput
-  pets?: Prisma.PetsUncheckedUpdateManyWithoutOwnerNestedInput
+  pets?: Prisma.PetUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutIdentitiesInput = {
-  id?: string
   email: string
   password?: string | null
   isVerified?: boolean
@@ -544,11 +583,11 @@ export type UserCreateWithoutIdentitiesInput = {
   isAnonymized?: boolean
   anonymizedAt?: Date | string | null
   profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
-  pets?: Prisma.PetsCreateNestedManyWithoutOwnerInput
+  pets?: Prisma.PetCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutIdentitiesInput = {
-  id?: string
+  id?: number
   email: string
   password?: string | null
   isVerified?: boolean
@@ -557,7 +596,7 @@ export type UserUncheckedCreateWithoutIdentitiesInput = {
   isAnonymized?: boolean
   anonymizedAt?: Date | string | null
   profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
-  pets?: Prisma.PetsUncheckedCreateNestedManyWithoutOwnerInput
+  pets?: Prisma.PetUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutIdentitiesInput = {
@@ -577,7 +616,6 @@ export type UserUpdateToOneWithWhereWithoutIdentitiesInput = {
 }
 
 export type UserUpdateWithoutIdentitiesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -586,11 +624,11 @@ export type UserUpdateWithoutIdentitiesInput = {
   isAnonymized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   anonymizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
-  pets?: Prisma.PetsUpdateManyWithoutOwnerNestedInput
+  pets?: Prisma.PetUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdentitiesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -599,11 +637,10 @@ export type UserUncheckedUpdateWithoutIdentitiesInput = {
   isAnonymized?: Prisma.BoolFieldUpdateOperationsInput | boolean
   anonymizedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
-  pets?: Prisma.PetsUncheckedUpdateManyWithoutOwnerNestedInput
+  pets?: Prisma.PetUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPetsInput = {
-  id?: string
   email: string
   password?: string | null
   isVerified?: boolean
@@ -616,7 +653,7 @@ export type UserCreateWithoutPetsInput = {
 }
 
 export type UserUncheckedCreateWithoutPetsInput = {
-  id?: string
+  id?: number
   email: string
   password?: string | null
   isVerified?: boolean
@@ -645,7 +682,6 @@ export type UserUpdateToOneWithWhereWithoutPetsInput = {
 }
 
 export type UserUpdateWithoutPetsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -658,7 +694,7 @@ export type UserUpdateWithoutPetsInput = {
 }
 
 export type UserUncheckedUpdateWithoutPetsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -706,7 +742,7 @@ export type UserCountOutputTypeCountIdentitiesArgs<ExtArgs extends runtime.Types
  * UserCountOutputType without action
  */
 export type UserCountOutputTypeCountPetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PetsWhereInput
+  where?: Prisma.PetWhereInput
 }
 
 
@@ -773,10 +809,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     identities: Prisma.$UserIdentityPayload<ExtArgs>[]
     profile: Prisma.$UserProfilePayload<ExtArgs> | null
-    pets: Prisma.$PetsPayload<ExtArgs>[]
+    pets: Prisma.$PetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
+    id: number
     email: string
     password: string | null
     isVerified: boolean
@@ -1180,7 +1216,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   identities<T extends Prisma.User$identitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserIdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   profile<T extends Prisma.User$profileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$profileArgs<ExtArgs>>): Prisma.Prisma__UserProfileClient<runtime.Types.Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  pets<T extends Prisma.User$petsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$petsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PetsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pets<T extends Prisma.User$petsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$petsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1210,7 +1246,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the User model
  */
 export interface UserFieldRefs {
-  readonly id: Prisma.FieldRef<"User", 'String'>
+  readonly id: Prisma.FieldRef<"User", 'Int'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
@@ -1658,23 +1694,23 @@ export type User$profileArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
  */
 export type User$petsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Pets
+   * Select specific fields to fetch from the Pet
    */
-  select?: Prisma.PetsSelect<ExtArgs> | null
+  select?: Prisma.PetSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Pets
+   * Omit specific fields from the Pet
    */
-  omit?: Prisma.PetsOmit<ExtArgs> | null
+  omit?: Prisma.PetOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.PetsInclude<ExtArgs> | null
-  where?: Prisma.PetsWhereInput
-  orderBy?: Prisma.PetsOrderByWithRelationInput | Prisma.PetsOrderByWithRelationInput[]
-  cursor?: Prisma.PetsWhereUniqueInput
+  include?: Prisma.PetInclude<ExtArgs> | null
+  where?: Prisma.PetWhereInput
+  orderBy?: Prisma.PetOrderByWithRelationInput | Prisma.PetOrderByWithRelationInput[]
+  cursor?: Prisma.PetWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.PetsScalarFieldEnum | Prisma.PetsScalarFieldEnum[]
+  distinct?: Prisma.PetScalarFieldEnum | Prisma.PetScalarFieldEnum[]
 }
 
 /**

@@ -35,7 +35,7 @@ export class PasswordResetMailer extends PasswordResetHandler {
     const found = await this.authservice.findForPasswordReset(email);
     return (
       found && {
-        id: found.id,
+        id: String(found.id),
         email: found.email,
         passwordHash: found.password,
       }
@@ -46,7 +46,7 @@ export class PasswordResetMailer extends PasswordResetHandler {
     await this.mailer.send(PasswordResetMail, { to: link.email, data: link });
   }
 
-  updatePassword(userId: string, passwordHash: string) {
+  updatePassword(userId: number, passwordHash: string) {
     return this.authservice.updatePasswordHash(userId, passwordHash);
   }
 }

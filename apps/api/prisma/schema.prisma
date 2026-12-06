@@ -13,7 +13,7 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
+  id        Int      @id @default(autoincrement())
   email     String   @unique
   password  String?
   isVerified    Boolean  @default(false)
@@ -26,13 +26,14 @@ model User {
   anonymizedAt   DateTime?
   profile    UserProfile? 
   pets       Pet[]
+
 }
 
 model UserProfile {
-  id        String   @id @default(uuid())
+  id        Int   @id @default(autoincrement())
 
-  userId    String @unique
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int @unique
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   firstName String?
   lastName  String?
@@ -41,7 +42,7 @@ model UserProfile {
   city      String?
   address   String?
 
-  posts     Posts[]
+  post     Post[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -50,11 +51,13 @@ model UserProfile {
 }
 
 model UserIdentity {
-  id        String   @id @default(uuid())
+  id        Int   @id @default(autoincrement())
   provider  String                  // "google"
-  subject   String                  // постоянный id аккаунта у Google
-  userId    String
+  subject   String 
+                   // постоянный id аккаунта у Google
+  userId    Int
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   createdAt DateTime @default(now())
 
   @@unique([provider, subject])
@@ -62,52 +65,125 @@ model UserIdentity {
 }
 
 model Pet {
-  id        String   @id @default(uuid())
+  id        Int   @id @default(autoincrement())
   name      String
-  photoUrl  String? @map("photo_url")
+  photoUrl  String? 
   gender     Gender 
-  breed     String
-  dateOfBirth DateTime @map("date_of_birth")
+  species    Species
+  breed     String 
+  dateOfBirth DateTime 
   description String?
   
-  ownerId   String
-  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  userId   Int
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  titles   Titles[]
-  appointments Appointments[]
-  medical_history MedicalHistory[]
-  events   Events[]
+  achievements   Achievement[] 
+  events   Event[]
+  
+
+  medicalProfile  MedicalProfile? 
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([ownerId])
-  
-  
+  @@index([userId])
 }
 
 enum Gender {
-  male
-  female
+  MALE
+  FEMALE
 }
 
-model Posts {
-  id        String   @id @default(uuid())
-  title     String
-  content   String?
-  authorProfId  String
-  authorProf    UserProfile @relation(fields: [authorProfId], references: [id], onDelete: Cascade)
+enum Species {
+  DOG
+  CAT 
+  BIRD 
+  RODENT
+  REPTILE
+  OTHER
+}
+
+model MedicalProfile {
+  id        Int   @id @default(autoincrement())
+  currentWeight Float?
+  petDocuments PetDocuments[]
+  
+  petId    Int @unique
+  pet      Pet    @relation(fields: [petId], references: [id], onDelete: Cascade)
+  
+
+  immunizations Immunization[]
+  allergies Allergie[]
+  appointments Appointment[]
+  medications Medication[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Immunization {
+  id        Int   @id @default(autoincrement())
+  name      String
+  date      DateTime
+  medicalProfileId Int
+  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([authorProfId])
+  @@index([medicalProfileId])
+}
+model Allergie {
+  id        Int   @id @default(autoincrement())
+  name      String
+  medicalProfileId Int
+  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([medicalProfileId])
 }
 
-model Titles {
-  id        String   @id @default(uuid())
+model Medication {
+  id        Int   @id @default(autoincrement())
+  name      String
+  dosage    String?
+  frequency String?
+  medicalProfileId Int
+  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([medicalProfileId])
+}
+
+model PetDocuments {
+  id        Int   @id @default(autoincrement())
+  url       String
+  title      String
+  fileKey   String?
+  medicalProfileId Int
+  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([medicalProfileId])
+}
+model Post {
+  id        Int   @id @default(autoincrement())
+  title     String
+  content   String
+  userId   Int
+  user    UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Achievement {
+  id        Int   @id @default(autoincrement())
   title     String
   description String?
-  petId     String
+  petId     Int
   pet       Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -115,84 +191,68 @@ model Titles {
   @@index([petId])
 }
 
-model Appointments {
-  id        String   @id @default(uuid())
+model Appointment {
+  id        Int   @id @default(autoincrement())
   title     String
   description String?
   date      DateTime
   time      String
-  petId     String
-  pet       Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
-  businessId String?
-  business   Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  businessId Int
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  medicalProfileId Int
+  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  status    AppointmentStatus   @default(pending)
+  status    AppointmentStatus   @default(PENDING)
 
-  @@index([petId])
+  @@index([businessId])
+  @@index([medicalProfileId])
 }
 
 enum AppointmentStatus {
-  pending
-  confirmed
-  cancelled
-  completed
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
 }
 
-model MedicalHistory {
-  id        String   @id @default(uuid())
-  title     String
-  description String?
-  date      DateTime
-  petId     String
-  pet       Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
-  businessId String
-  business   Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([petId])
-}
 
 model Business {
-  id        String   @id @default(uuid())
+  id        Int   @id @default(autoincrement())
   name      String
-  photo_url  String?
+  photoUrl  String?
   description String?
-  type       BusinessType  @default(exhibition)
+  type       BusinessType  @default(EXHIBITION)
   city      String?
-  address_map_coordinates  String?
-  working_hours String?
+  addressMapCoordinates  String?
+  workingHours String?
   phone     String?
   email     String?
   website   String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  medical_histories MedicalHistory[]
-  events   Events[]
-  appointments Appointments[]
-
-  @@index([name])
+  events   Event[]
+  appointments Appointment[]
 }
 
 enum BusinessType {
-  exhibition
-  meeting
-  clinic
-  grooming
-  shop
-  treiner
+  EXHIBITION
+  MEETING
+  CLINIC
+  GROOMING
+  SHOP
+  TRAINER
 }
 
-model Events {
-  id        String   @id @default(uuid())
+model Event {
+  id        Int   @id @default(autoincrement())
   title     String
-  photo_url  String?
+  photoUrl  String?
   description String?
   date      DateTime
-  petId     String
+  petId     Int
   pet       Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
-  businessId String?
+  businessId Int?
   business   Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

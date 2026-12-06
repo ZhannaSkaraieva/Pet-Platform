@@ -20,23 +20,35 @@ export type UserIdentityModel = runtime.Types.Result.DefaultSelection<Prisma.$Us
 
 export type AggregateUserIdentity = {
   _count: UserIdentityCountAggregateOutputType | null
+  _avg: UserIdentityAvgAggregateOutputType | null
+  _sum: UserIdentitySumAggregateOutputType | null
   _min: UserIdentityMinAggregateOutputType | null
   _max: UserIdentityMaxAggregateOutputType | null
 }
 
+export type UserIdentityAvgAggregateOutputType = {
+  id: number | null
+  userId: number | null
+}
+
+export type UserIdentitySumAggregateOutputType = {
+  id: number | null
+  userId: number | null
+}
+
 export type UserIdentityMinAggregateOutputType = {
-  id: string | null
+  id: number | null
   provider: string | null
   subject: string | null
-  userId: string | null
+  userId: number | null
   createdAt: Date | null
 }
 
 export type UserIdentityMaxAggregateOutputType = {
-  id: string | null
+  id: number | null
   provider: string | null
   subject: string | null
-  userId: string | null
+  userId: number | null
   createdAt: Date | null
 }
 
@@ -49,6 +61,16 @@ export type UserIdentityCountAggregateOutputType = {
   _all: number
 }
 
+
+export type UserIdentityAvgAggregateInputType = {
+  id?: true
+  userId?: true
+}
+
+export type UserIdentitySumAggregateInputType = {
+  id?: true
+  userId?: true
+}
 
 export type UserIdentityMinAggregateInputType = {
   id?: true
@@ -113,6 +135,18 @@ export type UserIdentityAggregateArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserIdentityAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserIdentitySumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserIdentityMinAggregateInputType
@@ -143,17 +177,21 @@ export type UserIdentityGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   _count?: UserIdentityCountAggregateInputType | true
+  _avg?: UserIdentityAvgAggregateInputType
+  _sum?: UserIdentitySumAggregateInputType
   _min?: UserIdentityMinAggregateInputType
   _max?: UserIdentityMaxAggregateInputType
 }
 
 export type UserIdentityGroupByOutputType = {
-  id: string
+  id: number
   provider: string
   subject: string
-  userId: string
+  userId: number
   createdAt: Date
   _count: UserIdentityCountAggregateOutputType | null
+  _avg: UserIdentityAvgAggregateOutputType | null
+  _sum: UserIdentitySumAggregateOutputType | null
   _min: UserIdentityMinAggregateOutputType | null
   _max: UserIdentityMaxAggregateOutputType | null
 }
@@ -177,10 +215,10 @@ export type UserIdentityWhereInput = {
   AND?: Prisma.UserIdentityWhereInput | Prisma.UserIdentityWhereInput[]
   OR?: Prisma.UserIdentityWhereInput[]
   NOT?: Prisma.UserIdentityWhereInput | Prisma.UserIdentityWhereInput[]
-  id?: Prisma.StringFilter<"UserIdentity"> | string
+  id?: Prisma.IntFilter<"UserIdentity"> | number
   provider?: Prisma.StringFilter<"UserIdentity"> | string
   subject?: Prisma.StringFilter<"UserIdentity"> | string
-  userId?: Prisma.StringFilter<"UserIdentity"> | string
+  userId?: Prisma.IntFilter<"UserIdentity"> | number
   createdAt?: Prisma.DateTimeFilter<"UserIdentity"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -195,14 +233,14 @@ export type UserIdentityOrderByWithRelationInput = {
 }
 
 export type UserIdentityWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
+  id?: number
   provider_subject?: Prisma.UserIdentityProviderSubjectCompoundUniqueInput
   AND?: Prisma.UserIdentityWhereInput | Prisma.UserIdentityWhereInput[]
   OR?: Prisma.UserIdentityWhereInput[]
   NOT?: Prisma.UserIdentityWhereInput | Prisma.UserIdentityWhereInput[]
   provider?: Prisma.StringFilter<"UserIdentity"> | string
   subject?: Prisma.StringFilter<"UserIdentity"> | string
-  userId?: Prisma.StringFilter<"UserIdentity"> | string
+  userId?: Prisma.IntFilter<"UserIdentity"> | number
   createdAt?: Prisma.DateTimeFilter<"UserIdentity"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "provider_subject">
@@ -214,23 +252,24 @@ export type UserIdentityOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserIdentityCountOrderByAggregateInput
+  _avg?: Prisma.UserIdentityAvgOrderByAggregateInput
   _max?: Prisma.UserIdentityMaxOrderByAggregateInput
   _min?: Prisma.UserIdentityMinOrderByAggregateInput
+  _sum?: Prisma.UserIdentitySumOrderByAggregateInput
 }
 
 export type UserIdentityScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserIdentityScalarWhereWithAggregatesInput | Prisma.UserIdentityScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserIdentityScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserIdentityScalarWhereWithAggregatesInput | Prisma.UserIdentityScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"UserIdentity"> | string
+  id?: Prisma.IntWithAggregatesFilter<"UserIdentity"> | number
   provider?: Prisma.StringWithAggregatesFilter<"UserIdentity"> | string
   subject?: Prisma.StringWithAggregatesFilter<"UserIdentity"> | string
-  userId?: Prisma.StringWithAggregatesFilter<"UserIdentity"> | string
+  userId?: Prisma.IntWithAggregatesFilter<"UserIdentity"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserIdentity"> | Date | string
 }
 
 export type UserIdentityCreateInput = {
-  id?: string
   provider: string
   subject: string
   createdAt?: Date | string
@@ -238,15 +277,14 @@ export type UserIdentityCreateInput = {
 }
 
 export type UserIdentityUncheckedCreateInput = {
-  id?: string
+  id?: number
   provider: string
   subject: string
-  userId: string
+  userId: number
   createdAt?: Date | string
 }
 
 export type UserIdentityUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -254,33 +292,32 @@ export type UserIdentityUpdateInput = {
 }
 
 export type UserIdentityUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserIdentityCreateManyInput = {
-  id?: string
+  id?: number
   provider: string
   subject: string
-  userId: string
+  userId: number
   createdAt?: Date | string
 }
 
 export type UserIdentityUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserIdentityUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -307,6 +344,11 @@ export type UserIdentityCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
 }
 
+export type UserIdentityAvgOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
 export type UserIdentityMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   provider?: Prisma.SortOrder
@@ -321,6 +363,11 @@ export type UserIdentityMinOrderByAggregateInput = {
   subject?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type UserIdentitySumOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type UserIdentityCreateNestedManyWithoutUserInput = {
@@ -366,14 +413,13 @@ export type UserIdentityUncheckedUpdateManyWithoutUserNestedInput = {
 }
 
 export type UserIdentityCreateWithoutUserInput = {
-  id?: string
   provider: string
   subject: string
   createdAt?: Date | string
 }
 
 export type UserIdentityUncheckedCreateWithoutUserInput = {
-  id?: string
+  id?: number
   provider: string
   subject: string
   createdAt?: Date | string
@@ -409,36 +455,35 @@ export type UserIdentityScalarWhereInput = {
   AND?: Prisma.UserIdentityScalarWhereInput | Prisma.UserIdentityScalarWhereInput[]
   OR?: Prisma.UserIdentityScalarWhereInput[]
   NOT?: Prisma.UserIdentityScalarWhereInput | Prisma.UserIdentityScalarWhereInput[]
-  id?: Prisma.StringFilter<"UserIdentity"> | string
+  id?: Prisma.IntFilter<"UserIdentity"> | number
   provider?: Prisma.StringFilter<"UserIdentity"> | string
   subject?: Prisma.StringFilter<"UserIdentity"> | string
-  userId?: Prisma.StringFilter<"UserIdentity"> | string
+  userId?: Prisma.IntFilter<"UserIdentity"> | number
   createdAt?: Prisma.DateTimeFilter<"UserIdentity"> | Date | string
 }
 
 export type UserIdentityCreateManyUserInput = {
-  id?: string
+  id?: number
   provider: string
   subject: string
   createdAt?: Date | string
 }
 
 export type UserIdentityUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserIdentityUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserIdentityUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -498,10 +543,10 @@ export type $UserIdentityPayload<ExtArgs extends runtime.Types.Extensions.Intern
     user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
+    id: number
     provider: string
     subject: string
-    userId: string
+    userId: number
     createdAt: Date
   }, ExtArgs["result"]["userIdentity"]>
   composites: {}
@@ -927,10 +972,10 @@ export interface Prisma__UserIdentityClient<T, Null = never, ExtArgs extends run
  * Fields of the UserIdentity model
  */
 export interface UserIdentityFieldRefs {
-  readonly id: Prisma.FieldRef<"UserIdentity", 'String'>
+  readonly id: Prisma.FieldRef<"UserIdentity", 'Int'>
   readonly provider: Prisma.FieldRef<"UserIdentity", 'String'>
   readonly subject: Prisma.FieldRef<"UserIdentity", 'String'>
-  readonly userId: Prisma.FieldRef<"UserIdentity", 'String'>
+  readonly userId: Prisma.FieldRef<"UserIdentity", 'Int'>
   readonly createdAt: Prisma.FieldRef<"UserIdentity", 'DateTime'>
 }
     

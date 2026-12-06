@@ -1,22 +1,25 @@
+import { Gender, Species } from '../../generated/prisma/client.js';
 import { ResponsePet } from '../entities/pet.entity.js';
 
 export class ResponsePetDto {
-  id: string;
+  id: number;
   name: string;
-  photo_url?: string | null;
+  photoUrl?: string | null;
   gender: Gender;
   breed: string;
-  date_of_birth: Date;
+  species: Species;
+  dateOfBirth: Date;
   description?: string | null;
-  ownerId: string;
+  userId: number;
   constructor(pet: ResponsePet) {
     this.id = pet.id;
     this.name = pet.name;
-    this.photo_url = pet.photo_url;
+    this.photoUrl = pet.photoUrl;
     this.gender = pet.gender;
     this.breed = pet.breed;
-    this.date_of_birth = pet.date_of_birth;
+    this.species = pet.species;
+    this.dateOfBirth = pet.dateOfBirth;
     this.description = pet.description;
-    this.ownerId = pet.ownerId;
+    this.userId = pet.userId;
   }
 }

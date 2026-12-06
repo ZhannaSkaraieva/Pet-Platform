@@ -61,7 +61,7 @@ export class AuthService {
   }
 
   // Runs when the link is used. It verifies nothing if the address changed since.
-  async markVerified(userId: string, email: string) {
+  async markVerified(userId: number, email: string) {
     return await this.authDataService.markEmailVerified(userId, email);
   }
 
@@ -90,7 +90,7 @@ export class AuthService {
   }
 
   async linkIdentity(
-    userId: string,
+    userId: number,
     provider: string,
     subject: string,
   ): Promise<RegisteredUser | null> {
@@ -98,7 +98,7 @@ export class AuthService {
     return this.authDataService.findById(userId);
   }
 
-  async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
+  async updatePasswordHash(id: number, passwordHash: string): Promise<void> {
     await this.authDataService.updatePasswordHash(id, passwordHash);
   }
 

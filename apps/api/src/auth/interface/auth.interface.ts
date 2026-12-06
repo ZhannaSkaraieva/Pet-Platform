@@ -9,7 +9,7 @@ export interface SignIn {
 }
 
 export interface RegisteredUser {
-  id: string;
+  id: number;
   email: string;
   isVerified: boolean;
 }
