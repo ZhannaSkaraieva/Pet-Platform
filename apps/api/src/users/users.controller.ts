@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Query,
@@ -24,7 +25,8 @@ export class UsersController {
   //Post /users
   @Post()
   async createUser(@Body() dto: CreateUserDto): Promise<UserResponseDto> {
-    return await this.usersService.createUser(dto);
+    const user = await this.usersService.createUser(dto);
+    return new UserResponseDto(user);
   }
 
   //Get /users/all
@@ -35,22 +37,26 @@ export class UsersController {
   }
   //Get users/:id
   @Get(':id')
-  async findById(@Param('id') id: number): Promise<UserResponseDto | null> {
-    return await this.usersService.findById(+id);
+  async findById(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<UserResponseDto> {
+    return await this.usersService.findById(id);
   }
 
   //Patch users/:id
   @Patch(':id')
   async update(
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
     @Body() dto: UpdateUserDto,
   ): Promise<UserResponseDto> {
-    return await this.usersService.updateUser(+id, dto);
+    return await this.usersService.updateUser(id, dto);
   }
 
   //Delete users/:id
   @Delete(':id')
-  async delete(@Param('id') id: number): Promise<UserResponseDto> {
-    return await this.usersService.deleteUser(+id);
+  async delete(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<UserResponseDto> {
+    return await this.usersService.deleteUser(id);
   }
 }

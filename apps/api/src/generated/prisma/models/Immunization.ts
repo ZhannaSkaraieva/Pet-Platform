@@ -28,18 +28,26 @@ export type AggregateImmunization = {
 
 export type ImmunizationAvgAggregateOutputType = {
   id: number | null
+  validityMonths: number | null
+  dueSoonMonths: number | null
   medicalProfileId: number | null
 }
 
 export type ImmunizationSumAggregateOutputType = {
   id: number | null
+  validityMonths: number | null
+  dueSoonMonths: number | null
   medicalProfileId: number | null
 }
 
 export type ImmunizationMinAggregateOutputType = {
   id: number | null
   name: string | null
-  date: Date | null
+  vaccineType: $Enums.VaccineType | null
+  administeredAt: Date | null
+  validityMonths: number | null
+  nextDueAt: Date | null
+  dueSoonMonths: number | null
   medicalProfileId: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -48,7 +56,11 @@ export type ImmunizationMinAggregateOutputType = {
 export type ImmunizationMaxAggregateOutputType = {
   id: number | null
   name: string | null
-  date: Date | null
+  vaccineType: $Enums.VaccineType | null
+  administeredAt: Date | null
+  validityMonths: number | null
+  nextDueAt: Date | null
+  dueSoonMonths: number | null
   medicalProfileId: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -57,7 +69,11 @@ export type ImmunizationMaxAggregateOutputType = {
 export type ImmunizationCountAggregateOutputType = {
   id: number
   name: number
-  date: number
+  vaccineType: number
+  administeredAt: number
+  validityMonths: number
+  nextDueAt: number
+  dueSoonMonths: number
   medicalProfileId: number
   createdAt: number
   updatedAt: number
@@ -67,18 +83,26 @@ export type ImmunizationCountAggregateOutputType = {
 
 export type ImmunizationAvgAggregateInputType = {
   id?: true
+  validityMonths?: true
+  dueSoonMonths?: true
   medicalProfileId?: true
 }
 
 export type ImmunizationSumAggregateInputType = {
   id?: true
+  validityMonths?: true
+  dueSoonMonths?: true
   medicalProfileId?: true
 }
 
 export type ImmunizationMinAggregateInputType = {
   id?: true
   name?: true
-  date?: true
+  vaccineType?: true
+  administeredAt?: true
+  validityMonths?: true
+  nextDueAt?: true
+  dueSoonMonths?: true
   medicalProfileId?: true
   createdAt?: true
   updatedAt?: true
@@ -87,7 +111,11 @@ export type ImmunizationMinAggregateInputType = {
 export type ImmunizationMaxAggregateInputType = {
   id?: true
   name?: true
-  date?: true
+  vaccineType?: true
+  administeredAt?: true
+  validityMonths?: true
+  nextDueAt?: true
+  dueSoonMonths?: true
   medicalProfileId?: true
   createdAt?: true
   updatedAt?: true
@@ -96,7 +124,11 @@ export type ImmunizationMaxAggregateInputType = {
 export type ImmunizationCountAggregateInputType = {
   id?: true
   name?: true
-  date?: true
+  vaccineType?: true
+  administeredAt?: true
+  validityMonths?: true
+  nextDueAt?: true
+  dueSoonMonths?: true
   medicalProfileId?: true
   createdAt?: true
   updatedAt?: true
@@ -192,7 +224,11 @@ export type ImmunizationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type ImmunizationGroupByOutputType = {
   id: number
   name: string
-  date: Date
+  vaccineType: $Enums.VaccineType
+  administeredAt: Date
+  validityMonths: number | null
+  nextDueAt: Date | null
+  dueSoonMonths: number
   medicalProfileId: number
   createdAt: Date
   updatedAt: Date
@@ -224,7 +260,11 @@ export type ImmunizationWhereInput = {
   NOT?: Prisma.ImmunizationWhereInput | Prisma.ImmunizationWhereInput[]
   id?: Prisma.IntFilter<"Immunization"> | number
   name?: Prisma.StringFilter<"Immunization"> | string
-  date?: Prisma.DateTimeFilter<"Immunization"> | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFilter<"Immunization"> | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFilter<"Immunization"> | Date | string
+  validityMonths?: Prisma.IntNullableFilter<"Immunization"> | number | null
+  nextDueAt?: Prisma.DateTimeNullableFilter<"Immunization"> | Date | string | null
+  dueSoonMonths?: Prisma.IntFilter<"Immunization"> | number
   medicalProfileId?: Prisma.IntFilter<"Immunization"> | number
   createdAt?: Prisma.DateTimeFilter<"Immunization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Immunization"> | Date | string
@@ -234,7 +274,11 @@ export type ImmunizationWhereInput = {
 export type ImmunizationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  date?: Prisma.SortOrder
+  vaccineType?: Prisma.SortOrder
+  administeredAt?: Prisma.SortOrder
+  validityMonths?: Prisma.SortOrderInput | Prisma.SortOrder
+  nextDueAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dueSoonMonths?: Prisma.SortOrder
   medicalProfileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -247,7 +291,11 @@ export type ImmunizationWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ImmunizationWhereInput[]
   NOT?: Prisma.ImmunizationWhereInput | Prisma.ImmunizationWhereInput[]
   name?: Prisma.StringFilter<"Immunization"> | string
-  date?: Prisma.DateTimeFilter<"Immunization"> | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFilter<"Immunization"> | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFilter<"Immunization"> | Date | string
+  validityMonths?: Prisma.IntNullableFilter<"Immunization"> | number | null
+  nextDueAt?: Prisma.DateTimeNullableFilter<"Immunization"> | Date | string | null
+  dueSoonMonths?: Prisma.IntFilter<"Immunization"> | number
   medicalProfileId?: Prisma.IntFilter<"Immunization"> | number
   createdAt?: Prisma.DateTimeFilter<"Immunization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Immunization"> | Date | string
@@ -257,7 +305,11 @@ export type ImmunizationWhereUniqueInput = Prisma.AtLeast<{
 export type ImmunizationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  date?: Prisma.SortOrder
+  vaccineType?: Prisma.SortOrder
+  administeredAt?: Prisma.SortOrder
+  validityMonths?: Prisma.SortOrderInput | Prisma.SortOrder
+  nextDueAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dueSoonMonths?: Prisma.SortOrder
   medicalProfileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -274,7 +326,11 @@ export type ImmunizationScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ImmunizationScalarWhereWithAggregatesInput | Prisma.ImmunizationScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Immunization"> | number
   name?: Prisma.StringWithAggregatesFilter<"Immunization"> | string
-  date?: Prisma.DateTimeWithAggregatesFilter<"Immunization"> | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeWithAggregatesFilter<"Immunization"> | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeWithAggregatesFilter<"Immunization"> | Date | string
+  validityMonths?: Prisma.IntNullableWithAggregatesFilter<"Immunization"> | number | null
+  nextDueAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Immunization"> | Date | string | null
+  dueSoonMonths?: Prisma.IntWithAggregatesFilter<"Immunization"> | number
   medicalProfileId?: Prisma.IntWithAggregatesFilter<"Immunization"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Immunization"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Immunization"> | Date | string
@@ -282,7 +338,11 @@ export type ImmunizationScalarWhereWithAggregatesInput = {
 
 export type ImmunizationCreateInput = {
   name: string
-  date: Date | string
+  vaccineType?: $Enums.VaccineType
+  administeredAt: Date | string
+  validityMonths?: number | null
+  nextDueAt?: Date | string | null
+  dueSoonMonths?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   medicalProfile: Prisma.MedicalProfileCreateNestedOneWithoutImmunizationsInput
@@ -291,7 +351,11 @@ export type ImmunizationCreateInput = {
 export type ImmunizationUncheckedCreateInput = {
   id?: number
   name: string
-  date: Date | string
+  vaccineType?: $Enums.VaccineType
+  administeredAt: Date | string
+  validityMonths?: number | null
+  nextDueAt?: Date | string | null
+  dueSoonMonths?: number
   medicalProfileId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -299,7 +363,11 @@ export type ImmunizationUncheckedCreateInput = {
 
 export type ImmunizationUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFieldUpdateOperationsInput | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validityMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nextDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueSoonMonths?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   medicalProfile?: Prisma.MedicalProfileUpdateOneRequiredWithoutImmunizationsNestedInput
@@ -308,7 +376,11 @@ export type ImmunizationUpdateInput = {
 export type ImmunizationUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFieldUpdateOperationsInput | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validityMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nextDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueSoonMonths?: Prisma.IntFieldUpdateOperationsInput | number
   medicalProfileId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -317,7 +389,11 @@ export type ImmunizationUncheckedUpdateInput = {
 export type ImmunizationCreateManyInput = {
   id?: number
   name: string
-  date: Date | string
+  vaccineType?: $Enums.VaccineType
+  administeredAt: Date | string
+  validityMonths?: number | null
+  nextDueAt?: Date | string | null
+  dueSoonMonths?: number
   medicalProfileId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -325,7 +401,11 @@ export type ImmunizationCreateManyInput = {
 
 export type ImmunizationUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFieldUpdateOperationsInput | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validityMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nextDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueSoonMonths?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -333,7 +413,11 @@ export type ImmunizationUpdateManyMutationInput = {
 export type ImmunizationUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFieldUpdateOperationsInput | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validityMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nextDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueSoonMonths?: Prisma.IntFieldUpdateOperationsInput | number
   medicalProfileId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,7 +436,11 @@ export type ImmunizationOrderByRelationAggregateInput = {
 export type ImmunizationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  date?: Prisma.SortOrder
+  vaccineType?: Prisma.SortOrder
+  administeredAt?: Prisma.SortOrder
+  validityMonths?: Prisma.SortOrder
+  nextDueAt?: Prisma.SortOrder
+  dueSoonMonths?: Prisma.SortOrder
   medicalProfileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -360,13 +448,19 @@ export type ImmunizationCountOrderByAggregateInput = {
 
 export type ImmunizationAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  validityMonths?: Prisma.SortOrder
+  dueSoonMonths?: Prisma.SortOrder
   medicalProfileId?: Prisma.SortOrder
 }
 
 export type ImmunizationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  date?: Prisma.SortOrder
+  vaccineType?: Prisma.SortOrder
+  administeredAt?: Prisma.SortOrder
+  validityMonths?: Prisma.SortOrder
+  nextDueAt?: Prisma.SortOrder
+  dueSoonMonths?: Prisma.SortOrder
   medicalProfileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -375,7 +469,11 @@ export type ImmunizationMaxOrderByAggregateInput = {
 export type ImmunizationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  date?: Prisma.SortOrder
+  vaccineType?: Prisma.SortOrder
+  administeredAt?: Prisma.SortOrder
+  validityMonths?: Prisma.SortOrder
+  nextDueAt?: Prisma.SortOrder
+  dueSoonMonths?: Prisma.SortOrder
   medicalProfileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -383,6 +481,8 @@ export type ImmunizationMinOrderByAggregateInput = {
 
 export type ImmunizationSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  validityMonths?: Prisma.SortOrder
+  dueSoonMonths?: Prisma.SortOrder
   medicalProfileId?: Prisma.SortOrder
 }
 
@@ -428,9 +528,25 @@ export type ImmunizationUncheckedUpdateManyWithoutMedicalProfileNestedInput = {
   deleteMany?: Prisma.ImmunizationScalarWhereInput | Prisma.ImmunizationScalarWhereInput[]
 }
 
+export type EnumVaccineTypeFieldUpdateOperationsInput = {
+  set?: $Enums.VaccineType
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type ImmunizationCreateWithoutMedicalProfileInput = {
   name: string
-  date: Date | string
+  vaccineType?: $Enums.VaccineType
+  administeredAt: Date | string
+  validityMonths?: number | null
+  nextDueAt?: Date | string | null
+  dueSoonMonths?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -438,7 +554,11 @@ export type ImmunizationCreateWithoutMedicalProfileInput = {
 export type ImmunizationUncheckedCreateWithoutMedicalProfileInput = {
   id?: number
   name: string
-  date: Date | string
+  vaccineType?: $Enums.VaccineType
+  administeredAt: Date | string
+  validityMonths?: number | null
+  nextDueAt?: Date | string | null
+  dueSoonMonths?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -475,7 +595,11 @@ export type ImmunizationScalarWhereInput = {
   NOT?: Prisma.ImmunizationScalarWhereInput | Prisma.ImmunizationScalarWhereInput[]
   id?: Prisma.IntFilter<"Immunization"> | number
   name?: Prisma.StringFilter<"Immunization"> | string
-  date?: Prisma.DateTimeFilter<"Immunization"> | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFilter<"Immunization"> | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFilter<"Immunization"> | Date | string
+  validityMonths?: Prisma.IntNullableFilter<"Immunization"> | number | null
+  nextDueAt?: Prisma.DateTimeNullableFilter<"Immunization"> | Date | string | null
+  dueSoonMonths?: Prisma.IntFilter<"Immunization"> | number
   medicalProfileId?: Prisma.IntFilter<"Immunization"> | number
   createdAt?: Prisma.DateTimeFilter<"Immunization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Immunization"> | Date | string
@@ -484,14 +608,22 @@ export type ImmunizationScalarWhereInput = {
 export type ImmunizationCreateManyMedicalProfileInput = {
   id?: number
   name: string
-  date: Date | string
+  vaccineType?: $Enums.VaccineType
+  administeredAt: Date | string
+  validityMonths?: number | null
+  nextDueAt?: Date | string | null
+  dueSoonMonths?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ImmunizationUpdateWithoutMedicalProfileInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFieldUpdateOperationsInput | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validityMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nextDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueSoonMonths?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -499,7 +631,11 @@ export type ImmunizationUpdateWithoutMedicalProfileInput = {
 export type ImmunizationUncheckedUpdateWithoutMedicalProfileInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFieldUpdateOperationsInput | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validityMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nextDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueSoonMonths?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -507,7 +643,11 @@ export type ImmunizationUncheckedUpdateWithoutMedicalProfileInput = {
 export type ImmunizationUncheckedUpdateManyWithoutMedicalProfileInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vaccineType?: Prisma.EnumVaccineTypeFieldUpdateOperationsInput | $Enums.VaccineType
+  administeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validityMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nextDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueSoonMonths?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -517,7 +657,11 @@ export type ImmunizationUncheckedUpdateManyWithoutMedicalProfileInput = {
 export type ImmunizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  date?: boolean
+  vaccineType?: boolean
+  administeredAt?: boolean
+  validityMonths?: boolean
+  nextDueAt?: boolean
+  dueSoonMonths?: boolean
   medicalProfileId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -527,7 +671,11 @@ export type ImmunizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type ImmunizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  date?: boolean
+  vaccineType?: boolean
+  administeredAt?: boolean
+  validityMonths?: boolean
+  nextDueAt?: boolean
+  dueSoonMonths?: boolean
   medicalProfileId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -537,7 +685,11 @@ export type ImmunizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
 export type ImmunizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  date?: boolean
+  vaccineType?: boolean
+  administeredAt?: boolean
+  validityMonths?: boolean
+  nextDueAt?: boolean
+  dueSoonMonths?: boolean
   medicalProfileId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -547,13 +699,17 @@ export type ImmunizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type ImmunizationSelectScalar = {
   id?: boolean
   name?: boolean
-  date?: boolean
+  vaccineType?: boolean
+  administeredAt?: boolean
+  validityMonths?: boolean
+  nextDueAt?: boolean
+  dueSoonMonths?: boolean
   medicalProfileId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ImmunizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "date" | "medicalProfileId" | "createdAt" | "updatedAt", ExtArgs["result"]["immunization"]>
+export type ImmunizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "vaccineType" | "administeredAt" | "validityMonths" | "nextDueAt" | "dueSoonMonths" | "medicalProfileId" | "createdAt" | "updatedAt", ExtArgs["result"]["immunization"]>
 export type ImmunizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   medicalProfile?: boolean | Prisma.MedicalProfileDefaultArgs<ExtArgs>
 }
@@ -572,7 +728,11 @@ export type $ImmunizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    date: Date
+    vaccineType: $Enums.VaccineType
+    administeredAt: Date
+    validityMonths: number | null
+    nextDueAt: Date | null
+    dueSoonMonths: number
     medicalProfileId: number
     createdAt: Date
     updatedAt: Date
@@ -1002,7 +1162,11 @@ export interface Prisma__ImmunizationClient<T, Null = never, ExtArgs extends run
 export interface ImmunizationFieldRefs {
   readonly id: Prisma.FieldRef<"Immunization", 'Int'>
   readonly name: Prisma.FieldRef<"Immunization", 'String'>
-  readonly date: Prisma.FieldRef<"Immunization", 'DateTime'>
+  readonly vaccineType: Prisma.FieldRef<"Immunization", 'VaccineType'>
+  readonly administeredAt: Prisma.FieldRef<"Immunization", 'DateTime'>
+  readonly validityMonths: Prisma.FieldRef<"Immunization", 'Int'>
+  readonly nextDueAt: Prisma.FieldRef<"Immunization", 'DateTime'>
+  readonly dueSoonMonths: Prisma.FieldRef<"Immunization", 'Int'>
   readonly medicalProfileId: Prisma.FieldRef<"Immunization", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Immunization", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Immunization", 'DateTime'>

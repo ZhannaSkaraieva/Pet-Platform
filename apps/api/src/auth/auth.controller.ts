@@ -17,6 +17,7 @@ import {
   PasswordResetService,
   OidcService,
   Public as AuthPublic,
+  TokenService,
 } from '@nestjs/authentication';
 import { SignUpDto } from './dto/sign-up.dto.js';
 import { AuthService } from './auth.service.js';
@@ -25,7 +26,6 @@ import { RegisteredDto } from './dto/registered.dto.js';
 import { VerifyTokenDto } from './dto/verify-token.dto.js';
 import { ResetPasswordDto } from './dto/reset-password.dto.js';
 import { EmailDto } from './dto/email.dto.js';
-import { Public } from './guard/public.decorator.js';
 
 //POST /auth/sign-up,POST /auth/sign-in
 //POST /auth/email/verify,POST /auth/email/verification
@@ -37,14 +37,14 @@ export class AuthController {
     private readonly emailVerificationService: EmailVerificationService,
     private readonly passwordResetService: PasswordResetService,
     private readonly oidcService: OidcService,
+    private readonly tokenService: TokenService,
   ) {}
 
   @AuthPublic()
-  @Public()
   @Post('sign-up')
   @HttpCode(202)
-  async signUp(@Body() body: SignUpDto) {
-    const user = await this.authservice.signUp(body);
+  async signUp(@Body() dto: SignUpDto) {
+    const user = await this.authservice.signUp(dto);
     // The link in this email proves the customer owns the address.
     const result = await this.emailVerificationService.send(user);
     return {
@@ -55,21 +55,26 @@ export class AuthController {
   }
 
   @AuthPublic()
-  @Public()
   @Post('sign-in')
   @HttpCode(200)
-  async signIn(@Body() body: SignInDto) {
-    const user = await this.authservice.signIn(body);
-    if (!user) {
-      throw new UnauthorizedException('Invalid email or password');
-    }
-    return user;
+  async signIn(@Body() dto: SignInDto) {
+    const user = await this.authservice.signIn(dto);
+    return this.tokenService.issue(String(user.id), {
+      method: 'password',
+      claims: { amr: ['pwd'] },
+    });
+  }
+
+  @AuthPublic()
+  @Post('refresh')
+  @HttpCode(200)
+  refresh(@Body('refreshToken') refreshToken: string) {
+    return this.tokenService.refresh(refreshToken);
   }
 
   // Called by the page the link opens, which POSTs the token from its URL.
   // must be public because the user is not signed in yet
   @AuthPublic()
-  @Public()
   @Post('email/verify')
   @HttpCode(200)
   async verify(@Body() dto: VerifyTokenDto) {
@@ -91,23 +96,21 @@ export class AuthController {
     await this.emailVerificationService.send(user);
   }
 
-  @Public()
   @AuthPublic()
   @Post('password/forgot')
   @HttpCode(202)
-  forgot(@Body() body: EmailDto) {
-    this.passwordResetService.request(body.email);
+  async forgot(@Body() dto: EmailDto) {
+    await this.passwordResetService.request(dto.email);
   }
 
   // Called by the page the link opens, with the token from its URL and the new password.
-  @Public()
   @AuthPublic()
   @Post('password/reset')
   @HttpCode(200)
-  async reset(@Body() body: ResetPasswordDto) {
+  async reset(@Body() dto: ResetPasswordDto) {
     const result = await this.passwordResetService.reset(
-      body.token,
-      body.password,
+      dto.token,
+      dto.password,
     );
     if (!result) {
       throw new BadRequestException('Invalid or expired link');
@@ -117,7 +120,6 @@ export class AuthController {
 
   // "Sign in with Google" links here. With ?link=true, "Connect Google"
   // links the Google account to the signed-in customer instead.
-  @Public()
   @AuthPublic()
   @Get('oidc/:provider/login')
   @Redirect()
@@ -133,7 +135,6 @@ export class AuthController {
   }
 
   // Where Google sends the browser back.
-  @Public()
   @AuthPublic()
   @Get('oidc/:provider/callback')
   @Redirect()

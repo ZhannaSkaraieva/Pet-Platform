@@ -7,6 +7,7 @@ import {
   IsUrl,
 } from 'class-validator';
 import { Gender, Species } from '../../generated/prisma/client.js';
+import { Type } from 'class-transformer';
 
 export class CreatePetDto {
   @IsString()
@@ -29,6 +30,7 @@ export class CreatePetDto {
   @IsNotEmpty()
   breed: string;
 
+  @Type(() => Date)
   @IsNotEmpty()
   @IsDate()
   dateOfBirth: Date;

@@ -21,6 +21,7 @@ import { AppointmentsModule } from './appointments/appointments.module.js';
 import { BusinessModule } from './business/business.module.js';
 import { EventsModule } from './events/events.module.js';
 import { MedicalProfileModule } from './medicalprofile/medicalprofile.module.js';
+import { ImmunizationModule } from './immunization/immunization.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -46,7 +47,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
           : new LogMailTransport(),
         // The emails' HTML: the templates in mail/templates, next to this file
         templates: new FileTemplateEngine({
-          dir: join(import.meta.dirname, 'mail/templates'),
+          dir: join(import.meta.dirname, 'auth/mail/templates'),
         }),
         from: 'Accounts <accounts@example.com>',
       }),
@@ -70,6 +71,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
             }),
           },
         },
+        accessToken: {
+          key: process.env.JWT_SECRET!,
+          issuer: 'https://api.example.com',
+          audience: 'mobile-app',
+          ttl: '12h',
+        },
       }),
     }),
 
@@ -83,6 +90,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     MedicalProfileModule,
     BusinessModule,
     EventsModule,
+    ImmunizationModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -14,6 +14,15 @@ export class ProfilesService {
       throw new Error(`Profile not found for userId: ${userId}`);
     }
     return profile;
+    // return {
+    //   id: profile.id,
+    //   firstName: profile.firstName,
+    //   lastName: profile.lastName,
+    //   phone: profile.phone,
+    //   country: profile.country,
+    //   city: profile.city,
+    //   address: profile.address,
+    // };
   }
 
   async update(userId: number, data: UpdateProfile): Promise<Profile> {

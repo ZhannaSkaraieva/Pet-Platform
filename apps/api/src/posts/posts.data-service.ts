@@ -1,54 +1,55 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { Post } from '../generated/prisma/client.js';
-import { PostCreateInput } from '../generated/prisma/models.js';
-import { UpdatePostDto } from './dto/update-post.dto.js';
+import { Post, Prisma } from '../generated/prisma/client.js';
 
 @Injectable()
 export class PostsDataService {
   constructor(private readonly prisma: PrismaService) {}
 
+  async findUserProfile(userId: number): Promise<{ id: number } | null> {
+    return await this.prisma.userProfile.findUnique({
+      where: { userId },
+      select: { id: true },
+    });
+  }
+
   async createNewPost(
-    data: Omit<PostCreateInput, 'user'>,
-    userId: number,
+    data: Omit<Prisma.PostCreateInput, 'user'>,
+    profileId: number,
   ): Promise<Post> {
     return await this.prisma.post.create({
       data: {
         title: data.title,
         content: data.content,
-        user: { connect: { id: userId } },
+        userProfileId: profileId,
       },
     });
   }
 
-  async findAllPostsByUser(userId: number): Promise<Post[]> {
+  async findAllPostsByUser(profileId: number): Promise<Post[]> {
     return await this.prisma.post.findMany({
       where: {
-        userId: userId,
+        userProfileId: profileId,
       },
     });
   }
 
-  async findOnePost(id: number, userId: number): Promise<Post | null> {
+  async findOnePost(id: number, profileId: number): Promise<Post | null> {
     return await this.prisma.post.findUnique({
-      where: { id: id, userId: userId },
+      where: { id, userProfileId: profileId },
     });
   }
 
-  async updatePost(
-    id: number,
-    updatePostDto: UpdatePostDto,
-    userId: number,
-  ): Promise<Post> {
+  async updatePost(id: number, data: Prisma.PostUpdateInput): Promise<Post> {
     return await this.prisma.post.update({
-      where: { id, userId },
-      data: updatePostDto,
+      where: { id },
+      data,
     });
   }
 
-  async removePost(id: number, userId: number): Promise<Post> {
+  async removePost(id: number): Promise<Post> {
     return await this.prisma.post.delete({
-      where: { id, userId },
+      where: { id },
     });
   }
 }

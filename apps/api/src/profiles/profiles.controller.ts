@@ -1,4 +1,11 @@
-import { Controller, Get, Body, Patch, Param } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Body,
+  Patch,
+  Param,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { ProfilesService } from './profiles.service.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
@@ -9,13 +16,13 @@ export class ProfilesController {
   constructor(private readonly profilesService: ProfilesService) {}
 
   @Get('me')
-  getMyProfile(@CurrentUser() userId: number) {
+  getMyProfile(@CurrentUser('id', ParseIntPipe) userId: number) {
     return this.profilesService.findProfileByUserId(userId);
   }
 
   @Patch('me')
   editMyProfile(
-    @CurrentUser() userId: number,
+    @CurrentUser('id', ParseIntPipe) userId: number,
     @Body() updateProfileDto: UpdateProfileDto,
   ) {
     return this.profilesService.update(userId, updateProfileDto);

@@ -9,17 +9,23 @@ export class PetsDataService {
     data: Omit<Prisma.PetCreateInput, 'user'>,
     userId: number,
   ): Promise<Pet> {
-    return await this.prisma.pet.create({
-      data: {
-        name: data.name,
-        photoUrl: data.photoUrl || null,
-        gender: data.gender,
-        species: data.species,
-        breed: data.breed,
-        dateOfBirth: data.dateOfBirth,
-        description: data.description || null,
-        user: { connect: { id: userId } },
-      },
+    return await this.prisma.$transaction(async (tx) => {
+      const newPet = await tx.pet.create({
+        data: {
+          name: data.name,
+          photoUrl: data.photoUrl || null,
+          gender: data.gender,
+          species: data.species,
+          breed: data.breed,
+          dateOfBirth: data.dateOfBirth,
+          description: data.description || null,
+          user: { connect: { id: userId } },
+        },
+      });
+      await tx.medicalProfile.create({
+        data: { petId: newPet.id },
+      });
+      return newPet;
     });
   }
 
@@ -40,20 +46,16 @@ export class PetsDataService {
     });
   }
 
-  async updatePet(
-    id: number,
-    data: Prisma.PetUpdateInput,
-    userId: number,
-  ): Promise<Pet> {
+  async updatePet(id: number, data: Prisma.PetUpdateInput): Promise<Pet> {
     return await this.prisma.pet.update({
-      where: { id, user: { id: userId } },
+      where: { id, user: { id } },
       data: data,
     });
   }
 
-  async removePet(id: number, userId: number): Promise<Pet> {
+  async removePet(id: number): Promise<Pet> {
     return await this.prisma.pet.delete({
-      where: { id, user: { id: userId } },
+      where: { id, user: { id } },
     });
   }
 }

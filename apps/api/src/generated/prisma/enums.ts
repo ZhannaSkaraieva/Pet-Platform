@@ -29,6 +29,18 @@ export const Species = {
 export type Species = (typeof Species)[keyof typeof Species]
 
 
+export const VaccineType = {
+  RABIES: 'RABIES',
+  DHPP: 'DHPP',
+  BORDETELLA: 'BORDETELLA',
+  LEPTOSPIROSIS: 'LEPTOSPIROSIS',
+  FELV: 'FELV',
+  OTHER: 'OTHER'
+} as const
+
+export type VaccineType = (typeof VaccineType)[keyof typeof VaccineType]
+
+
 export const AppointmentStatus = {
   PENDING: 'PENDING',
   CONFIRMED: 'CONFIRMED',

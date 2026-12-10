@@ -1577,7 +1577,11 @@ export type MedicalProfileScalarFieldEnum = (typeof MedicalProfileScalarFieldEnu
 export const ImmunizationScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  date: 'date',
+  vaccineType: 'vaccineType',
+  administeredAt: 'administeredAt',
+  validityMonths: 'validityMonths',
+  nextDueAt: 'nextDueAt',
+  dueSoonMonths: 'dueSoonMonths',
   medicalProfileId: 'medicalProfileId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1627,7 +1631,7 @@ export const PostScalarFieldEnum = {
   id: 'id',
   title: 'title',
   content: 'content',
-  userId: 'userId',
+  userProfileId: 'userProfileId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1815,6 +1819,20 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'VaccineType'
+ */
+export type EnumVaccineTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaccineType'>
+    
+
+
+/**
+ * Reference to a field of type 'VaccineType[]'
+ */
+export type ListEnumVaccineTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VaccineType[]'>
     
 
 

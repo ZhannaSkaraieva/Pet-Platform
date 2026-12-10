@@ -41,7 +41,7 @@ export class UsersDataService {
     });
   }
 
-  async delete(id: number): Promise<User> {
+  async delete(id: number) {
     return await this.prisma.user.delete({
       where: { id },
     });

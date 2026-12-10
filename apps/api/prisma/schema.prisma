@@ -47,7 +47,6 @@ model UserProfile {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([userId])
 }
 
 model UserIdentity {
@@ -123,7 +122,13 @@ model MedicalProfile {
 model Immunization {
   id        Int   @id @default(autoincrement())
   name      String
-  date      DateTime
+  vaccineType VaccineType @default(OTHER)
+
+  administeredAt  DateTime
+  validityMonths  Int?                 // 12 / 24 / 36, null = разовая
+  nextDueAt       DateTime?            // считается на сервере
+  dueSoonMonths   Int      @default(2) // за сколько месяцев показывать "Due soon"
+
   medicalProfileId Int
   medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
@@ -131,6 +136,16 @@ model Immunization {
 
   @@index([medicalProfileId])
 }
+
+enum VaccineType {
+  RABIES
+  DHPP
+  BORDETELLA
+  LEPTOSPIROSIS
+  FELV        
+  OTHER
+}
+
 model Allergie {
   id        Int   @id @default(autoincrement())
   name      String
@@ -171,12 +186,12 @@ model Post {
   id        Int   @id @default(autoincrement())
   title     String
   content   String
-  userId   Int
-  user    UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userProfileId   Int
+  user    UserProfile @relation(fields: [userProfileId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([userId])
+  @@index([userProfileId])
 }
 
 model Achievement {
@@ -258,4 +273,5 @@ model Event {
   updatedAt DateTime @updatedAt
 
   @@index([petId])
+  @@index([businessId])
 }

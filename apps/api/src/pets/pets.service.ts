@@ -28,19 +28,13 @@ export class PetsService {
     data: UpdatePet,
     userId: number,
   ): Promise<ResponsePet> {
-    const pet = await this.petsDataService.findOnePetById(id, userId);
-    if (!pet) {
-      throw new NotFoundException('Pet not found');
-    }
-    const updatePet = await this.petsDataService.updatePet(id, data, userId);
+    const pet = await this.findOnePetById(id, userId);
+    const updatePet = await this.petsDataService.updatePet(id, data);
     return updatePet;
   }
 
   async removePet(id: number, userId: number): Promise<ResponsePet> {
-    const pet = await this.petsDataService.findOnePetById(id, userId);
-    if (!pet) {
-      throw new NotFoundException('Pet not found');
-    }
-    return await this.petsDataService.removePet(id, userId);
+    const pet = await this.findOnePetById(id, userId);
+    return await this.petsDataService.removePet(pet.id);
   }
 }
