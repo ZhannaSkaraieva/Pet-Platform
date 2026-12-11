@@ -19,5 +19,8 @@
     "eslint-config-next": "16.3.8",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "dependencies": {
+    "lucide-react": "^1.89.0"
   }
 }
