@@ -3,7 +3,7 @@ export interface CreatePost {
   content: string;
 }
 export interface PostCreateInput extends CreatePost {
-  userProfileId: number;
+  petId: number;
 }
 
 export interface UpdatePost {
@@ -15,5 +15,5 @@ export interface ResponsePost {
   id: number;
   title: string;
   content: string;
-  userProfileId: number;
+  petId: number;
 }

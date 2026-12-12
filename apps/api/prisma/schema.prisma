@@ -42,7 +42,7 @@ model UserProfile {
   city      String?
   address   String?
 
-  post     Post[]
+  
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -78,6 +78,7 @@ model Pet {
 
   achievements   Achievement[] 
   events   Event[]
+  post     Post[]
   
 
   medicalProfile  MedicalProfile? 
@@ -186,12 +187,12 @@ model Post {
   id        Int   @id @default(autoincrement())
   title     String
   content   String
-  userProfileId   Int
-  user    UserProfile @relation(fields: [userProfileId], references: [id], onDelete: Cascade)
+  petId     Int
+  user    Pet @relation(fields: [petId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([userProfileId])
+  @@index([petId])
 }
 
 model Achievement {

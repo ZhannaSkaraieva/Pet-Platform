@@ -209,7 +209,7 @@ export const PostScalarFieldEnum = {
   id: 'id',
   title: 'title',
   content: 'content',
-  userProfileId: 'userProfileId',
+  petId: 'petId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

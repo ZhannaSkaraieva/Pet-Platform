@@ -10,8 +10,8 @@ import {
 export class PostsService {
   constructor(private readonly postsDataService: PostsDataService) {}
 
-  private async findUserProfile(userId: number): Promise<number> {
-    const profile = await this.postsDataService.findUserProfile(userId);
+  private async findPetProfile(petId: number, userId: number): Promise<number> {
+    const profile = await this.postsDataService.findPetProfile(petId, userId);
     if (!profile) {
       throw new NotFoundException('Users Profile not found');
     }
@@ -19,20 +19,28 @@ export class PostsService {
   }
 
   async createNewPost(
+    petId: number,
     createPost: CreatePost,
     userId: number,
   ): Promise<ResponsePost> {
-    const profileId = await this.findUserProfile(userId);
-    return await this.postsDataService.createNewPost(createPost, profileId);
+    const petProfileId = await this.findPetProfile(petId, userId);
+    return await this.postsDataService.createNewPost(createPost, petProfileId);
   }
 
-  async findAllPostsByUser(userId: number): Promise<ResponsePost[]> {
-    const profileId = await this.findUserProfile(userId);
-    return await this.postsDataService.findAllPostsByUser(profileId);
+  async findAllPostsByPet(
+    petId: number,
+    userId: number,
+  ): Promise<ResponsePost[]> {
+    const profileId = await this.findPetProfile(petId, userId);
+    return await this.postsDataService.findAllPostsByPet(profileId);
   }
 
-  async findOnePost(id: number, userId: number): Promise<ResponsePost> {
-    const profileId = await this.findUserProfile(userId);
+  async findOnePost(
+    id: number,
+    petId: number,
+    userId: number,
+  ): Promise<ResponsePost> {
+    const profileId = await this.findPetProfile(petId, userId);
     const post = await this.postsDataService.findOnePost(id, profileId);
     if (!post) {
       throw new NotFoundException('Post not found');
@@ -42,15 +50,20 @@ export class PostsService {
 
   async updatePost(
     id: number,
+    petId: number,
     updatePost: UpdatePost,
     userId: number,
   ): Promise<ResponsePost> {
-    const post = await this.findOnePost(id, userId);
+    const post = await this.findOnePost(id, petId, userId);
     return await this.postsDataService.updatePost(post.id, updatePost);
   }
 
-  async removePost(id: number, userId: number): Promise<ResponsePost> {
-    const post = await this.findOnePost(id, userId);
+  async removePost(
+    id: number,
+    petId: number,
+    userId: number,
+  ): Promise<ResponsePost> {
+    const post = await this.findOnePost(id, petId, userId);
     return await this.postsDataService.removePost(post.id);
   }
 }

@@ -6,37 +6,40 @@ import { Post, Prisma } from '../generated/prisma/client.js';
 export class PostsDataService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findUserProfile(userId: number): Promise<{ id: number } | null> {
+  async findPetProfile(
+    petId: number,
+    userId: number,
+  ): Promise<{ id: number } | null> {
     return await this.prisma.userProfile.findUnique({
-      where: { userId },
+      where: { petId, userId },
       select: { id: true },
     });
   }
 
   async createNewPost(
     data: Omit<Prisma.PostCreateInput, 'user'>,
-    profileId: number,
+    petProfileId: number,
   ): Promise<Post> {
     return await this.prisma.post.create({
       data: {
         title: data.title,
         content: data.content,
-        userProfileId: profileId,
+        petId: petProfileId,
       },
     });
   }
 
-  async findAllPostsByUser(profileId: number): Promise<Post[]> {
+  async findAllPostsByPet(profileId: number): Promise<Post[]> {
     return await this.prisma.post.findMany({
       where: {
-        userProfileId: profileId,
+        petId: profileId,
       },
     });
   }
 
   async findOnePost(id: number, profileId: number): Promise<Post | null> {
     return await this.prisma.post.findUnique({
-      where: { id, userProfileId: profileId },
+      where: { id, petId: profileId },
     });
   }
 

@@ -4,11 +4,11 @@ export class ResponsePostDto {
   id: number;
   title: string;
   content: string;
-  userProfileId: number;
+  petId: number;
   constructor(post: ResponsePost) {
     this.id = post.id;
     this.title = post.title;
     this.content = post.content;
-    this.userProfileId = post.userProfileId;
+    this.petId = post.petId;
   }
 }

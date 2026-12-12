@@ -271,6 +271,7 @@ export type PetWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   achievements?: Prisma.AchievementListRelationFilter
   events?: Prisma.EventListRelationFilter
+  post?: Prisma.PostListRelationFilter
   medicalProfile?: Prisma.XOR<Prisma.MedicalProfileNullableScalarRelationFilter, Prisma.MedicalProfileWhereInput> | null
 }
 
@@ -289,6 +290,7 @@ export type PetOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   achievements?: Prisma.AchievementOrderByRelationAggregateInput
   events?: Prisma.EventOrderByRelationAggregateInput
+  post?: Prisma.PostOrderByRelationAggregateInput
   medicalProfile?: Prisma.MedicalProfileOrderByWithRelationInput
 }
 
@@ -310,6 +312,7 @@ export type PetWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   achievements?: Prisma.AchievementListRelationFilter
   events?: Prisma.EventListRelationFilter
+  post?: Prisma.PostListRelationFilter
   medicalProfile?: Prisma.XOR<Prisma.MedicalProfileNullableScalarRelationFilter, Prisma.MedicalProfileWhereInput> | null
 }, "id">
 
@@ -362,6 +365,7 @@ export type PetCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutPetsInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutPetInput
   events?: Prisma.EventCreateNestedManyWithoutPetInput
+  post?: Prisma.PostCreateNestedManyWithoutUserInput
   medicalProfile?: Prisma.MedicalProfileCreateNestedOneWithoutPetInput
 }
 
@@ -379,6 +383,7 @@ export type PetUncheckedCreateInput = {
   updatedAt?: Date | string
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutPetInput
   events?: Prisma.EventUncheckedCreateNestedManyWithoutPetInput
+  post?: Prisma.PostUncheckedCreateNestedManyWithoutUserInput
   medicalProfile?: Prisma.MedicalProfileUncheckedCreateNestedOneWithoutPetInput
 }
 
@@ -395,6 +400,7 @@ export type PetUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutPetsNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutPetNestedInput
   events?: Prisma.EventUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUpdateManyWithoutUserNestedInput
   medicalProfile?: Prisma.MedicalProfileUpdateOneWithoutPetNestedInput
 }
 
@@ -412,6 +418,7 @@ export type PetUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutPetNestedInput
   events?: Prisma.EventUncheckedUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUncheckedUpdateManyWithoutUserNestedInput
   medicalProfile?: Prisma.MedicalProfileUncheckedUpdateOneWithoutPetNestedInput
 }
 
@@ -586,6 +593,20 @@ export type PetUpdateOneRequiredWithoutMedicalProfileNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PetUpdateToOneWithWhereWithoutMedicalProfileInput, Prisma.PetUpdateWithoutMedicalProfileInput>, Prisma.PetUncheckedUpdateWithoutMedicalProfileInput>
 }
 
+export type PetCreateNestedOneWithoutPostInput = {
+  create?: Prisma.XOR<Prisma.PetCreateWithoutPostInput, Prisma.PetUncheckedCreateWithoutPostInput>
+  connectOrCreate?: Prisma.PetCreateOrConnectWithoutPostInput
+  connect?: Prisma.PetWhereUniqueInput
+}
+
+export type PetUpdateOneRequiredWithoutPostNestedInput = {
+  create?: Prisma.XOR<Prisma.PetCreateWithoutPostInput, Prisma.PetUncheckedCreateWithoutPostInput>
+  connectOrCreate?: Prisma.PetCreateOrConnectWithoutPostInput
+  upsert?: Prisma.PetUpsertWithoutPostInput
+  connect?: Prisma.PetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PetUpdateToOneWithWhereWithoutPostInput, Prisma.PetUpdateWithoutPostInput>, Prisma.PetUncheckedUpdateWithoutPostInput>
+}
+
 export type PetCreateNestedOneWithoutAchievementsInput = {
   create?: Prisma.XOR<Prisma.PetCreateWithoutAchievementsInput, Prisma.PetUncheckedCreateWithoutAchievementsInput>
   connectOrCreate?: Prisma.PetCreateOrConnectWithoutAchievementsInput
@@ -626,6 +647,7 @@ export type PetCreateWithoutUserInput = {
   updatedAt?: Date | string
   achievements?: Prisma.AchievementCreateNestedManyWithoutPetInput
   events?: Prisma.EventCreateNestedManyWithoutPetInput
+  post?: Prisma.PostCreateNestedManyWithoutUserInput
   medicalProfile?: Prisma.MedicalProfileCreateNestedOneWithoutPetInput
 }
 
@@ -642,6 +664,7 @@ export type PetUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutPetInput
   events?: Prisma.EventUncheckedCreateNestedManyWithoutPetInput
+  post?: Prisma.PostUncheckedCreateNestedManyWithoutUserInput
   medicalProfile?: Prisma.MedicalProfileUncheckedCreateNestedOneWithoutPetInput
 }
 
@@ -701,6 +724,7 @@ export type PetCreateWithoutMedicalProfileInput = {
   user: Prisma.UserCreateNestedOneWithoutPetsInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutPetInput
   events?: Prisma.EventCreateNestedManyWithoutPetInput
+  post?: Prisma.PostCreateNestedManyWithoutUserInput
 }
 
 export type PetUncheckedCreateWithoutMedicalProfileInput = {
@@ -717,6 +741,7 @@ export type PetUncheckedCreateWithoutMedicalProfileInput = {
   updatedAt?: Date | string
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutPetInput
   events?: Prisma.EventUncheckedCreateNestedManyWithoutPetInput
+  post?: Prisma.PostUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type PetCreateOrConnectWithoutMedicalProfileInput = {
@@ -748,6 +773,7 @@ export type PetUpdateWithoutMedicalProfileInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutPetsNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutPetNestedInput
   events?: Prisma.EventUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUpdateManyWithoutUserNestedInput
 }
 
 export type PetUncheckedUpdateWithoutMedicalProfileInput = {
@@ -764,6 +790,89 @@ export type PetUncheckedUpdateWithoutMedicalProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutPetNestedInput
   events?: Prisma.EventUncheckedUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type PetCreateWithoutPostInput = {
+  name: string
+  photoUrl?: string | null
+  gender: $Enums.Gender
+  species: $Enums.Species
+  breed: string
+  dateOfBirth: Date | string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPetsInput
+  achievements?: Prisma.AchievementCreateNestedManyWithoutPetInput
+  events?: Prisma.EventCreateNestedManyWithoutPetInput
+  medicalProfile?: Prisma.MedicalProfileCreateNestedOneWithoutPetInput
+}
+
+export type PetUncheckedCreateWithoutPostInput = {
+  id?: number
+  name: string
+  photoUrl?: string | null
+  gender: $Enums.Gender
+  species: $Enums.Species
+  breed: string
+  dateOfBirth: Date | string
+  description?: string | null
+  userId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutPetInput
+  events?: Prisma.EventUncheckedCreateNestedManyWithoutPetInput
+  medicalProfile?: Prisma.MedicalProfileUncheckedCreateNestedOneWithoutPetInput
+}
+
+export type PetCreateOrConnectWithoutPostInput = {
+  where: Prisma.PetWhereUniqueInput
+  create: Prisma.XOR<Prisma.PetCreateWithoutPostInput, Prisma.PetUncheckedCreateWithoutPostInput>
+}
+
+export type PetUpsertWithoutPostInput = {
+  update: Prisma.XOR<Prisma.PetUpdateWithoutPostInput, Prisma.PetUncheckedUpdateWithoutPostInput>
+  create: Prisma.XOR<Prisma.PetCreateWithoutPostInput, Prisma.PetUncheckedCreateWithoutPostInput>
+  where?: Prisma.PetWhereInput
+}
+
+export type PetUpdateToOneWithWhereWithoutPostInput = {
+  where?: Prisma.PetWhereInput
+  data: Prisma.XOR<Prisma.PetUpdateWithoutPostInput, Prisma.PetUncheckedUpdateWithoutPostInput>
+}
+
+export type PetUpdateWithoutPostInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  species?: Prisma.EnumSpeciesFieldUpdateOperationsInput | $Enums.Species
+  breed?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPetsNestedInput
+  achievements?: Prisma.AchievementUpdateManyWithoutPetNestedInput
+  events?: Prisma.EventUpdateManyWithoutPetNestedInput
+  medicalProfile?: Prisma.MedicalProfileUpdateOneWithoutPetNestedInput
+}
+
+export type PetUncheckedUpdateWithoutPostInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+  species?: Prisma.EnumSpeciesFieldUpdateOperationsInput | $Enums.Species
+  breed?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  achievements?: Prisma.AchievementUncheckedUpdateManyWithoutPetNestedInput
+  events?: Prisma.EventUncheckedUpdateManyWithoutPetNestedInput
+  medicalProfile?: Prisma.MedicalProfileUncheckedUpdateOneWithoutPetNestedInput
 }
 
 export type PetCreateWithoutAchievementsInput = {
@@ -778,6 +887,7 @@ export type PetCreateWithoutAchievementsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPetsInput
   events?: Prisma.EventCreateNestedManyWithoutPetInput
+  post?: Prisma.PostCreateNestedManyWithoutUserInput
   medicalProfile?: Prisma.MedicalProfileCreateNestedOneWithoutPetInput
 }
 
@@ -794,6 +904,7 @@ export type PetUncheckedCreateWithoutAchievementsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.EventUncheckedCreateNestedManyWithoutPetInput
+  post?: Prisma.PostUncheckedCreateNestedManyWithoutUserInput
   medicalProfile?: Prisma.MedicalProfileUncheckedCreateNestedOneWithoutPetInput
 }
 
@@ -825,6 +936,7 @@ export type PetUpdateWithoutAchievementsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPetsNestedInput
   events?: Prisma.EventUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUpdateManyWithoutUserNestedInput
   medicalProfile?: Prisma.MedicalProfileUpdateOneWithoutPetNestedInput
 }
 
@@ -841,6 +953,7 @@ export type PetUncheckedUpdateWithoutAchievementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.EventUncheckedUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUncheckedUpdateManyWithoutUserNestedInput
   medicalProfile?: Prisma.MedicalProfileUncheckedUpdateOneWithoutPetNestedInput
 }
 
@@ -856,6 +969,7 @@ export type PetCreateWithoutEventsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPetsInput
   achievements?: Prisma.AchievementCreateNestedManyWithoutPetInput
+  post?: Prisma.PostCreateNestedManyWithoutUserInput
   medicalProfile?: Prisma.MedicalProfileCreateNestedOneWithoutPetInput
 }
 
@@ -872,6 +986,7 @@ export type PetUncheckedCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   achievements?: Prisma.AchievementUncheckedCreateNestedManyWithoutPetInput
+  post?: Prisma.PostUncheckedCreateNestedManyWithoutUserInput
   medicalProfile?: Prisma.MedicalProfileUncheckedCreateNestedOneWithoutPetInput
 }
 
@@ -903,6 +1018,7 @@ export type PetUpdateWithoutEventsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPetsNestedInput
   achievements?: Prisma.AchievementUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUpdateManyWithoutUserNestedInput
   medicalProfile?: Prisma.MedicalProfileUpdateOneWithoutPetNestedInput
 }
 
@@ -919,6 +1035,7 @@ export type PetUncheckedUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUncheckedUpdateManyWithoutUserNestedInput
   medicalProfile?: Prisma.MedicalProfileUncheckedUpdateOneWithoutPetNestedInput
 }
 
@@ -947,6 +1064,7 @@ export type PetUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   achievements?: Prisma.AchievementUpdateManyWithoutPetNestedInput
   events?: Prisma.EventUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUpdateManyWithoutUserNestedInput
   medicalProfile?: Prisma.MedicalProfileUpdateOneWithoutPetNestedInput
 }
 
@@ -963,6 +1081,7 @@ export type PetUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   achievements?: Prisma.AchievementUncheckedUpdateManyWithoutPetNestedInput
   events?: Prisma.EventUncheckedUpdateManyWithoutPetNestedInput
+  post?: Prisma.PostUncheckedUpdateManyWithoutUserNestedInput
   medicalProfile?: Prisma.MedicalProfileUncheckedUpdateOneWithoutPetNestedInput
 }
 
@@ -987,11 +1106,13 @@ export type PetUncheckedUpdateManyWithoutUserInput = {
 export type PetCountOutputType = {
   achievements: number
   events: number
+  post: number
 }
 
 export type PetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   achievements?: boolean | PetCountOutputTypeCountAchievementsArgs
   events?: boolean | PetCountOutputTypeCountEventsArgs
+  post?: boolean | PetCountOutputTypeCountPostArgs
 }
 
 /**
@@ -1018,6 +1139,13 @@ export type PetCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.EventWhereInput
 }
 
+/**
+ * PetCountOutputType without action
+ */
+export type PetCountOutputTypeCountPostArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PostWhereInput
+}
+
 
 export type PetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1034,6 +1162,7 @@ export type PetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   achievements?: boolean | Prisma.Pet$achievementsArgs<ExtArgs>
   events?: boolean | Prisma.Pet$eventsArgs<ExtArgs>
+  post?: boolean | Prisma.Pet$postArgs<ExtArgs>
   medicalProfile?: boolean | Prisma.Pet$medicalProfileArgs<ExtArgs>
   _count?: boolean | Prisma.PetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pet"]>
@@ -1087,6 +1216,7 @@ export type PetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   achievements?: boolean | Prisma.Pet$achievementsArgs<ExtArgs>
   events?: boolean | Prisma.Pet$eventsArgs<ExtArgs>
+  post?: boolean | Prisma.Pet$postArgs<ExtArgs>
   medicalProfile?: boolean | Prisma.Pet$medicalProfileArgs<ExtArgs>
   _count?: boolean | Prisma.PetCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1103,6 +1233,7 @@ export type $PetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     user: Prisma.$UserPayload<ExtArgs>
     achievements: Prisma.$AchievementPayload<ExtArgs>[]
     events: Prisma.$EventPayload<ExtArgs>[]
+    post: Prisma.$PostPayload<ExtArgs>[]
     medicalProfile: Prisma.$MedicalProfilePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1514,6 +1645,7 @@ export interface Prisma__PetClient<T, Null = never, ExtArgs extends runtime.Type
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   achievements<T extends Prisma.Pet$achievementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pet$achievementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AchievementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   events<T extends Prisma.Pet$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pet$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  post<T extends Prisma.Pet$postArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pet$postArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   medicalProfile<T extends Prisma.Pet$medicalProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pet$medicalProfileArgs<ExtArgs>>): Prisma.Prisma__MedicalProfileClient<runtime.Types.Result.GetResult<Prisma.$MedicalProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2001,6 +2133,30 @@ export type Pet$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.EventScalarFieldEnum | Prisma.EventScalarFieldEnum[]
+}
+
+/**
+ * Pet.post
+ */
+export type Pet$postArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Post
+   */
+  select?: Prisma.PostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Post
+   */
+  omit?: Prisma.PostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PostInclude<ExtArgs> | null
+  where?: Prisma.PostWhereInput
+  orderBy?: Prisma.PostOrderByWithRelationInput | Prisma.PostOrderByWithRelationInput[]
+  cursor?: Prisma.PostWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PostScalarFieldEnum | Prisma.PostScalarFieldEnum[]
 }
 
 /**
