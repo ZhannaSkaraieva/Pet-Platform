@@ -1,4 +1,4 @@
-export function HomeFeedIccon() {
+export function HomeFeedIcon() {
   return (
     <svg
       width="16"

@@ -1,4 +1,4 @@
-export function MyPetsIcin() {
+export function MyPetsIcon() {
   return (
     <svg
       width="20"
