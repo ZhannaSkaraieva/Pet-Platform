@@ -12,52 +12,43 @@ export class ImmunizationService {
     private readonly immunizationdataservice: ImmunizationDataService,
   ) {}
 
-  private async findMedicalProfile(
-    petId: number,
-    medicalProfileId: number,
-    userId: number,
-  ): Promise<void> {
-    const medicalProfile =
-      await this.immunizationdataservice.findMedicalProfile(
-        petId,
-        medicalProfileId,
-        userId,
-      );
-    if (!medicalProfile) {
+  private async findMedProfile(petId: number, userId: number): Promise<number> {
+    const medProfile = await this.immunizationdataservice.findMedProfile(
+      petId,
+      userId,
+    );
+    if (!medProfile) {
       throw new NotFoundException('Medical profile not found');
     }
+    return medProfile.id;
   }
 
   async create(
     petId: number,
-    medicalProfileId: number,
-    userId: number,
     data: CreateImmunization,
+    userId: number,
   ): Promise<ResponseImmunization> {
-    await this.findMedicalProfile(petId, medicalProfileId, userId);
-    return await this.immunizationdataservice.create(medicalProfileId, data);
+    const medProfileId = await this.findMedProfile(petId, userId);
+    return await this.immunizationdataservice.create(medProfileId, data);
   }
 
   async findAll(
     petId: number,
-    medicalProfileId: number,
     userId: number,
   ): Promise<ResponseImmunization[]> {
-    await this.findMedicalProfile(petId, medicalProfileId, userId);
-    return await this.immunizationdataservice.findAll(medicalProfileId);
+    const medProfileId = await this.findMedProfile(petId, userId);
+    return await this.immunizationdataservice.findAll(medProfileId);
   }
 
   async findOne(
     id: number,
     petId: number,
-    medicalProfileId: number,
     userId: number,
   ): Promise<ResponseImmunization> {
+    const medProfiles = await this.findMedProfile(petId, userId);
     const immunization = await this.immunizationdataservice.findOne(
+      medProfiles,
       id,
-      petId,
-      medicalProfileId,
-      userId,
     );
     if (!immunization) {
       throw new NotFoundException('Immunization not found');
@@ -68,37 +59,15 @@ export class ImmunizationService {
   async update(
     id: number,
     petId: number,
-    medicalProfileId: number,
     userId: number,
     data: UpdateImmunizationDto,
   ): Promise<ResponseImmunization> {
-    const immunization = await this.immunizationdataservice.findOne(
-      id,
-      petId,
-      medicalProfileId,
-      userId,
-    );
-    if (!immunization) {
-      throw new NotFoundException('Immunization not found');
-    }
+    const immunizationId = await this.findOne(id, petId, userId);
     return await this.immunizationdataservice.update(id, data);
   }
 
-  async remove(
-    id: number,
-    petId: number,
-    medicalProfileId: number,
-    userId: number,
-  ) {
-    const immunization = await this.immunizationdataservice.findOne(
-      id,
-      petId,
-      medicalProfileId,
-      userId,
-    );
-    if (!immunization) {
-      throw new NotFoundException('Immunization not found');
-    }
+  async remove(id: number, petId: number, userId: number) {
+    const immunization = await this.findOne(id, petId, userId);
     return await this.immunizationdataservice.remove(id);
   }
 }

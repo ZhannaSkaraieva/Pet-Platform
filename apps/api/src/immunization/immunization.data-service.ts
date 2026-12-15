@@ -7,19 +7,17 @@ import { Immunization } from '../generated/prisma/client.js';
 export class ImmunizationDataService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findMedicalProfile(
+  async findMedProfile(
     petId: number,
-    medicalProfileId: number,
     userId: number,
-  ): Promise<boolean> {
-    const count = await this.prisma.medicalProfile.count({
+  ): Promise<{ id: number } | null> {
+    return await this.prisma.medicalProfile.findUnique({
       where: {
-        id: medicalProfileId,
         petId,
         pet: { userId },
       },
+      select: { id: true },
     });
-    return count > 0;
   }
 
   async create(
@@ -29,11 +27,7 @@ export class ImmunizationDataService {
     return await this.prisma.immunization.create({
       data: {
         ...data,
-        medicalProfile: {
-          connect: {
-            id: medicalProfileId,
-          },
-        },
+        medicalProfile: { connect: { id: medicalProfileId } },
       },
     });
   }
@@ -48,20 +42,12 @@ export class ImmunizationDataService {
 
   async findOne(
     id: number,
-    petId: number,
     medicalProfileId: number,
-    userId: number,
   ): Promise<Immunization | null> {
     return await this.prisma.immunization.findUnique({
       where: {
         id,
         medicalProfileId,
-        medicalProfile: {
-          petId,
-          pet: {
-            userId,
-          },
-        },
       },
     });
   }

@@ -3,13 +3,13 @@ import { CreateEventDto } from './dto/create-event.dto.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
 
 @Injectable()
-export class EventsService {
+export class EventService {
   create(createEventDto: CreateEventDto) {
     return 'This action adds a new event';
   }
 
   findAll() {
-    return `This action returns all events`;
+    return `This action returns all event`;
   }
 
   findOne(id: number) {

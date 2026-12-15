@@ -14,7 +14,7 @@ import { UpdatePostDto } from './dto/update-post.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
 import { ResponsePostDto } from './dto/response_post.dto.js';
 
-@Controller('posts')
+@Controller('pets/:petId/posts')
 export class PostsController {
   constructor(private readonly postsService: PostsService) {}
 
@@ -28,7 +28,7 @@ export class PostsController {
     return new ResponsePostDto(post);
   }
 
-  @Get('my')
+  @Get()
   async findAllPostsByPet(
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
@@ -37,7 +37,7 @@ export class PostsController {
     return posts.map((post) => new ResponsePostDto(post));
   }
 
-  @Get(':id')
+  @Get(':postId')
   async findOnePost(
     @Param('id', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
@@ -47,7 +47,7 @@ export class PostsController {
     return new ResponsePostDto(post);
   }
 
-  @Patch(':id')
+  @Patch(':postId')
   async updatePost(
     @Param('id', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
@@ -58,12 +58,13 @@ export class PostsController {
     return new ResponsePostDto(post);
   }
 
-  @Delete(':id')
+  @Delete(':postId')
   async removePost(
     @Param('id', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponsePostDto> {
-    return await this.postsService.removePost(id, petId, userId);
+    const post = await this.postsService.removePost(id, petId, userId);
+    return new ResponsePostDto(post);
   }
 }

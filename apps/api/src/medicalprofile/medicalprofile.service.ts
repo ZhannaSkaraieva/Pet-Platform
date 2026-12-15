@@ -1,7 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { MedicalProfileDataService } from './medicalprofile.data-service.js';
 import {
-  CreateMedicalProfile,
   ResponseMedicalProfile,
   UpdateMedicalProfile,
 } from './entities/medicalprofile.entity.js';
@@ -29,6 +28,9 @@ export class MedicalProfileService {
     data: UpdateMedicalProfile,
   ): Promise<ResponseMedicalProfile> {
     const profile = await this.medicalProfileDataService.findOne(petId, userId);
+    if (!profile) {
+      throw new NotFoundException('Medical profile not found');
+    }
     return await this.medicalProfileDataService.update(petId, data);
   }
 }

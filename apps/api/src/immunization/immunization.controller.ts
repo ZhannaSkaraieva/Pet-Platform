@@ -14,79 +14,76 @@ import { UpdateImmunizationDto } from './dto/update-immunization.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
 import { ResponseImmunizationDto } from './dto/response-immunization.dto.js';
 
-@Controller('pets/:petId/medical-profile/:medicalProfileId/immunizations')
+@Controller('pets/:petId/medicalprofile/immunizations')
 export class ImmunizationController {
   constructor(private readonly immunizationService: ImmunizationService) {}
 
   @Post()
   async create(
     @Param('petId', ParseIntPipe) petId: number,
-    @Param('medicalProfileId', ParseIntPipe) medicalProfileId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
     @Body() dto: CreateImmunizationDto,
   ): Promise<ResponseImmunizationDto> {
-    return await this.immunizationService.create(
+    const immunization = await this.immunizationService.create(
       petId,
-      medicalProfileId,
-      userId,
       dto,
+      userId,
     );
+    return new ResponseImmunizationDto(immunization);
   }
 
   @Get()
   async findAll(
     @Param('petId', ParseIntPipe) petId: number,
-    @Param('medicalProfileId', ParseIntPipe) medicalProfileId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponseImmunizationDto[]> {
-    console.log('USER:', userId);
-    return [];
+    const immunizations = await this.immunizationService.findAll(petId, userId);
+    return immunizations.map(
+      (immunization) => new ResponseImmunizationDto(immunization),
+    );
   }
 
-  @Get(':id')
+  @Get(':immunizationId')
   async findOne(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('immunizationId', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
-    @Param('medicalProfileId', ParseIntPipe) medicalProfileId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponseImmunizationDto> {
-    return await this.immunizationService.findOne(
+    const immunization = await this.immunizationService.findOne(
       id,
       petId,
-      medicalProfileId,
       userId,
     );
+    return new ResponseImmunizationDto(immunization);
   }
 
-  @Patch(':id')
+  @Patch(':immunizationId')
   async update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('immunizationId', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
-    @Param('medicalProfileId', ParseIntPipe) medicalProfileId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
-    @Body() updateImmunizationDto: UpdateImmunizationDto,
+    @Body() dto: UpdateImmunizationDto,
   ): Promise<ResponseImmunizationDto> {
-    return await this.immunizationService.update(
+    const immunization = await this.immunizationService.update(
       id,
       petId,
-      medicalProfileId,
       userId,
-      updateImmunizationDto,
+      dto,
     );
+    return new ResponseImmunizationDto(immunization);
   }
 
-  @Delete(':id')
+  @Delete(':immunizationId')
   async remove(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('immunizationId', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
-    @Param('medicalProfileId', ParseIntPipe) medicalProfileId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponseImmunizationDto> {
-    return await this.immunizationService.remove(
+    const immunization = await this.immunizationService.remove(
       id,
       petId,
-      medicalProfileId,
       userId,
     );
+    return new ResponseImmunizationDto(immunization);
   }
 }

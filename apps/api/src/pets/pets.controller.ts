@@ -35,18 +35,18 @@ export class PetsController {
     return pets.map((pet) => new ResponsePetDto(pet));
   }
 
-  @Get(':id')
+  @Get(':petId')
   async findOnePetById(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('petId', ParseIntPipe) id: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponsePetDto> {
     const pet = await this.petsService.findOnePetById(id, userId);
     return new ResponsePetDto(pet);
   }
 
-  @Patch(':id')
+  @Patch(':petId')
   async updatePet(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('petId', ParseIntPipe) id: number,
     @Body() dto: UpdatePetDto,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponsePetDto> {
@@ -54,9 +54,9 @@ export class PetsController {
     return new ResponsePetDto(pet);
   }
 
-  @Delete(':id')
+  @Delete(':petId')
   async removePet(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('petId', ParseIntPipe) id: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponsePetDto> {
     return await this.petsService.removePet(id, userId);

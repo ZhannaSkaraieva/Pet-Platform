@@ -4,5 +4,5 @@ export class CreateMedicalProfileDto {
   @IsNumber()
   @IsOptional()
   @IsPositive()
-  currentWeight: number | null;
+  currentWeight?: number | null;
 }

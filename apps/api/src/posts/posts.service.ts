@@ -13,7 +13,7 @@ export class PostsService {
   private async findPetProfile(petId: number, userId: number): Promise<number> {
     const profile = await this.postsDataService.findPetProfile(petId, userId);
     if (!profile) {
-      throw new NotFoundException('Users Profile not found');
+      throw new NotFoundException('PET PROFILE NOT FOUND');
     }
     return profile.id;
   }

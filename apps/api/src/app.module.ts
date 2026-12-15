@@ -22,6 +22,10 @@ import { BusinessModule } from './business/business.module.js';
 import { EventsModule } from './events/events.module.js';
 import { MedicalProfileModule } from './medicalprofile/medicalprofile.module.js';
 import { ImmunizationModule } from './immunization/immunization.module.js';
+import { AllergieModule } from './allergie/allergie.module.js';
+import { PetdocumentsModule } from './petdocuments/petdocuments.module.js';
+import { AchievementModule } from './achievement/achievement.module.js';
+import { EventModule } from './event/event.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -91,6 +95,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     BusinessModule,
     EventsModule,
     ImmunizationModule,
+    AllergieModule,
+    PetdocumentsModule,
+    AchievementModule,
+    EventModule,
   ],
   controllers: [AppController],
   providers: [AppService],

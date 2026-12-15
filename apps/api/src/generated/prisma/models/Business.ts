@@ -480,9 +480,9 @@ export type BusinessUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type BusinessScalarRelationFilter = {
-  is?: Prisma.BusinessWhereInput
-  isNot?: Prisma.BusinessWhereInput
+export type BusinessNullableScalarRelationFilter = {
+  is?: Prisma.BusinessWhereInput | null
+  isNot?: Prisma.BusinessWhereInput | null
 }
 
 export type BusinessCountOrderByAggregateInput = {
@@ -541,21 +541,18 @@ export type BusinessSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
-export type BusinessNullableScalarRelationFilter = {
-  is?: Prisma.BusinessWhereInput | null
-  isNot?: Prisma.BusinessWhereInput | null
-}
-
 export type BusinessCreateNestedOneWithoutAppointmentsInput = {
   create?: Prisma.XOR<Prisma.BusinessCreateWithoutAppointmentsInput, Prisma.BusinessUncheckedCreateWithoutAppointmentsInput>
   connectOrCreate?: Prisma.BusinessCreateOrConnectWithoutAppointmentsInput
   connect?: Prisma.BusinessWhereUniqueInput
 }
 
-export type BusinessUpdateOneRequiredWithoutAppointmentsNestedInput = {
+export type BusinessUpdateOneWithoutAppointmentsNestedInput = {
   create?: Prisma.XOR<Prisma.BusinessCreateWithoutAppointmentsInput, Prisma.BusinessUncheckedCreateWithoutAppointmentsInput>
   connectOrCreate?: Prisma.BusinessCreateOrConnectWithoutAppointmentsInput
   upsert?: Prisma.BusinessUpsertWithoutAppointmentsInput
+  disconnect?: Prisma.BusinessWhereInput | boolean
+  delete?: Prisma.BusinessWhereInput | boolean
   connect?: Prisma.BusinessWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BusinessUpdateToOneWithWhereWithoutAppointmentsInput, Prisma.BusinessUpdateWithoutAppointmentsInput>, Prisma.BusinessUncheckedUpdateWithoutAppointmentsInput>
 }

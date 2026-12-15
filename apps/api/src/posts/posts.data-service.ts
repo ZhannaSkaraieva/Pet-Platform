@@ -10,21 +10,21 @@ export class PostsDataService {
     petId: number,
     userId: number,
   ): Promise<{ id: number } | null> {
-    return await this.prisma.userProfile.findUnique({
-      where: { petId, userId },
+    return await this.prisma.pet.findUnique({
+      where: { id: petId, userId },
       select: { id: true },
     });
   }
 
   async createNewPost(
     data: Omit<Prisma.PostCreateInput, 'user'>,
-    petProfileId: number,
+    petId: number,
   ): Promise<Post> {
     return await this.prisma.post.create({
       data: {
         title: data.title,
         content: data.content,
-        petId: petProfileId,
+        petId,
       },
     });
   }

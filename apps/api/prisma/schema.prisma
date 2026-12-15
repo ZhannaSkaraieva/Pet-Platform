@@ -79,8 +79,6 @@ model Pet {
   achievements   Achievement[] 
   events   Event[]
   post     Post[]
-  
-
   medicalProfile  MedicalProfile? 
 
   createdAt DateTime @default(now())
@@ -213,8 +211,8 @@ model Appointment {
   description String?
   date      DateTime
   time      String
-  businessId Int
-  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  businessId Int?
+  business   Business? @relation(fields: [businessId], references: [id], onDelete: SetNull)
   medicalProfileId Int
   medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
@@ -260,7 +258,7 @@ enum BusinessType {
   TRAINER
 }
 
-model Event {
+model  Event {
   id        Int   @id @default(autoincrement())
   title     String
   photoUrl  String?
@@ -269,7 +267,7 @@ model Event {
   petId     Int
   pet       Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
   businessId Int?
-  business   Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  business   Business? @relation(fields: [businessId], references: [id], onDelete: SetNull)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

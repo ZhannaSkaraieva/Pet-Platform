@@ -14,33 +14,30 @@ import { UpdateMedicalProfileDto } from './dto/update-medicalprofile.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
 import { ResponseMedicalProfileDto } from './dto/response-medicalprofile.dto.js';
 
-@Controller('pets/:petId/medical-profile')
+@Controller('pets/:petId/medprofile')
 export class MedicalProfileController {
   constructor(private readonly medicalProfileService: MedicalProfileService) {}
 
-  @Get(':id')
+  @Get()
   async findOne(
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponseMedicalProfileDto> {
-    const medicalProfile = await this.medicalProfileService.findOne(
-      petId,
-      userId,
-    );
-    return new ResponseMedicalProfileDto(medicalProfile);
+    const medProfile = await this.medicalProfileService.findOne(petId, userId);
+    return new ResponseMedicalProfileDto(medProfile);
   }
 
-  @Patch(':id')
+  @Patch()
   async update(
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
     @Body() dto: UpdateMedicalProfileDto,
   ): Promise<ResponseMedicalProfileDto | null> {
-    const medicalProfile = await this.medicalProfileService.update(
+    const medProfile = await this.medicalProfileService.update(
       petId,
       userId,
       dto,
     );
-    return new ResponseMedicalProfileDto(medicalProfile);
+    return new ResponseMedicalProfileDto(medProfile);
   }
 }

@@ -17,9 +17,7 @@ export class MedicalProfileDataService {
     data: Prisma.MedicalProfileUpdateInput,
   ): Promise<MedicalProfile> {
     return await this.prisma.medicalProfile.update({
-      where: {
-        petId,
-      },
+      where: { petId },
       data,
     });
   }
