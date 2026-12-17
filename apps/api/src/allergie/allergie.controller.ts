@@ -13,8 +13,9 @@ import { CurrentUser } from '@nestjs/authentication';
 import { CreateAllergieDto } from './dto/create-allergie.dto.js';
 import { UpdateAllergieDto } from './dto/update-allergie.dto.js';
 import { AllergieService } from './allergie.service.js';
-import { ResponceAllergiaDTO } from './dto/responce-allergie.dto.js';
-
+import { ResponseAllergiaDTO } from './dto/response-allergie.dto.js';
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @Controller('pets/:petId/medicalprofile/allergies')
 export class AllergieController {
   constructor(private readonly allergieService: AllergieService) {}
@@ -24,18 +25,18 @@ export class AllergieController {
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
     @Body() dto: CreateAllergieDto,
-  ): Promise<ResponceAllergiaDTO> {
-    const allergia = await this.allergieService.create(petId, userId, dto);
-    return new ResponceAllergiaDTO(allergia);
+  ): Promise<ResponseAllergiaDTO> {
+    const allergie = await this.allergieService.create(petId, userId, dto);
+    return new ResponseAllergiaDTO(allergie);
   }
 
   @Get()
   async findAll(
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
-  ): Promise<ResponceAllergiaDTO[]> {
+  ): Promise<ResponseAllergiaDTO[]> {
     const allergies = await this.allergieService.findAll(petId, userId);
-    return allergies.map((allergie) => new ResponceAllergiaDTO(allergie));
+    return allergies.map((allergie) => new ResponseAllergiaDTO(allergie));
   }
 
   @Get(':allergieId')
@@ -43,9 +44,9 @@ export class AllergieController {
     @Param('allergieId', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
-  ): Promise<ResponceAllergiaDTO> {
+  ): Promise<ResponseAllergiaDTO> {
     const allergie = await this.allergieService.findOne(id, petId, userId);
-    return new ResponceAllergiaDTO(allergie);
+    return new ResponseAllergiaDTO(allergie);
   }
 
   @Patch(':allergieId')
@@ -54,9 +55,9 @@ export class AllergieController {
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
     @Body() dto: UpdateAllergieDto,
-  ): Promise<ResponceAllergiaDTO> {
+  ): Promise<ResponseAllergiaDTO> {
     const allergie = await this.allergieService.update(id, petId, userId, dto);
-    return new ResponceAllergiaDTO(allergie);
+    return new ResponseAllergiaDTO(allergie);
   }
 
   @Delete(':allergieId')
@@ -64,8 +65,8 @@ export class AllergieController {
     @Param('allergieId', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
-  ): Promise<ResponceAllergiaDTO> {
+  ): Promise<ResponseAllergiaDTO> {
     const allergie = await this.allergieService.remove(id, petId, userId);
-    return new ResponceAllergiaDTO(allergie);
+    return new ResponseAllergiaDTO(allergie);
   }
 }

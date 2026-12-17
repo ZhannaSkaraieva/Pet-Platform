@@ -1,8 +1,17 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { TitlesService } from './titles.service.js';
 import { CreateTitleDto } from './dto/create-title.dto.js';
 import { UpdateTitleDto } from './dto/update-title.dto.js';
-
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @Controller('titles')
 export class TitlesController {
   constructor(private readonly titlesService: TitlesService) {}

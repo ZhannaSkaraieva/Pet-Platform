@@ -15,6 +15,7 @@ export class SignUpDto {
     return typeof value === 'string' ? normalizeEmailString(value) : value;
   })
   email: string;
+
   @IsString()
   @MaxLength(128, {
     message: 'Password Length Must Be Max 128 Charcters',

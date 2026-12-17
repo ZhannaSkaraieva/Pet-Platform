@@ -1,15 +1,20 @@
 import { Bell, Search } from "lucide-react";
+import Link from "next/link";
+import { PetSwitcher } from "../header/PetSwitcher";
 
 export function Header() {
   return (
     <header
-      className="sticky top-0 z-30 flex h-[72px]
+      className="sticky top-0 z-30 flex h-18
           items-center justify-between border-b border-surface-variant
           bg-white/90 px-5 backdrop-blur-xl md:px-10"
     >
-      <div className="text-sm text-outline">
-        Welcome to <span className="font-semibold text-primary">TailWag</span>
-      </div>
+      <PetSwitcher
+        pets={[
+          { id: "bonya", name: "Bonya" },
+          { id: "rex", name: "Rex" }, // пример
+        ]}
+      />
 
       <div className="flex items-center gap-4">
         <div

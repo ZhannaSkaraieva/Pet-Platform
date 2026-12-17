@@ -13,7 +13,8 @@ import { CreateImmunizationDto } from './dto/create-immunization.dto.js';
 import { UpdateImmunizationDto } from './dto/update-immunization.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
 import { ResponseImmunizationDto } from './dto/response-immunization.dto.js';
-
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @Controller('pets/:petId/medicalprofile/immunizations')
 export class ImmunizationController {
   constructor(private readonly immunizationService: ImmunizationService) {}

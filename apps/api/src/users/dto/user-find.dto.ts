@@ -4,11 +4,11 @@ import { IsBoolean, IsEmail, IsNumber, IsOptional } from 'class-validator';
 export class FindUsersDto {
   @IsOptional()
   @IsNumber()
-  id: number;
+  id?: number;
 
   @IsOptional()
   @IsEmail()
-  email: string;
+  email?: string;
 
   @IsOptional()
   @IsBoolean()
@@ -17,5 +17,5 @@ export class FindUsersDto {
     if (value === 'false') return false;
     return value;
   })
-  isVerified: boolean;
+  isVerified?: boolean;
 }

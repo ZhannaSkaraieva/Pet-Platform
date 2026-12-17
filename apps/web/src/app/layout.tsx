@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Sidebar />
           <div className="min-h-screen md:pl-64">
             <Header />
-            <main className="mx-auto max-w-[1200px] px-5 py-12 md:px-10">
+            <main className="mx-auto max-w-300 py-4 px-7">
               {children}
               <Footer />
             </main>

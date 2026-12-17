@@ -13,7 +13,9 @@ import { CreateAchievementDto } from './dto/create-achievement.dto.js';
 import { UpdateAchievementDto } from './dto/update-achievement.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
 import { ResponseAchievementDto } from './dto/response-achivement.dto.js';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiBearerAuth()
 @Controller('pets/:petId/achievements')
 export class AchievementController {
   constructor(private readonly achievementService: AchievementService) {}

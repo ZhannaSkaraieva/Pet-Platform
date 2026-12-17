@@ -1,16 +1,9 @@
-import {
-  Controller,
-  Get,
-  Body,
-  Patch,
-  Param,
-  ParseIntPipe,
-} from '@nestjs/common';
+import { Controller, Get, Body, Patch, ParseIntPipe } from '@nestjs/common';
 import { ProfilesService } from './profiles.service.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
-import { RegisteredDto } from '../auth/dto/registered.dto.js';
-
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @Controller('profiles')
 export class ProfilesController {
   constructor(private readonly profilesService: ProfilesService) {}

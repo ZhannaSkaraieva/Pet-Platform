@@ -1,8 +1,17 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { PetdocumentsService } from './petdocuments.service.js';
 import { CreatePetdocumentDto } from './dto/create-petdocument.dto.js';
 import { UpdatePetdocumentDto } from './dto/update-petdocument.dto.js';
-
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @Controller('petdocuments')
 export class PetdocumentsController {
   constructor(private readonly petdocumentsService: PetdocumentsService) {}
@@ -23,7 +32,10 @@ export class PetdocumentsController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updatePetdocumentDto: UpdatePetdocumentDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updatePetdocumentDto: UpdatePetdocumentDto,
+  ) {
     return this.petdocumentsService.update(+id, updatePetdocumentDto);
   }
 

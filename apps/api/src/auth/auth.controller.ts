@@ -26,6 +26,7 @@ import { RegisteredDto } from './dto/registered.dto.js';
 import { VerifyTokenDto } from './dto/verify-token.dto.js';
 import { ResetPasswordDto } from './dto/reset-password.dto.js';
 import { EmailDto } from './dto/email.dto.js';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 //POST /auth/sign-up,POST /auth/sign-in
 //POST /auth/email/verify,POST /auth/email/verification
@@ -86,7 +87,7 @@ export class AuthController {
   }
 
   // "Send the link again", to the signed-in customer's current address.
-
+  @ApiBearerAuth()
   @Post('email/verification')
   @HttpCode(202)
   async resend(@CurrentUser() user: RegisteredDto) {

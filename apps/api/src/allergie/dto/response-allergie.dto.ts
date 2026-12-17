@@ -1,6 +1,6 @@
 import { ResponseAllergie } from '../entities/allergie.entity.js';
 
-export class ResponceAllergiaDTO {
+export class ResponseAllergiaDTO {
   id: number;
   name: string;
   createdAt: Date;

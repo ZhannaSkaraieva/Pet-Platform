@@ -10,7 +10,8 @@ import {
 import { EventService } from './event.service.js';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
-
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @Controller('pets/:petId/events')
 export class EventController {
   constructor(private readonly eventService: EventService) {}

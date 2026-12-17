@@ -21,6 +21,7 @@
     "typescript": "^5"
   },
   "dependencies": {
+    "fuse.js": "^7.5.0",
     "lucide-react": "^1.89.0"
   }
 }

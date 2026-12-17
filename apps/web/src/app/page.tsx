@@ -32,7 +32,7 @@ export default function MainPage() {
       <section className="mb-12">
         <Link
           href="/pets/new"
-          className="group flex min-h-[340px] flex-col
+          className="group flex min-h-85 flex-col
                 items-center justify-center rounded-3xl
                 border border-dashed border-[#c3c8bd]
                 bg-white px-6 py-12 text-center

@@ -13,8 +13,9 @@ import { CreateMedicalProfileDto } from './dto/create-medicalprofile.dto.js';
 import { UpdateMedicalProfileDto } from './dto/update-medicalprofile.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
 import { ResponseMedicalProfileDto } from './dto/response-medicalprofile.dto.js';
-
-@Controller('pets/:petId/medprofile')
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
+@Controller('pets/:petId/medicalprofile')
 export class MedicalProfileController {
   constructor(private readonly medicalProfileService: MedicalProfileService) {}
 

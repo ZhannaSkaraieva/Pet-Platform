@@ -19,7 +19,6 @@ import { PostsModule } from './posts/posts.module.js';
 import { TitlesModule } from './titles/titles.module.js';
 import { AppointmentsModule } from './appointments/appointments.module.js';
 import { BusinessModule } from './business/business.module.js';
-import { EventsModule } from './events/events.module.js';
 import { MedicalProfileModule } from './medicalprofile/medicalprofile.module.js';
 import { ImmunizationModule } from './immunization/immunization.module.js';
 import { AllergieModule } from './allergie/allergie.module.js';
@@ -93,7 +92,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AppointmentsModule,
     MedicalProfileModule,
     BusinessModule,
-    EventsModule,
+    EventModule,
     ImmunizationModule,
     AllergieModule,
     PetdocumentsModule,

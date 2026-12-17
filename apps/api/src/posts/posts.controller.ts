@@ -13,7 +13,8 @@ import { CreatePostDto } from './dto/create-post.dto.js';
 import { UpdatePostDto } from './dto/update-post.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
 import { ResponsePostDto } from './dto/response_post.dto.js';
-
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @Controller('pets/:petId/posts')
 export class PostsController {
   constructor(private readonly postsService: PostsService) {}
@@ -39,7 +40,7 @@ export class PostsController {
 
   @Get(':postId')
   async findOnePost(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('postId', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponsePostDto> {
@@ -49,7 +50,7 @@ export class PostsController {
 
   @Patch(':postId')
   async updatePost(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('postId', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
     @Body() dto: UpdatePostDto,
     @CurrentUser('id', ParseIntPipe) userId: number,
@@ -60,7 +61,7 @@ export class PostsController {
 
   @Delete(':postId')
   async removePost(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('postId', ParseIntPipe) id: number,
     @Param('petId', ParseIntPipe) petId: number,
     @CurrentUser('id', ParseIntPipe) userId: number,
   ): Promise<ResponsePostDto> {

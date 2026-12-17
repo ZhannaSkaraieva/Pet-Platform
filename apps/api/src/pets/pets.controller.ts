@@ -13,7 +13,8 @@ import { CreatePetDto } from './dto/create-pet.dto.js';
 import { UpdatePetDto } from './dto/update-pet.dto.js';
 import { ResponsePetDto } from './dto/response-pet.dto.js';
 import { CurrentUser } from '@nestjs/authentication';
-
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @Controller('pets')
 export class PetsController {
   constructor(private readonly petsService: PetsService) {}

@@ -65,12 +65,14 @@ Prisma Client
 pnpm add @prisma/client
 pnpm add -D prisma
 pnpm prisma generate
+
 ```
 
 при изменении схеми
 
 ```bash
 pnpm prisma migrate dev --name init
+pnpm prisma migrate reset
 ```
 
 открыть Prisma Studio:
@@ -90,7 +92,7 @@ Cloud: npx create-db (creates a free Prisma Postgres database)
 
 Then, define your models in prisma/schema.prisma and run prisma migrate dev to apply your schema.
 
-Learn more: [h]ttps://pris.ly/getting-started
+Learn more: [https://pris.ly/getting-started]
 
 ## Docker
 
@@ -98,6 +100,7 @@ Learn more: [h]ttps://pris.ly/getting-started
 
 ```bash
 docker compose up -d
+docker compose down -d
 ```
 
 ## ValidationPipe
@@ -111,4 +114,35 @@ pnpm add class-validator class-transformer
 
 ```bash
 pnpm add @nestjs/authentication
+```
+
+## Verify email addresses
+
+```bash
+pnpm add @nestjs/mail
+```
+
+APP_URL=[http://localhost:3000]
+
+## JWT functionality
+
+```bash
+pnpm add @nestjs/passport
+pnpm add @nestjs/jwt passport-jwt
+pnpm add -D @types/passport-jwt
+```
+
+## OpenAPI
+
+```bash
+pnpm add @nestjs/swagger
+```
+
+[http://localhost:3001/docs]
+
+## fuse.js
+
+```bash
+pnpm add fuse.js
+
 ```
