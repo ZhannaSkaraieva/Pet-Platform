@@ -15,7 +15,7 @@ export function Pethero({
   onShare?: () => void;
 }) {
   const Dot = () => (
-    <span className="w-1.5 h-1.5 rounded-full bg-[#c3c8bd]/70" />
+    <span className="w-1.5 h-1.5 rounded-full bg-outline-variant/70" />
   );
   const Meta = ({ icon, text }: { icon: string; text?: string }) =>
     text ? (

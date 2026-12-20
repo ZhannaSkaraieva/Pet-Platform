@@ -146,3 +146,21 @@ pnpm add @nestjs/swagger
 pnpm add fuse.js
 
 ```
+
+## tanstack.com
+
+```bash
+pnpm add @tanstack/react-query
+```
+
+## плагин ESLint Plugin Query
+
+```bash
+pnpm add -D @tanstack/eslint-plugin-query
+```
+
+## инструменты разработчика
+
+```bash
+pnpm add @tanstack/react-query-devtools
+```
