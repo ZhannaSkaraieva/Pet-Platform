@@ -1,6 +1,6 @@
+import { PetForm } from "@/app/components/pets/PetForm";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { PetForm } from "../../components/pets/PetForm";
 export default function NewPetPage() {
   return (
     <main className="min-h-screen bg-background px-4 py-10 md:px-10">
