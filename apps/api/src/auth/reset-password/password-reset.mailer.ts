@@ -46,7 +46,11 @@ export class PasswordResetMailer extends PasswordResetHandler {
     await this.mailer.send(PasswordResetMail, { to: link.email, data: link });
   }
 
-  updatePassword(userId: number, passwordHash: string) {
-    return this.authservice.updatePasswordHash(userId, passwordHash);
+  updatePassword(userId: string, passwordHash: string) {
+    const id = Number(userId);
+    if (!Number.isInteger(id)) {
+      throw new Error('Invalid user id');
+    }
+    return this.authservice.updatePasswordHash(id, passwordHash);
   }
 }
