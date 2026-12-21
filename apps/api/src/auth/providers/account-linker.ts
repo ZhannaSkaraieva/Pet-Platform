@@ -35,21 +35,22 @@ export class AccountLinker extends OidcAccountResolver {
 
     // "Connect Google" from the account page: link to the signed-in customer.
     if (linkTo) {
-      if (linked && linked.id !== linkTo.id) {
+      if (linked && String(linked.id) !== linkTo.id) {
         throw new ConflictException(
           'This Google account belongs to another customer',
         );
       }
-      return this.authService.linkIdentity(
-        linkTo.id,
+      const linkedUser = await this.authService.linkIdentity(
+        Number(linkTo.id),
         profile.provider,
         profile.subject,
       );
+      return linkedUser ? { id: String(linkedUser.id) } : null;
     }
 
     // A returning Google account: sign in the user it is linked to.
     if (linked) {
-      return linked;
+      return { id: String(linked.id) };
     }
 
     // First visit. Trust only an address Google verified, or anyone could
@@ -60,12 +61,13 @@ export class AccountLinker extends OidcAccountResolver {
     const email = normalizeEmailString(profile.email);
     const existing = await this.authService.findByEmail(email);
     if (!existing) {
-      const user = await this.authService.createVerifiedUser(email);
-      return this.authService.linkIdentity(
-        user.id,
+      const created = await this.authService.createVerifiedUser(email);
+      const createdLinked = await this.authService.linkIdentity(
+        created.id,
         profile.provider,
         profile.subject,
       );
+      return createdLinked ? { id: String(createdLinked.id) } : null;
     }
     // Link by email only if the account's owner proved the address to us too.
     // Otherwise whoever signed up with it, with a password of their choosing,
@@ -75,10 +77,11 @@ export class AccountLinker extends OidcAccountResolver {
         'Sign in with your password, then connect Google from your account',
       );
     }
-    return this.authService.linkIdentity(
+    const existingLinked = await this.authService.linkIdentity(
       existing.id,
       profile.provider,
       profile.subject,
     );
+    return existingLinked ? { id: String(existingLinked.id) } : null;
   }
 }
