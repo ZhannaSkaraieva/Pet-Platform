@@ -47,7 +47,10 @@ export class AuthController {
   async signUp(@Body() dto: SignUpDto) {
     const user = await this.authservice.signUp(dto);
     // The link in this email proves the customer owns the address.
-    const result = await this.emailVerificationService.send(user);
+    const result = await this.emailVerificationService.send({
+      id: String(user.id),
+      email: user.email,
+    });
     return {
       message: 'Verification email sent',
       email: user.email,
@@ -94,7 +97,10 @@ export class AuthController {
     if (user.isVerified) {
       throw new ConflictException('Email address already verified');
     }
-    await this.emailVerificationService.send(user);
+    await this.emailVerificationService.send({
+      id: String(user.id),
+      email: user.email,
+    });
   }
 
   @AuthPublic()

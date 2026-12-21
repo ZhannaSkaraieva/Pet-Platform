@@ -34,7 +34,11 @@ export class EmailVerificationMailer extends EmailVerificationHandler {
   }
 
   // Runs when the link is used. It verifies nothing if the address changed since.
-  markVerified(userId: number, email: string) {
-    return this.authservice.markVerified(userId, email);
+  markVerified(userId: string, email: string) {
+    const id = Number(userId);
+    if (!Number.isInteger(id)) {
+      throw new Error('Invalid user id');
+    }
+    return this.authservice.markVerified(id, email);
   }
 }
