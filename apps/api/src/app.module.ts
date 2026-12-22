@@ -64,16 +64,18 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
           url: `${process.env.APP_URL}/password-reset`,
         },
 
-        oidc: {
-          // The callback route of OidcController, registered with Google.
-          callbackUrl: `${process.env.API_URL}/auth/oidc/:provider/callback`,
-          providers: {
-            google: google({
-              clientId: process.env.GOOGLE_CLIENT_ID!,
-              clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-            }),
-          },
-        },
+        oidc:
+          process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+            ? {
+                callbackUrl: `${process.env.API_URL}/auth/oidc/:provider/callback`,
+                providers: {
+                  google: google({
+                    clientId: process.env.GOOGLE_CLIENT_ID,
+                    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+                  }),
+                },
+              }
+            : undefined,
         accessToken: {
           key: process.env.JWT_SECRET!,
           issuer: 'https://api.example.com',
