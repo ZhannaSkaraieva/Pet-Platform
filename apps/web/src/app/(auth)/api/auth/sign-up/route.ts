@@ -1,21 +1,50 @@
 import { NextResponse } from "next/server";
 
-// Адрес бэка из apps/web/.env.local (виден только на сервере Next)
 const API_URL = process.env.API_URL ?? "http://localhost:3001";
 
 export async function POST(request: Request) {
-  const body = await request.json();
+  try {
+    console.log("[SIGN-UP] API_URL:", API_URL);
 
-  // Бэк принимает только email и password (SignUpDto),
-  // любые другие поля он отклонит, поэтому берём только эти два.
-  const res = await fetch(`${API_URL}/auth/sign-up`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: body.email, password: body.password }),
-  });
+    const body = await request.json();
 
-  // Ответ бэка (202 при успехе, 409 если email занят, 400 при ошибке
-  // проверки) отдаём странице как есть
-  const data = await res.json().catch(() => ({}));
-  return NextResponse.json(data, { status: res.status });
+    console.log("[SIGN-UP] Request received");
+
+    const res = await fetch(`${API_URL}/auth/sign-up`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: body.email,
+        password: body.password,
+      }),
+    });
+
+    console.log("[SIGN-UP] Backend status:", res.status);
+
+    const responseText = await res.text();
+
+    console.log("[SIGN-UP] Backend response:", responseText);
+
+    let data: unknown = {};
+
+    try {
+      data = responseText ? JSON.parse(responseText) : {};
+    } catch {
+      data = { message: responseText };
+    }
+
+    return NextResponse.json(data, { status: res.status });
+  } catch (error) {
+    console.error("[SIGN-UP] Route Handler error:", error);
+
+    return NextResponse.json(
+      {
+        message: "Registration request failed",
+        error: error instanceof Error ? error.message : String(error),
+      },
+      { status: 500 },
+    );
+  }
 }
