@@ -21,7 +21,7 @@ export function SidebarNav() {
                 : "text-on-surface-variant"
             }`}
           >
-            <Icon size={20} strokeWidth={1.7} />
+            <Icon width={20} height={1.7} />
             <span className="text-sm">{label}</span>
           </Link>
         );
