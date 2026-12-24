@@ -20,7 +20,10 @@ export class AccountLinker extends OidcAccountResolver {
     registry: AuthenticationRegistry,
   ) {
     super();
-    registry.registerHandler('oidc', this);
+    //registry.registerHandler('oidc', this);
+    if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+      registry.registerHandler('oidc', this);
+    }
   }
 
   async resolveUser(
