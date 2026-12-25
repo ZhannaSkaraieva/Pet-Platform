@@ -22,7 +22,7 @@ function VerifyEmailContent() {
   // verify.error (ошибка), verify.data (ответ).
   const verify = useMutation({
     mutationFn: async (token: string) => {
-      const res = await fetch('/api/auth/email/verify-email', {
+      const res = await fetch('/api/auth/verify-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token }),
