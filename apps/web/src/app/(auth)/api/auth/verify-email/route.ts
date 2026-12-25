@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   try {
     const { token } = await request.json();
     // Бэк принимает только token (VerifyTokenDto)
-    const res = await fetch(`${API_URL}/auth/email/verify-email`, {
+    const res = await fetch(`${API_URL}/auth/verify-email`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token }),
