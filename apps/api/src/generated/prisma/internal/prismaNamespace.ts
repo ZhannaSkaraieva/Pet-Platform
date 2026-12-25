@@ -410,7 +410,15 @@ export const ModelName = {
   Achievement: 'Achievement',
   Appointment: 'Appointment',
   Business: 'Business',
-  Event: 'Event'
+  Event: 'Event',
+  AuthSession: 'AuthSession',
+  AuthRefreshToken: 'AuthRefreshToken',
+  AuthMfaAuthenticator: 'AuthMfaAuthenticator',
+  AuthMfaRecoveryCode: 'AuthMfaRecoveryCode',
+  AuthMfaFailure: 'AuthMfaFailure',
+  AuthMagicLink: 'AuthMagicLink',
+  AuthOidcLogin: 'AuthOidcLogin',
+  AuthEmailToken: 'AuthEmailToken'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userProfile" | "userIdentity" | "pet" | "medicalProfile" | "immunization" | "allergie" | "medication" | "petDocuments" | "post" | "achievement" | "appointment" | "business" | "event"
+    modelProps: "user" | "userProfile" | "userIdentity" | "pet" | "medicalProfile" | "immunization" | "allergie" | "medication" | "petDocuments" | "post" | "achievement" | "appointment" | "business" | "event" | "authSession" | "authRefreshToken" | "authMfaAuthenticator" | "authMfaRecoveryCode" | "authMfaFailure" | "authMagicLink" | "authOidcLogin" | "authEmailToken"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1466,6 +1474,598 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AuthSession: {
+      payload: Prisma.$AuthSessionPayload<ExtArgs>
+      fields: Prisma.AuthSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuthSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuthSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.AuthSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuthSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+        }
+        findMany: {
+          args: Prisma.AuthSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload>[]
+        }
+        create: {
+          args: Prisma.AuthSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+        }
+        createMany: {
+          args: Prisma.AuthSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuthSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.AuthSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+        }
+        update: {
+          args: Prisma.AuthSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.AuthSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuthSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuthSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.AuthSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.AuthSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthSession>
+        }
+        groupBy: {
+          args: Prisma.AuthSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuthSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    AuthRefreshToken: {
+      payload: Prisma.$AuthRefreshTokenPayload<ExtArgs>
+      fields: Prisma.AuthRefreshTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuthRefreshTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuthRefreshTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.AuthRefreshTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuthRefreshTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload>
+        }
+        findMany: {
+          args: Prisma.AuthRefreshTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload>[]
+        }
+        create: {
+          args: Prisma.AuthRefreshTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload>
+        }
+        createMany: {
+          args: Prisma.AuthRefreshTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuthRefreshTokenCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload>[]
+        }
+        delete: {
+          args: Prisma.AuthRefreshTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload>
+        }
+        update: {
+          args: Prisma.AuthRefreshTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.AuthRefreshTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuthRefreshTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuthRefreshTokenUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload>[]
+        }
+        upsert: {
+          args: Prisma.AuthRefreshTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthRefreshTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.AuthRefreshTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthRefreshToken>
+        }
+        groupBy: {
+          args: Prisma.AuthRefreshTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthRefreshTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuthRefreshTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthRefreshTokenCountAggregateOutputType> | number
+        }
+      }
+    }
+    AuthMfaAuthenticator: {
+      payload: Prisma.$AuthMfaAuthenticatorPayload<ExtArgs>
+      fields: Prisma.AuthMfaAuthenticatorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuthMfaAuthenticatorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuthMfaAuthenticatorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload>
+        }
+        findFirst: {
+          args: Prisma.AuthMfaAuthenticatorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuthMfaAuthenticatorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload>
+        }
+        findMany: {
+          args: Prisma.AuthMfaAuthenticatorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload>[]
+        }
+        create: {
+          args: Prisma.AuthMfaAuthenticatorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload>
+        }
+        createMany: {
+          args: Prisma.AuthMfaAuthenticatorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuthMfaAuthenticatorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload>[]
+        }
+        delete: {
+          args: Prisma.AuthMfaAuthenticatorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload>
+        }
+        update: {
+          args: Prisma.AuthMfaAuthenticatorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload>
+        }
+        deleteMany: {
+          args: Prisma.AuthMfaAuthenticatorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuthMfaAuthenticatorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuthMfaAuthenticatorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload>[]
+        }
+        upsert: {
+          args: Prisma.AuthMfaAuthenticatorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaAuthenticatorPayload>
+        }
+        aggregate: {
+          args: Prisma.AuthMfaAuthenticatorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthMfaAuthenticator>
+        }
+        groupBy: {
+          args: Prisma.AuthMfaAuthenticatorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthMfaAuthenticatorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuthMfaAuthenticatorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthMfaAuthenticatorCountAggregateOutputType> | number
+        }
+      }
+    }
+    AuthMfaRecoveryCode: {
+      payload: Prisma.$AuthMfaRecoveryCodePayload<ExtArgs>
+      fields: Prisma.AuthMfaRecoveryCodeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuthMfaRecoveryCodeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuthMfaRecoveryCodeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload>
+        }
+        findFirst: {
+          args: Prisma.AuthMfaRecoveryCodeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuthMfaRecoveryCodeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload>
+        }
+        findMany: {
+          args: Prisma.AuthMfaRecoveryCodeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload>[]
+        }
+        create: {
+          args: Prisma.AuthMfaRecoveryCodeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload>
+        }
+        createMany: {
+          args: Prisma.AuthMfaRecoveryCodeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuthMfaRecoveryCodeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload>[]
+        }
+        delete: {
+          args: Prisma.AuthMfaRecoveryCodeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload>
+        }
+        update: {
+          args: Prisma.AuthMfaRecoveryCodeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload>
+        }
+        deleteMany: {
+          args: Prisma.AuthMfaRecoveryCodeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuthMfaRecoveryCodeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuthMfaRecoveryCodeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload>[]
+        }
+        upsert: {
+          args: Prisma.AuthMfaRecoveryCodeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaRecoveryCodePayload>
+        }
+        aggregate: {
+          args: Prisma.AuthMfaRecoveryCodeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthMfaRecoveryCode>
+        }
+        groupBy: {
+          args: Prisma.AuthMfaRecoveryCodeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthMfaRecoveryCodeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuthMfaRecoveryCodeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthMfaRecoveryCodeCountAggregateOutputType> | number
+        }
+      }
+    }
+    AuthMfaFailure: {
+      payload: Prisma.$AuthMfaFailurePayload<ExtArgs>
+      fields: Prisma.AuthMfaFailureFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuthMfaFailureFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuthMfaFailureFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload>
+        }
+        findFirst: {
+          args: Prisma.AuthMfaFailureFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuthMfaFailureFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload>
+        }
+        findMany: {
+          args: Prisma.AuthMfaFailureFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload>[]
+        }
+        create: {
+          args: Prisma.AuthMfaFailureCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload>
+        }
+        createMany: {
+          args: Prisma.AuthMfaFailureCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuthMfaFailureCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload>[]
+        }
+        delete: {
+          args: Prisma.AuthMfaFailureDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload>
+        }
+        update: {
+          args: Prisma.AuthMfaFailureUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload>
+        }
+        deleteMany: {
+          args: Prisma.AuthMfaFailureDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuthMfaFailureUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuthMfaFailureUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload>[]
+        }
+        upsert: {
+          args: Prisma.AuthMfaFailureUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMfaFailurePayload>
+        }
+        aggregate: {
+          args: Prisma.AuthMfaFailureAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthMfaFailure>
+        }
+        groupBy: {
+          args: Prisma.AuthMfaFailureGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthMfaFailureGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuthMfaFailureCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthMfaFailureCountAggregateOutputType> | number
+        }
+      }
+    }
+    AuthMagicLink: {
+      payload: Prisma.$AuthMagicLinkPayload<ExtArgs>
+      fields: Prisma.AuthMagicLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuthMagicLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuthMagicLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.AuthMagicLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuthMagicLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload>
+        }
+        findMany: {
+          args: Prisma.AuthMagicLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload>[]
+        }
+        create: {
+          args: Prisma.AuthMagicLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload>
+        }
+        createMany: {
+          args: Prisma.AuthMagicLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuthMagicLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.AuthMagicLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload>
+        }
+        update: {
+          args: Prisma.AuthMagicLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.AuthMagicLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuthMagicLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuthMagicLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.AuthMagicLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthMagicLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.AuthMagicLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthMagicLink>
+        }
+        groupBy: {
+          args: Prisma.AuthMagicLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthMagicLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuthMagicLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthMagicLinkCountAggregateOutputType> | number
+        }
+      }
+    }
+    AuthOidcLogin: {
+      payload: Prisma.$AuthOidcLoginPayload<ExtArgs>
+      fields: Prisma.AuthOidcLoginFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuthOidcLoginFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuthOidcLoginFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload>
+        }
+        findFirst: {
+          args: Prisma.AuthOidcLoginFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuthOidcLoginFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload>
+        }
+        findMany: {
+          args: Prisma.AuthOidcLoginFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload>[]
+        }
+        create: {
+          args: Prisma.AuthOidcLoginCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload>
+        }
+        createMany: {
+          args: Prisma.AuthOidcLoginCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuthOidcLoginCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload>[]
+        }
+        delete: {
+          args: Prisma.AuthOidcLoginDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload>
+        }
+        update: {
+          args: Prisma.AuthOidcLoginUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload>
+        }
+        deleteMany: {
+          args: Prisma.AuthOidcLoginDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuthOidcLoginUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuthOidcLoginUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload>[]
+        }
+        upsert: {
+          args: Prisma.AuthOidcLoginUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthOidcLoginPayload>
+        }
+        aggregate: {
+          args: Prisma.AuthOidcLoginAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthOidcLogin>
+        }
+        groupBy: {
+          args: Prisma.AuthOidcLoginGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthOidcLoginGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuthOidcLoginCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthOidcLoginCountAggregateOutputType> | number
+        }
+      }
+    }
+    AuthEmailToken: {
+      payload: Prisma.$AuthEmailTokenPayload<ExtArgs>
+      fields: Prisma.AuthEmailTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuthEmailTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuthEmailTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.AuthEmailTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuthEmailTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload>
+        }
+        findMany: {
+          args: Prisma.AuthEmailTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload>[]
+        }
+        create: {
+          args: Prisma.AuthEmailTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload>
+        }
+        createMany: {
+          args: Prisma.AuthEmailTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuthEmailTokenCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload>[]
+        }
+        delete: {
+          args: Prisma.AuthEmailTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload>
+        }
+        update: {
+          args: Prisma.AuthEmailTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.AuthEmailTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuthEmailTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuthEmailTokenUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload>[]
+        }
+        upsert: {
+          args: Prisma.AuthEmailTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthEmailTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.AuthEmailTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthEmailToken>
+        }
+        groupBy: {
+          args: Prisma.AuthEmailTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthEmailTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuthEmailTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuthEmailTokenCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1701,12 +2301,115 @@ export const EventScalarFieldEnum = {
 export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
 
 
+export const AuthSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  lastActiveAt: 'lastActiveAt',
+  mfa: 'mfa',
+  metadata: 'metadata'
+} as const
+
+export type AuthSessionScalarFieldEnum = (typeof AuthSessionScalarFieldEnum)[keyof typeof AuthSessionScalarFieldEnum]
+
+
+export const AuthRefreshTokenScalarFieldEnum = {
+  id: 'id',
+  familyId: 'familyId',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  familyExpiresAt: 'familyExpiresAt',
+  usedAt: 'usedAt',
+  revoked: 'revoked',
+  claims: 'claims'
+} as const
+
+export type AuthRefreshTokenScalarFieldEnum = (typeof AuthRefreshTokenScalarFieldEnum)[keyof typeof AuthRefreshTokenScalarFieldEnum]
+
+
+export const AuthMfaAuthenticatorScalarFieldEnum = {
+  userId: 'userId',
+  secret: 'secret',
+  confirmed: 'confirmed',
+  pendingSecret: 'pendingSecret',
+  lastUsedStep: 'lastUsedStep'
+} as const
+
+export type AuthMfaAuthenticatorScalarFieldEnum = (typeof AuthMfaAuthenticatorScalarFieldEnum)[keyof typeof AuthMfaAuthenticatorScalarFieldEnum]
+
+
+export const AuthMfaRecoveryCodeScalarFieldEnum = {
+  userId: 'userId',
+  codeHash: 'codeHash'
+} as const
+
+export type AuthMfaRecoveryCodeScalarFieldEnum = (typeof AuthMfaRecoveryCodeScalarFieldEnum)[keyof typeof AuthMfaRecoveryCodeScalarFieldEnum]
+
+
+export const AuthMfaFailureScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  failedAt: 'failedAt'
+} as const
+
+export type AuthMfaFailureScalarFieldEnum = (typeof AuthMfaFailureScalarFieldEnum)[keyof typeof AuthMfaFailureScalarFieldEnum]
+
+
+export const AuthMagicLinkScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  redirectTo: 'redirectTo'
+} as const
+
+export type AuthMagicLinkScalarFieldEnum = (typeof AuthMagicLinkScalarFieldEnum)[keyof typeof AuthMagicLinkScalarFieldEnum]
+
+
+export const AuthOidcLoginScalarFieldEnum = {
+  state: 'state',
+  provider: 'provider',
+  codeVerifier: 'codeVerifier',
+  nonce: 'nonce',
+  redirectTo: 'redirectTo',
+  linkUserId: 'linkUserId',
+  linkSessionId: 'linkSessionId',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type AuthOidcLoginScalarFieldEnum = (typeof AuthOidcLoginScalarFieldEnum)[keyof typeof AuthOidcLoginScalarFieldEnum]
+
+
+export const AuthEmailTokenScalarFieldEnum = {
+  id: 'id',
+  purpose: 'purpose',
+  userId: 'userId',
+  email: 'email',
+  fingerprint: 'fingerprint',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type AuthEmailTokenScalarFieldEnum = (typeof AuthEmailTokenScalarFieldEnum)[keyof typeof AuthEmailTokenScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1723,6 +2426,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1861,6 +2573,20 @@ export type EnumBusinessTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'BusinessType[]'
  */
 export type ListEnumBusinessTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BusinessType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 /**
@@ -2028,6 +2754,14 @@ export type GlobalOmitConfig = {
   appointment?: Prisma.AppointmentOmit
   business?: Prisma.BusinessOmit
   event?: Prisma.EventOmit
+  authSession?: Prisma.AuthSessionOmit
+  authRefreshToken?: Prisma.AuthRefreshTokenOmit
+  authMfaAuthenticator?: Prisma.AuthMfaAuthenticatorOmit
+  authMfaRecoveryCode?: Prisma.AuthMfaRecoveryCodeOmit
+  authMfaFailure?: Prisma.AuthMfaFailureOmit
+  authMagicLink?: Prisma.AuthMagicLinkOmit
+  authOidcLogin?: Prisma.AuthOidcLoginOmit
+  authEmailToken?: Prisma.AuthEmailTokenOmit
 }
 
 /* Types for Logging */

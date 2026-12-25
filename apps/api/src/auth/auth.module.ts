@@ -11,6 +11,7 @@ import { AuthGuard } from './guard/jwt-auth.guard.js';
 import { APP_GUARD } from '@nestjs/core';
 import { EmailVerificationMailer } from './mail/email-verification.service.js';
 import { JwtAuth } from './jwt/jwt-auth.provider.js';
+import { PrismaAuthenticationStore } from './prisma-authentication.store.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { JwtAuth } from './jwt/jwt-auth.provider.js';
   ],
   controllers: [AuthController],
   providers: [
+    PrismaAuthenticationStore,
     AuthService,
     AuthDataService,
     EmailVerificationMailer,
