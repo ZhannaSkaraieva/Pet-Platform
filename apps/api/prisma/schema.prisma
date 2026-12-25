@@ -13,27 +13,26 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  password  String?
-  isVerified    Boolean  @default(false)
+  id         Int     @id @default(autoincrement())
+  email      String  @unique
+  password   String?
+  isVerified Boolean @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  
-  identities   UserIdentity[]
-  isAnonymized   Boolean   @default(false)
-  anonymizedAt   DateTime?
-  profile    UserProfile? 
-  pets       Pet[]
 
+  identities   UserIdentity[]
+  isAnonymized Boolean        @default(false)
+  anonymizedAt DateTime?
+  profile      UserProfile?
+  pets         Pet[]
 }
 
 model UserProfile {
-  id        Int   @id @default(autoincrement())
+  id Int @id @default(autoincrement())
 
-  userId    Int @unique
-  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int  @unique
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   firstName String?
   lastName  String?
@@ -42,20 +41,17 @@ model UserProfile {
   city      String?
   address   String?
 
-  
-
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
 }
 
 model UserIdentity {
-  id        Int   @id @default(autoincrement())
-  provider  String                  // "google"
-  subject   String 
-                   // постоянный id аккаунта у Google
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id       Int    @id @default(autoincrement())
+  provider String // "google"
+  subject  String
+  // постоянный id аккаунта у Google
+  userId   Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
@@ -64,22 +60,22 @@ model UserIdentity {
 }
 
 model Pet {
-  id        Int   @id @default(autoincrement())
-  name      String
-  photoUrl  String? 
-  gender     Gender 
-  species    Species
-  breed     String 
-  dateOfBirth DateTime 
+  id          Int      @id @default(autoincrement())
+  name        String
+  photoUrl    String?
+  gender      Gender
+  species     Species
+  breed       String
+  dateOfBirth DateTime
   description String?
-  
-  userId   Int
-  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  achievements   Achievement[] 
-  events   Event[]
-  post     Post[]
-  medicalProfile  MedicalProfile? 
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  achievements   Achievement[]
+  events         Event[]
+  post           Post[]
+  medicalProfile MedicalProfile?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -94,44 +90,44 @@ enum Gender {
 
 enum Species {
   DOG
-  CAT 
-  BIRD 
+  CAT
+  BIRD
   RODENT
   REPTILE
   OTHER
 }
 
 model MedicalProfile {
-  id        Int   @id @default(autoincrement())
+  id            Int            @id @default(autoincrement())
   currentWeight Float?
-  petDocuments PetDocuments[]
-  
-  petId    Int @unique
-  pet      Pet    @relation(fields: [petId], references: [id], onDelete: Cascade)
-  
+  petDocuments  PetDocuments[]
+
+  petId Int @unique
+  pet   Pet @relation(fields: [petId], references: [id], onDelete: Cascade)
 
   immunizations Immunization[]
-  allergies Allergie[]
-  appointments Appointment[]
-  medications Medication[]
+  allergies     Allergie[]
+  appointments  Appointment[]
+  medications   Medication[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
 model Immunization {
-  id        Int   @id @default(autoincrement())
-  name      String
+  id          Int         @id @default(autoincrement())
+  name        String
   vaccineType VaccineType @default(OTHER)
 
-  administeredAt  DateTime
-  validityMonths  Int?                 // 12 / 24 / 36, null = разовая
-  nextDueAt       DateTime?            // считается на сервере
-  dueSoonMonths   Int      @default(2) // за сколько месяцев показывать "Due soon"
+  administeredAt DateTime
+  validityMonths Int? // 12 / 24 / 36, null = разовая
+  nextDueAt      DateTime? // считается на сервере
+  dueSoonMonths  Int       @default(2) // за сколько месяцев показывать "Due soon"
 
   medicalProfileId Int
-  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  medicalProfile   MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
 
   @@index([medicalProfileId])
 }
@@ -141,52 +137,53 @@ enum VaccineType {
   DHPP
   BORDETELLA
   LEPTOSPIROSIS
-  FELV        
+  FELV
   OTHER
 }
 
 model Allergie {
-  id        Int   @id @default(autoincrement())
-  name      String
+  id               Int            @id @default(autoincrement())
+  name             String
   medicalProfileId Int
-  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  medicalProfile   MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
 
   @@index([medicalProfileId])
 }
 
 model Medication {
-  id        Int   @id @default(autoincrement())
-  name      String
-  dosage    String?
-  frequency String?
+  id               Int            @id @default(autoincrement())
+  name             String
+  dosage           String?
+  frequency        String?
   medicalProfileId Int
-  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  medicalProfile   MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
 
   @@index([medicalProfileId])
 }
 
 model PetDocuments {
-  id        Int   @id @default(autoincrement())
-  url       String
-  title      String
-  fileKey   String?
+  id               Int            @id @default(autoincrement())
+  url              String
+  title            String
+  fileKey          String?
   medicalProfileId Int
-  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  medicalProfile   MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
 
   @@index([medicalProfileId])
 }
+
 model Post {
-  id        Int   @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
   title     String
   content   String
   petId     Int
-  user    Pet @relation(fields: [petId], references: [id], onDelete: Cascade)
+  user      Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -194,30 +191,30 @@ model Post {
 }
 
 model Achievement {
-  id        Int   @id @default(autoincrement())
-  title     String
+  id          Int      @id @default(autoincrement())
+  title       String
   description String?
-  petId     Int
-  pet       Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  petId       Int
+  pet         Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([petId])
 }
 
 model Appointment {
-  id        Int   @id @default(autoincrement())
-  title     String
-  description String?
-  date      DateTime
-  time      String
-  businessId Int?
-  business   Business? @relation(fields: [businessId], references: [id], onDelete: SetNull)
+  id               Int               @id @default(autoincrement())
+  title            String
+  description      String?
+  date             DateTime
+  time             String
+  businessId       Int?
+  business         Business?         @relation(fields: [businessId], references: [id], onDelete: SetNull)
   medicalProfileId Int
-  medicalProfile  MedicalProfile @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  status    AppointmentStatus   @default(PENDING)
+  medicalProfile   MedicalProfile    @relation(fields: [medicalProfileId], references: [id], onDelete: Cascade)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  status           AppointmentStatus @default(PENDING)
 
   @@index([businessId])
   @@index([medicalProfileId])
@@ -230,23 +227,22 @@ enum AppointmentStatus {
   COMPLETED
 }
 
-
 model Business {
-  id        Int   @id @default(autoincrement())
-  name      String
-  photoUrl  String?
-  description String?
-  type       BusinessType  @default(EXHIBITION)
-  city      String?
-  addressMapCoordinates  String?
-  workingHours String?
-  phone     String?
-  email     String?
-  website   String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  events   Event[]
-  appointments Appointment[]
+  id                    Int           @id @default(autoincrement())
+  name                  String
+  photoUrl              String?
+  description           String?
+  type                  BusinessType  @default(EXHIBITION)
+  city                  String?
+  addressMapCoordinates String?
+  workingHours          String?
+  phone                 String?
+  email                 String?
+  website               String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  events                Event[]
+  appointments          Appointment[]
 }
 
 enum BusinessType {
@@ -258,19 +254,122 @@ enum BusinessType {
   TRAINER
 }
 
-model  Event {
-  id        Int   @id @default(autoincrement())
-  title     String
-  photoUrl  String?
+model Event {
+  id          Int       @id @default(autoincrement())
+  title       String
+  photoUrl    String?
   description String?
-  date      DateTime
-  petId     Int
-  pet       Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
-  businessId Int?
-  business   Business? @relation(fields: [businessId], references: [id], onDelete: SetNull)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  date        DateTime
+  petId       Int
+  pet         Pet       @relation(fields: [petId], references: [id], onDelete: Cascade)
+  businessId  Int?
+  business    Business? @relation(fields: [businessId], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
   @@index([petId])
   @@index([businessId])
+}
+
+model AuthSession {
+  id           String   @id
+  userId       Int
+  createdAt    DateTime @default(now())
+  expiresAt    DateTime
+  lastActiveAt DateTime
+  mfa          String?
+  metadata     Json?
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("auth_sessions")
+}
+
+model AuthRefreshToken {
+  id              String    @id
+  familyId        String
+  userId          Int
+  createdAt       DateTime  @default(now())
+  expiresAt       DateTime
+  familyExpiresAt DateTime
+  usedAt          DateTime?
+  // A family is revoked when any of its tokens is: that covers a successor saved after the revocation.
+  revoked         Boolean   @default(false)
+  claims          Json?
+
+  @@index([familyId])
+  @@index([userId])
+  @@index([familyExpiresAt])
+  @@map("auth_refresh_tokens")
+}
+
+model AuthMfaAuthenticator {
+  userId        Int     @id
+  secret        String
+  confirmed     Boolean
+  pendingSecret String?
+  lastUsedStep  Int?
+
+  @@map("auth_mfa_authenticators")
+}
+
+model AuthMfaRecoveryCode {
+  userId   Int
+  codeHash String
+
+  @@id([userId, codeHash])
+  @@map("auth_mfa_recovery_codes")
+}
+
+model AuthMfaFailure {
+  id       Int      @id @default(autoincrement())
+  userId   Int
+  failedAt DateTime
+
+  @@index([userId, failedAt])
+  @@index([failedAt])
+  @@map("auth_mfa_failures")
+}
+
+// Вход по "волшебной ссылке" (magic link). Нужна, только если включите magicLink.
+model AuthMagicLink {
+  id         String   @id
+  email      String
+  createdAt  DateTime
+  expiresAt  DateTime
+  redirectTo String?
+
+  @@index([expiresAt])
+  @@map("auth_magic_links")
+}
+
+// Вход через Google (OIDC) в процессе. Нужна, только если включите Google.
+model AuthOidcLogin {
+  state         String   @id
+  provider      String
+  codeVerifier  String
+  nonce         String?
+  redirectTo    String?
+  // Заполняется для "подключить Google к аккаунту" из уже выполненного входа.
+  linkUserId    Int?
+  linkSessionId String?
+  createdAt     DateTime
+  expiresAt     DateTime
+
+  @@index([expiresAt])
+  @@map("auth_oidc_logins")
+}
+
+model AuthEmailToken {
+  id          String   @id
+  purpose     String
+  userId      Int
+  email       String
+  fingerprint String?
+  createdAt   DateTime
+  expiresAt   DateTime
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
+  @@map("auth_email_tokens")
 }

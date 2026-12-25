@@ -64,7 +64,15 @@ export const ModelName = {
   Achievement: 'Achievement',
   Appointment: 'Appointment',
   Business: 'Business',
-  Event: 'Event'
+  Event: 'Event',
+  AuthSession: 'AuthSession',
+  AuthRefreshToken: 'AuthRefreshToken',
+  AuthMfaAuthenticator: 'AuthMfaAuthenticator',
+  AuthMfaRecoveryCode: 'AuthMfaRecoveryCode',
+  AuthMfaFailure: 'AuthMfaFailure',
+  AuthMagicLink: 'AuthMagicLink',
+  AuthOidcLogin: 'AuthOidcLogin',
+  AuthEmailToken: 'AuthEmailToken'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -279,12 +287,115 @@ export const EventScalarFieldEnum = {
 export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
 
 
+export const AuthSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  lastActiveAt: 'lastActiveAt',
+  mfa: 'mfa',
+  metadata: 'metadata'
+} as const
+
+export type AuthSessionScalarFieldEnum = (typeof AuthSessionScalarFieldEnum)[keyof typeof AuthSessionScalarFieldEnum]
+
+
+export const AuthRefreshTokenScalarFieldEnum = {
+  id: 'id',
+  familyId: 'familyId',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  familyExpiresAt: 'familyExpiresAt',
+  usedAt: 'usedAt',
+  revoked: 'revoked',
+  claims: 'claims'
+} as const
+
+export type AuthRefreshTokenScalarFieldEnum = (typeof AuthRefreshTokenScalarFieldEnum)[keyof typeof AuthRefreshTokenScalarFieldEnum]
+
+
+export const AuthMfaAuthenticatorScalarFieldEnum = {
+  userId: 'userId',
+  secret: 'secret',
+  confirmed: 'confirmed',
+  pendingSecret: 'pendingSecret',
+  lastUsedStep: 'lastUsedStep'
+} as const
+
+export type AuthMfaAuthenticatorScalarFieldEnum = (typeof AuthMfaAuthenticatorScalarFieldEnum)[keyof typeof AuthMfaAuthenticatorScalarFieldEnum]
+
+
+export const AuthMfaRecoveryCodeScalarFieldEnum = {
+  userId: 'userId',
+  codeHash: 'codeHash'
+} as const
+
+export type AuthMfaRecoveryCodeScalarFieldEnum = (typeof AuthMfaRecoveryCodeScalarFieldEnum)[keyof typeof AuthMfaRecoveryCodeScalarFieldEnum]
+
+
+export const AuthMfaFailureScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  failedAt: 'failedAt'
+} as const
+
+export type AuthMfaFailureScalarFieldEnum = (typeof AuthMfaFailureScalarFieldEnum)[keyof typeof AuthMfaFailureScalarFieldEnum]
+
+
+export const AuthMagicLinkScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  redirectTo: 'redirectTo'
+} as const
+
+export type AuthMagicLinkScalarFieldEnum = (typeof AuthMagicLinkScalarFieldEnum)[keyof typeof AuthMagicLinkScalarFieldEnum]
+
+
+export const AuthOidcLoginScalarFieldEnum = {
+  state: 'state',
+  provider: 'provider',
+  codeVerifier: 'codeVerifier',
+  nonce: 'nonce',
+  redirectTo: 'redirectTo',
+  linkUserId: 'linkUserId',
+  linkSessionId: 'linkSessionId',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type AuthOidcLoginScalarFieldEnum = (typeof AuthOidcLoginScalarFieldEnum)[keyof typeof AuthOidcLoginScalarFieldEnum]
+
+
+export const AuthEmailTokenScalarFieldEnum = {
+  id: 'id',
+  purpose: 'purpose',
+  userId: 'userId',
+  email: 'email',
+  fingerprint: 'fingerprint',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type AuthEmailTokenScalarFieldEnum = (typeof AuthEmailTokenScalarFieldEnum)[keyof typeof AuthEmailTokenScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -301,4 +412,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
