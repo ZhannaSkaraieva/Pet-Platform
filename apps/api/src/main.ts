@@ -11,7 +11,13 @@ async function bootstrap() {
     logger: filterLogLevels(process.env.LOG_LEVEL ?? '>=warn'),
   });
 
-  app.enableCors({ origin: ['http://localhost:3000'], credentials: true });
+  app.enableCors({
+    origin: [
+      process.env.APP_URL?.replace(/\/+$/, ''),
+      'http://localhost:3000',
+    ].filter((o): o is string => Boolean(o)),
+    credentials: true,
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -20,17 +26,23 @@ async function bootstrap() {
     }),
   );
   app.enableShutdownHooks();
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('PetPlatform API')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('docs', app, document);
-  const configService = app.get(ConfigService);
 
-  const port = configService.get<number>('PORT') ?? 3001;
+  if (
+    process.env.NODE_ENV !== 'production' ||
+    process.env.ENABLE_DOCS === 'true'
+  ) {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('PetPlatform API')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('docs', app, document);
+  }
 
-  await app.listen(port);
+  await app.listen(process.env.PORT ?? 3001);
 }
-await bootstrap();
+bootstrap().catch((error) => {
+  console.error('Application failed to start', error);
+  process.exit(1);
+});
