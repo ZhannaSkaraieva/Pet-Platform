@@ -1,30 +1,30 @@
-"use client";
+'use client';
 
-import { Suspense, useEffect, useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useMutation } from "@tanstack/react-query";
+import { Suspense, useEffect, useRef } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { useMutation } from '@tanstack/react-query';
 import {
   PawPrint,
   CheckCircle2,
   XCircle,
   Loader2,
   LinkIcon,
-} from "lucide-react";
+} from 'lucide-react';
 
 function VerifyEmailContent() {
   // Токен лежит в адресе страницы: /verify-email?token=...
-  const token = useSearchParams().get("token");
+  const token = useSearchParams().get('token');
 
   // useMutation описывает ДЕЙСТВИЕ (отправку токена на сервер).
   // Состояния: verify.isPending (идёт запрос), verify.isSuccess (успех),
   // verify.error (ошибка), verify.data (ответ).
   const verify = useMutation({
     mutationFn: async (token: string) => {
-      const res = await fetch("/api/auth/email/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const res = await fetch('/api/auth/verify-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token }),
       });
 
@@ -33,9 +33,9 @@ function VerifyEmailContent() {
       // res.ok равно false для кодов ошибок (400 и т.д.)
       if (!res.ok) {
         const message = Array.isArray(data.message)
-          ? data.message.join(". ")
+          ? data.message.join('. ')
           : data.message;
-        throw new Error(message ?? "Something went wrong. Please try again.");
+        throw new Error(message ?? 'Something went wrong. Please try again.');
       }
 
       // При успехе бэк отвечает: { email, isVerified: true }
@@ -102,10 +102,10 @@ function VerifyEmailContent() {
                   Email verified
                 </h1>
                 <p className="mb-8 text-sm leading-6 text-gray-500">
-                  Your address{" "}
+                  Your address{' '}
                   <span className="font-medium text-on-surface">
                     {verify.data.email}
-                  </span>{" "}
+                  </span>{' '}
                   has been confirmed. You can now log in.
                 </p>
                 <Link
@@ -176,7 +176,7 @@ function VerifyEmailContent() {
               One last step before the adventures begin.
             </h2>
             <p className="mt-3 hidden max-w-md text-sm leading-6 text-white/85 lg:block">
-              Confirming your email keeps your account safe and your pet's
+              Confirming your email keeps your account safe and your pet&aposs
               memories in good hands.
             </p>
           </div>

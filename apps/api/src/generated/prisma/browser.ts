@@ -87,3 +87,43 @@ export type Business = Prisma.BusinessModel
  * 
  */
 export type Event = Prisma.EventModel
+/**
+ * Model AuthSession
+ * 
+ */
+export type AuthSession = Prisma.AuthSessionModel
+/**
+ * Model AuthRefreshToken
+ * 
+ */
+export type AuthRefreshToken = Prisma.AuthRefreshTokenModel
+/**
+ * Model AuthMfaAuthenticator
+ * 
+ */
+export type AuthMfaAuthenticator = Prisma.AuthMfaAuthenticatorModel
+/**
+ * Model AuthMfaRecoveryCode
+ * 
+ */
+export type AuthMfaRecoveryCode = Prisma.AuthMfaRecoveryCodeModel
+/**
+ * Model AuthMfaFailure
+ * 
+ */
+export type AuthMfaFailure = Prisma.AuthMfaFailureModel
+/**
+ * Model AuthMagicLink
+ * 
+ */
+export type AuthMagicLink = Prisma.AuthMagicLinkModel
+/**
+ * Model AuthOidcLogin
+ * 
+ */
+export type AuthOidcLogin = Prisma.AuthOidcLoginModel
+/**
+ * Model AuthEmailToken
+ * 
+ */
+export type AuthEmailToken = Prisma.AuthEmailTokenModel
