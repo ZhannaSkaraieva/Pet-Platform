@@ -176,7 +176,7 @@ function VerifyEmailContent() {
               One last step before the adventures begin.
             </h2>
             <p className="mt-3 hidden max-w-md text-sm leading-6 text-white/85 lg:block">
-              Confirming your email keeps your account safe and your pet's
+              Confirming your email keeps your account safe and your pet&aposs
               memories in good hands.
             </p>
           </div>
