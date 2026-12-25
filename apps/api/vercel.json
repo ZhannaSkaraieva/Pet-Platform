@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "src/main.ts": {
+      "includeFiles": "src/auth/mail/templates/**"
+    }
+  }
+}
