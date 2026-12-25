@@ -25,6 +25,7 @@ import { AllergieModule } from './allergie/allergie.module.js';
 import { PetdocumentsModule } from './petdocuments/petdocuments.module.js';
 import { AchievementModule } from './achievement/achievement.module.js';
 import { EventModule } from './event/event.module.js';
+import { fileURLToPath } from 'node:url';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -50,9 +51,11 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
           : new LogMailTransport(),
         // The emails' HTML: the templates in mail/templates, next to this file
         templates: new FileTemplateEngine({
-          dir: join(import.meta.dirname, 'auth/mail/templates'),
+          dir: join(
+            fileURLToPath(new URL('./auth/mail/templates', import.meta.url)),
+          ),
         }),
-        from: 'Accounts <accounts@example.com>',
+        from: 'Accounts <tailwag720@gmail.com>',
       }),
     }),
     AuthenticationModule.forRootAsync({
